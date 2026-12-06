@@ -13,7 +13,7 @@ Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 
-The hero, the call to action before the footer and the footer stay dark in light mode too. The footer has dark mode's dark grey, with a hint of the site's colour, and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
+The announcement bar, the hero (unless `hero` is `'daylight'`), the call to action before the footer and the footer stay dark in light mode too. The footer has dark mode's dark grey, with a hint of the site's colour, and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
 
 ## The fonts
 
