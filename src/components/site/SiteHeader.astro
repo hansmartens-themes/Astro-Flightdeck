@@ -86,9 +86,10 @@ const actions = [
 
   /* The header's button shows on tablets and desktops. A phone, upright
      (narrower than 640px) or on its side (lower than 500px), leaves it out:
-     the phone menu has it. */
+     the phone menu has it. Header gives the button `hdr-cta` in every
+     shape (`hdr-invert-cta` only on the floating one). */
   @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
-    .fd-top .hdr-invert-cta {
+    .fd-top .hdr-cta {
       display: none;
     }
   }
