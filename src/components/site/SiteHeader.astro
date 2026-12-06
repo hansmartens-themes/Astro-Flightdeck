@@ -40,7 +40,7 @@ const actions = [
 
 <div class="fd-top">
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
-  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
+  <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="fd-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
@@ -103,34 +103,23 @@ const actions = [
     top: calc(-1 * var(--announce-h));
     z-index: 50;
   }
-  /* The floating header: a capsule 12px below the bar (or the top of the
-     screen), with the page showing around it. */
+  /* The fixed bar: the header runs the full width of the page, with its
+     own background and a fine line under it from the start, and stays at
+     the top while the page scrolls. Its logo, menu and buttons line up
+     with the page's width (max-w-6xl). Over the hero and in dark mode it's
+     the hero's near-black, a little see-through, with the page blurred
+     behind it; in light mode below the hero it's the light page's own. */
   .fd-top .fd-header {
-    margin-top: 12px;
-    width: calc(100% - 2rem);
+    transition: background-color 0.3s, border-color 0.3s;
+    background-color: color-mix(in oklch, var(--background) 88%, transparent);
+    border-bottom: 1px solid var(--border);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
   }
-  /* A glass capsule, after deployvelocity.com's header, at rest and on
-     scroll, over the hero and on a dark page: dark tinted glass with a lit
-     top edge, the page (the light and the dots) blurred behind it, and a
-     soft shadow. In light mode below the hero the light capsule stays.
-     In the base layer: the header's own colours are !important Tailwind
-     utilities, and for !important rules an earlier layer wins. */
-  @layer base {
-    .fd-top .fd-header {
-      border-radius: 1rem !important;
-      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
-    }
-    .fd-top .fd-header.rk-header-rest,
-    .fd-top .fd-header.dark,
-    html.dark .fd-top .fd-header {
-      background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
-      border-color: rgb(255 255 255 / 0.12) !important;
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.12),
-        0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
-      backdrop-filter: blur(22px) saturate(1.6) !important;
-    }
+  .fd-top .fd-header.dark,
+  html.dark .fd-top .fd-header {
+    background-color: oklch(10% 0.006 var(--rk-hue) / 0.86);
+    border-bottom-color: rgb(255 255 255 / 0.08);
   }
   .fd-bar[hidden] {
     display: none;
@@ -162,11 +151,9 @@ const actions = [
     }).observe(bar);
   }
 
-  /** At rest at the top of the page the header has no background at all,
-   *  the same in both modes. As soon as the page scrolls its capsule comes
-   *  in: dark over the hero in both modes; in light mode it turns light once
-   *  the hero has scrolled away under it, at the second section, as in
-   *  Astro Rocket 2.7. It only changes its colours; the browser moves it. */
+  /** The bar is dark over a dark hero in both modes; in light mode it turns
+   *  light once the hero has scrolled away under it, as in Astro Rocket 2.7.
+   *  It only changes its colours; the browser moves it. */
   function initHeaderFlip() {
     const header = document.querySelector<HTMLElement>('.fd-header');
     if (!header || header.dataset.flipInit) return;
@@ -179,7 +166,10 @@ const actions = [
       // With the phone menu open the header follows the page's mode: in light
       // mode the menu and the header above it are light, even over the hero.
       const open = !!header.querySelector('[aria-controls][aria-expanded="true"]');
-      const over = !open && !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+      // Only a dark hero (Night, or Daylight in dark mode) makes the header
+      // dark; over Daylight's white hero it stays the light page's.
+      const darkHero = !!hero && hero.classList.contains('rk-dark-scope');
+      const over = !open && darkHero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
       header.classList.toggle('dark', over);
       header.classList.toggle('rk-dark-scope', over);
       // At rest: the top of the page, not yet scrolled, and the menu closed.

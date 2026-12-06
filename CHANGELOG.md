@@ -12,16 +12,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Emerald:** the theme has two colours now, purple and blue. `color: 'emerald'` is gone, with its scale in `theme.css`, its shades in `colors.mjs`, its dot in the colour switch and its name in the four languages. A visitor who had chosen emerald gets the site's own colour. The green covers of engineering posts are a post tone of their own and stay.
 
+### Added
+
+- **Two heroes, `hero` in the settings:** Night (`'night'`, the default) is near-black in both modes, with one soft glow of the site's colour rising from its foot; on the homepage the glow rises behind the dashboard, so the picture comes out of it. Daylight (`'daylight'`) is white in light mode, with a paler glow, faint dark lines, dark words and the button in the site's 600 with white text, and Night in dark mode.
+
 ### Changed
 
+- **A fixed header:** the floating capsule is now a bar the full width of the page, with its contents in the page's width, a see-through background, a blur and a fine line under it, from the top of the page. It sticks once the announcement bar has scrolled away, as before. The hero's pill and heading sit 12px higher.
+- **The announcement bar is black**, the same as the foot of the Night hero, instead of a gradient in the site's colour.
 - **Purple is the theme's colour:** Tailwind CSS's purple scale (v4), warmer and redder than a violet, is the default (`color: 'purple'`), and blue is the other colour. Violet is gone, with its scale in `theme.css`, its shades in `colors.mjs`, its dot in the colour switch and its name in the four languages. A visitor who had chosen violet gets the site's own colour. White text keeps 5.5:1 on purple's 600 (the buttons) and 7.1:1 on its 700.
 - **Labels and outline buttons keep their contrast in light mode:** the small labels above the headings have their words in the brand's 700 instead of the 600, which kept only 4.2:1 to 4.3:1 on their pale pill, and the outline buttons in Velocity's dark band on the components page keep the band's own light text instead of the page's dark one.
 - **A card moves as one, also on the first screen:** a list inside a card, such as a plan's features, no longer rises in line by line when the card is already on the screen as the page opens (the Starter plan on the Pricing page, on a phone). Each card rises in as one block, one after another.
 - **One flat silver for buttons on every dark ground:** the hero's button, the header's, the announcement bar's tag, the closing band's button and every primary button in dark mode are now the same flat soft silver, with a thin edge and dark text (16.3:1), a step lighter on hover. The soft gradient is gone, and the closing band's button is no longer white. The outline buttons beside them have their text and icon in the same silver instead of white.
-- **The highlight on a flat block:** the homepage heading's last line sits on the same flat silver, without the gradient.
 - **The demo shows the colour switch:** two dots in the footer, purple and blue, so a visitor can see the theme in each colour. The browser keeps the choice for the next page, and the privacy page says so. `colorSwitch: false` in `src/config/theme.config.mjs` takes the dots away and keeps the one colour in `color`.
 - **No jump arriving on a post or a customer story in Safari:** moving from another page, the old page used to fade out over the new page's picture and title while they rose, and the story cards' covers stayed on top of the picture for a moment; Safari showed it as a jump. Arriving on a post or a story, the old page now goes at once and the page's own rise plays on its own, as on a first visit.
-- **The homepage's heading is highlighted**, after deployvelocity.com: the last line, "up, fast and found", on a block of the hero's silver with its words in the brand's 700, and the line before it a softer grey. The heading's lines are balanced, so no word stands alone on a phone.
+- **The homepage's heading is highlighted**, after deployvelocity.com: the last line, "up, fast and found", on a block of the site's 600 with white words (5.5:1 in purple, 5.3:1 in blue), and the line before it a softer grey. The heading's lines are balanced, so no word stands alone on a phone.
 - **On an upright phone the header has no search icon**, so it has room to breathe: the phone menu opens with its search field instead. Held sideways, and on larger screens, the icon stays.
 
 ---

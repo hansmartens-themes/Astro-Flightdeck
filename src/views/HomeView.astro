@@ -217,9 +217,30 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
   /* The dashboard: wider than the text, up to 68rem, with 16px either side
      on a phone. */
   .fd-hero-mock {
+    position: relative;
     margin-top: 56px;
     width: min(68rem, calc(100vw - 32px));
     margin-inline: calc(50% - min(34rem, 50vw - 16px));
+  }
+  /* The hero's glow: the site's colour rising from behind the dashboard's
+     top edge, a wide soft glow of the 600 with a brighter core of the 500.
+     Still, and behind everything in the hero. */
+  .fd-hero-mock::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -130px -22% auto;
+    height: 520px;
+    pointer-events: none;
+    background:
+      radial-gradient(30% 26% at 50% 40%, color-mix(in oklch, var(--brand-500) 75%, transparent), transparent 78%),
+      radial-gradient(50% 48% at 50% 44%, color-mix(in oklch, var(--brand-600) 60%, transparent), transparent 78%);
+  }
+  /* Daylight in light mode: the same glow in the paler 300. */
+  :global(html:not(.dark) .rk-hero--daylight) .fd-hero-mock::before {
+    background:
+      radial-gradient(34% 30% at 50% 42%, color-mix(in oklch, var(--brand-300) 60%, transparent), transparent 75%),
+      radial-gradient(50% 50% at 50% 45%, color-mix(in oklch, var(--brand-200) 55%, transparent), transparent 75%);
   }
   @media (max-width: 639px) {
     .fd-hero-actions {
