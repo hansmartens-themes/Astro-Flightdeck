@@ -7,13 +7,13 @@ order: 2
 
 ## The colour
 
-`color` in `src/config/theme.config.mjs` picks one of two colours: `'blue'` (the default) or `'violet'`. Blue is Tailwind CSS's blue scale (v4). The colour runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, two dots in the footer let a visitor choose blue or violet. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. The demo has it on; `colorSwitch: false` keeps one colour.
+`color` in `src/config/theme.config.mjs` picks one of two colours: `'purple'` (the default) or `'blue'`, Tailwind CSS's purple and blue scales (v4). The colour runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, two dots in the footer let a visitor choose purple or blue. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. The demo has it on; `colorSwitch: false` keeps one colour.
 
-Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]` and `[data-color="violet"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
+Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="purple"]` and `[data-color="blue"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 
-The hero, the call to action before the footer and the footer stay dark in light mode too. The footer has dark mode's dark blue-grey and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
+The hero, the call to action before the footer and the footer stay dark in light mode too. The footer has dark mode's dark grey, with a hint of the site's colour, and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
 
 ## The fonts
 

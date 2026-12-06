@@ -372,7 +372,7 @@ test('the colour switch in the footer recolours the page and keeps the choice', 
   test.skip((await html.getAttribute('data-color-switch')) === null, 'this site has no colour switch');
   const group = page.getByRole('group', { name: 'Colour' });
   const start = await html.getAttribute('data-color');
-  const other = start === 'violet' ? 'Blue' : 'Violet';
+  const other = start === 'blue' ? 'Purple' : 'Blue';
   await group.getByRole('button', { name: other }).click();
   await expect(html).toHaveAttribute('data-color', other.toLowerCase());
   await expect(group.getByRole('button', { name: other })).toHaveAttribute('aria-pressed', 'true');

@@ -1,6 +1,6 @@
 ---
 title: "Choose your colour"
-description: "Astro Flightdeck comes in blue and violet. One setting colours the whole site."
+description: "Astro Flightdeck comes in purple and blue. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Alex Morgan"
 category: product
@@ -10,10 +10,10 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Flightdeck has two colours: blue, Tailwind CSS's blue scale, and violet. Blue is the default. You choose one in `src/config/theme.config.mjs`:
+Astro Flightdeck has two colours: purple and blue, Tailwind CSS's purple and blue scales. Purple is the default. You choose one in `src/config/theme.config.mjs`:
 
 ```js
-color: 'blue',
+color: 'purple',
 ```
 
 ## What follows the colour
