@@ -9,6 +9,6 @@
  * Which colour the site uses is `color` in theme.config.mjs.
  */
 export const colorHex = {
+  purple: { 600: '#9810fa', 800: '#6e11b0' },
   blue: { 600: '#155dfc', 800: '#193cb8' },
-  violet: { 600: '#7235d0', 800: '#401f77' },
 };

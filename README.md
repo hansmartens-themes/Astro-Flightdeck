@@ -2,23 +2,16 @@
 
 # Astro Flightdeck
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in one of two colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A free Astro theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in one of two colours and one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
 **Demo:** [astro-flightdeck.vercel.app](https://astro-flightdeck.vercel.app). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
-
-Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), Hans's theme for freelancers, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media.
-
-<p align="center"><img src=".github/screenshot-pricing.webp" alt="The pricing page: three plans, the middle one marked, with a Monthly and Yearly switch above them." width="49%"> <img src=".github/screenshot-features.webp" alt="The features: cards with an uptime strip, Web Vitals rings, an alert, top pages, a status page and a monthly report." width="49%"></p>
-
-<p align="center"><img src=".github/colour-blue.webp" alt="The Astro Flightdeck demo's homepage in blue, the default, in dark mode, on a MacBook and an iPhone." width="49%"> <img src=".github/colour-violet.webp" alt="The same homepage in violet." width="49%"></p>
-<p align="center"><sub>Blue and violet: the colour is one setting in <code>src/config/theme.config.mjs</code>.</sub></p>
 
 ## What's in it
 
 - **A homepage for a product:** a hero with a dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
 - **Pricing:** three plans with the middle one marked, a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band. Prices and features are in the translations file.
 - **Questions with structured data:** the FAQ on the homepage and the pricing page sends its questions to search engines as `FAQPage`.
-- **Two colours:** Blue, the default, is Tailwind CSS's blue scale. Violet is the other. One setting colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.
+- **Two colours:** Purple, the default, is Tailwind CSS's purple scale. Blue, its blue scale, is the other. One setting colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.
 - **Light and dark mode,** the same layout in both, with a button in the header. The hero stays dark in the site's colour in both.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
@@ -64,7 +57,7 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'blue'` or `'violet'` |
+| `color` | The site's colour: `'purple'` or `'blue'` |
 | `colorSwitch` | `true` shows two dots in the footer for visitors to choose the colour; `false` keeps one; the demo shows it |
 | `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |

@@ -53,7 +53,7 @@ const fr: SiteStrings = {
   footer: {
     /** The colour switch (site/ColorSwitch.astro). */
     colour: 'Couleur',
-    colours: { blue: 'Bleu', violet: 'Violet' },
+    colours: { purple: 'Pourpre', blue: 'Bleu' },
     backToTop: 'Retour en haut',
     creditWith: 'Réalisé avec',
     creditBy: 'par',

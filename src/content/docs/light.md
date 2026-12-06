@@ -15,7 +15,7 @@ Every page opens with the same hero (`ground="gradient"`, the default on `Rocket
 
 There are no lines between the parts of a page. The hero, the sections, the closing band and the footer each have their own background, and the change of background marks the border. The divider above the footer's copyright stays.
 
-In dark mode the page's own background, the darker half of the zebra, is a dark blue-grey rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter.
+In dark mode the page's own background, the darker half of the zebra, is a dark grey with a hint of the site's colour rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter.
 
 ## The buttons
 

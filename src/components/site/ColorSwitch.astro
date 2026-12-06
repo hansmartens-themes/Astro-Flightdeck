@@ -57,13 +57,13 @@ const colors = Object.keys(colorHex) as (keyof typeof colorHex)[];
   :global(:root:not(.dark)) .rk-colors__dot {
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
   }
+  .rk-colors__dot[data-color-option='purple'] {
+    background: var(--rk-swatch-purple);
+    --swatch: var(--rk-swatch-purple);
+  }
   .rk-colors__dot[data-color-option='blue'] {
     background: var(--rk-swatch-blue);
     --swatch: var(--rk-swatch-blue);
-  }
-  .rk-colors__dot[data-color-option='violet'] {
-    background: var(--rk-swatch-violet);
-    --swatch: var(--rk-swatch-violet);
   }
   /* The colour in use: a ring around the dot, in its own colour. */
   .rk-colors__dot[aria-pressed='true'],
