@@ -1,6 +1,6 @@
 ---
 title: "Choose your colour"
-description: "Astro Flightdeck comes in purple and blue. One setting colours the whole site."
+description: "Astro Flightdeck comes in blue and purple. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Alex Morgan"
 category: product
@@ -10,10 +10,10 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Flightdeck has two colours: purple and blue, Tailwind CSS's purple and blue scales. Purple is the default. You choose one in `src/config/theme.config.mjs`:
+Astro Flightdeck has two colours: blue and purple, Tailwind CSS's blue and purple scales. Blue is the default. You choose one in `src/config/theme.config.mjs`:
 
 ```js
-color: 'purple',
+color: 'blue',
 ```
 
 ## What follows the colour
@@ -31,7 +31,7 @@ Everything that has a colour on the site:
 
 Each colour is a scale of eleven shades, 50 to 950, from very light to very dark, in `src/styles/theme.css`. The site picks a shade for each place, so text keeps its contrast in dark and in light mode: white text sits on the darker shades, and coloured text on a dark page uses the lighter ones.
 
-The hero at the top of each page stays dark in light mode too, in the site's colour.
+The hero at the top of each page stays near-black in light mode too, with a glow of the site's colour. With `hero: 'daylight'` it's white in light mode instead.
 
 ## A colour of your own
 
