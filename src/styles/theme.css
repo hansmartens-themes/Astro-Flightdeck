@@ -8,17 +8,35 @@
 
 @import './themes/midnight.css';
 
-/* Two colours: purple (Tailwind CSS's purple scale, v4, the default) and
-   blue. The site's colour is `color` in src/config/theme.config.mjs;
+/* Two colours: blue (Tailwind CSS's blue scale, v4, the default) and
+   purple. The site's colour is `color` in src/config/theme.config.mjs;
    BaseLayout puts it on <html> as data-color, and the matching scale below
    colours the whole site. */
 :root,
-[data-color="purple"] {
-  /* Astro Flightdeck's purple: Tailwind CSS's purple scale (v4), warmer and
-     redder than a violet. White text keeps at least 4.5:1 on the 600
-     (buttons) and the 700 (hover). */
+[data-color="blue"] {
+  /* Astro Flightdeck's blue: Tailwind CSS's blue scale (v4), bright and
+     saturated. White text keeps at least 4.5:1 on the 600 (buttons) and
+     the 700 (hover). */
   /* The colour's hue, for the places that mix their own tint of it: the
-     zebra's second background, the hero's dark ground and the covers. */
+     zebra's second background, the hero's glow and the covers. */
+  --rk-hue: 263;
+  --brand-50: oklch(97% 0.014 254.604);
+  --brand-100: oklch(93.2% 0.032 255.585);
+  --brand-200: oklch(88.2% 0.059 254.128);
+  --brand-300: oklch(80.9% 0.105 251.813);
+  --brand-400: oklch(70.7% 0.165 254.624);
+  --brand-500: oklch(62.3% 0.214 259.815);
+  --brand-600: oklch(54.6% 0.245 262.881);
+  --brand-700: oklch(48.8% 0.243 264.376);
+  --brand-800: oklch(42.4% 0.199 265.638);
+  --brand-900: oklch(37.9% 0.146 265.522);
+  --brand-950: oklch(28.2% 0.091 267.935);
+}
+
+[data-color="purple"] {
+  /* Purple: Tailwind CSS's purple scale (v4), warmer and redder than a
+     violet. White text keeps at least 4.5:1 on the 600 (buttons) and the
+     700 (hover). */
   --rk-hue: 304;
   --brand-50: oklch(97.7% 0.014 308.299);
   --brand-100: oklch(94.6% 0.033 307.174);
@@ -35,25 +53,8 @@
 /* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
    colour's 500 shade, whichever colour the page is in. */
 :root {
-  --rk-swatch-purple: oklch(62.7% 0.265 303.9);
   --rk-swatch-blue: oklch(62.3% 0.214 259.815);
-}
-
-[data-color="blue"] {
-  /* Blue: Tailwind CSS's blue scale (v4), bright and saturated. White text
-     keeps at least 4.5:1 on the 600 (buttons) and the 700 (hover). */
-  --rk-hue: 263;
-  --brand-50: oklch(97% 0.014 254.604);
-  --brand-100: oklch(93.2% 0.032 255.585);
-  --brand-200: oklch(88.2% 0.059 254.128);
-  --brand-300: oklch(80.9% 0.105 251.813);
-  --brand-400: oklch(70.7% 0.165 254.624);
-  --brand-500: oklch(62.3% 0.214 259.815);
-  --brand-600: oklch(54.6% 0.245 262.881);
-  --brand-700: oklch(48.8% 0.243 264.376);
-  --brand-800: oklch(42.4% 0.199 265.638);
-  --brand-900: oklch(37.9% 0.146 265.522);
-  --brand-950: oklch(28.2% 0.091 267.935);
+  --rk-swatch-purple: oklch(62.7% 0.265 303.9);
 }
 
 /*
