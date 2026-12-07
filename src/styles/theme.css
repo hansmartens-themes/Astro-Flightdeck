@@ -8,10 +8,9 @@
 
 @import './themes/midnight.css';
 
-/* Two colours: blue (Tailwind CSS's blue scale, v4, the default) and
-   purple. The site's colour is `color` in src/config/theme.config.mjs;
-   BaseLayout puts it on <html> as data-color, and the matching scale below
-   colours the whole site. */
+/* The colour: blue, Tailwind CSS's blue scale (v4). BaseLayout puts
+   `color` from src/config/theme.config.mjs on <html> as data-color, and the
+   scale below colours the whole site. */
 :root,
 [data-color="blue"] {
   /* Astro Flightdeck's blue: Tailwind CSS's blue scale (v4), bright and
@@ -31,30 +30,6 @@
   --brand-800: oklch(42.4% 0.199 265.638);
   --brand-900: oklch(37.9% 0.146 265.522);
   --brand-950: oklch(28.2% 0.091 267.935);
-}
-
-[data-color="purple"] {
-  /* Purple: Tailwind CSS's purple scale (v4), warmer and redder than a
-     violet. White text keeps at least 4.5:1 on the 600 (buttons) and the
-     700 (hover). */
-  --rk-hue: 304;
-  --brand-50: oklch(97.7% 0.014 308.299);
-  --brand-100: oklch(94.6% 0.033 307.174);
-  --brand-200: oklch(90.2% 0.063 306.703);
-  --brand-300: oklch(82.7% 0.119 306.383);
-  --brand-400: oklch(71.4% 0.203 305.504);
-  --brand-500: oklch(62.7% 0.265 303.9);
-  --brand-600: oklch(55.8% 0.288 302.321);
-  --brand-700: oklch(49.6% 0.265 301.924);
-  --brand-800: oklch(43.8% 0.218 303.724);
-  --brand-900: oklch(38.1% 0.176 304.987);
-  --brand-950: oklch(29.1% 0.149 302.717);
-}
-/* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
-   colour's 500 shade, whichever colour the page is in. */
-:root {
-  --rk-swatch-blue: oklch(62.3% 0.214 259.815);
-  --rk-swatch-purple: oklch(62.7% 0.265 303.9);
 }
 
 /*
@@ -195,7 +170,7 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 
 /* The announcement bar: a black strip above the header, the same as the
    foot of the Night hero, with a faint line under it. */
-:is([data-color="purple"], [data-color="blue"]) .fx-announce {
+[data-color="blue"] .fx-announce {
   background: oklch(8% 0.004 var(--rk-hue)) !important;
   border-bottom: 1px solid rgb(255 255 255 / 0.06);
 }

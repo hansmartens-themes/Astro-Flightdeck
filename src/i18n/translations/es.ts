@@ -51,9 +51,6 @@ const es: SiteStrings = {
     startFree: 'Empieza gratis',
   },
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Color',
-    colours: { purple: 'Morado', blue: 'Azul' },
     backToTop: 'Volver arriba',
     creditWith: 'Hecho con',
     creditBy: 'de',

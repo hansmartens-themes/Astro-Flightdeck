@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Removed
 
+- **One colour, blue:** Astro Flightdeck keeps only its blue. Purple is gone, with its scale in `theme.css`, its shades in `colors.mjs` and the colour switch in the footer (`colorSwitch` and `src/components/site/ColorSwitch.astro`), its words in the four languages and the privacy pages' sentence about the browser keeping the chosen colour. Nothing about the colour is kept in the browser now; a colour a visitor chose before is ignored. To use another colour, change the blue scale and `--rk-hue` in `theme.css`, and the two values in `colors.mjs`.
 - **Emerald:** the theme has two colours now, blue and purple. `color: 'emerald'` is gone, with its scale in `theme.css`, its shades in `colors.mjs`, its dot in the colour switch and its name in the four languages. A visitor who had chosen emerald gets the site's own colour. The green covers of engineering posts are a post tone of their own and stay.
 
 ### Added
