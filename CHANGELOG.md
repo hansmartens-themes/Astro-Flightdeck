@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Changed
+
+- **Share buttons under a post, as in Velocity:** the floating share bar is gone (`ShareBar.astro` and its words in the four languages). Under the text, beside the way back to the blog, are Velocity's own share buttons again (`ShareButtons.astro`): X, LinkedIn and copy the link.
+
 ### Removed
 
 - **One colour, blue:** Astro Flightdeck keeps only its blue. Purple is gone, with its scale in `theme.css`, its shades in `colors.mjs` and the colour switch in the footer (`colorSwitch` and `src/components/site/ColorSwitch.astro`), its words in the four languages and the privacy pages' sentence about the browser keeping the chosen colour. Nothing about the colour is kept in the browser now; a colour a visitor chose before is ignored. To use another colour, change the blue scale and `--rk-hue` in `theme.css`, and the two values in `colors.mjs`.
