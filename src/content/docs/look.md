@@ -1,15 +1,15 @@
 ---
 title: Colour, fonts and logo
-description: The two colours, the typefaces, and the letter logo or your own.
+description: The colour, the typefaces, and the letter logo or your own.
 group: Make it yours
 order: 2
 ---
 
 ## The colour
 
-`color` in `src/config/theme.config.mjs` picks one of two colours: `'blue'` (the default) or `'purple'`, Tailwind CSS's blue and purple scales (v4). The colour runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, two dots in the footer let a visitor choose blue or purple. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. The demo has it on; `colorSwitch: false` keeps one colour.
+The site's colour is blue, Tailwind CSS's blue scale (v4): `color: 'blue'` in `src/config/theme.config.mjs`. It runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon.
 
-Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]` and `[data-color="purple"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
+The colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]`, with its hue in `--rk-hue`. To use a colour of your own, change the scale and the hue there. `src/config/colors.mjs` holds the 600 and 800 shades as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 

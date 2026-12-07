@@ -452,7 +452,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     letter-spacing: -0.045em;
     /* The brand's 100, a faint tint of the site's colour rather than white.
        The hero is dark in both modes; it keeps at least 6.4:1 against the
-       lightest part of the hero behind it (purple and blue). */
+       lightest part of the hero behind it. */
     color: oklch(94% 0.012 var(--rk-hue));
   }
   .rk-hero__line {
@@ -464,8 +464,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     display: inline-block;
   }
   /* highlight: the lines before the last in a softer grey, and the last on
-     a block of the brand's 600 with white words (5.5:1 in purple, 5.3:1 in
-     blue). The grey keeps at least 4.5:1 against the hero behind it. */
+     a block of the brand's 600 with white words (5.3:1). The grey keeps at least 4.5:1 against the hero behind it. */
   .rk-hero__line--soft {
     color: color-mix(in oklch, var(--color-foreground) 78%, transparent);
   }

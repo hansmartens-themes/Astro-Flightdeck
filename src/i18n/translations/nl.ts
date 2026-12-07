@@ -57,9 +57,6 @@ const nl: SiteStrings & UIStrings = {
     startFree: 'Begin gratis',
   },
   footer: {
-    /** The colour switch (site/ColorSwitch.astro). */
-    colour: 'Kleur',
-    colours: { purple: 'Paars', blue: 'Blauw' },
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',
