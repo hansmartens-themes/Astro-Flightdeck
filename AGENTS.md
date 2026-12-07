@@ -53,7 +53,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 - The docs are the `docs` collection (`src/config/collections.ts`): one Markdown file per page in `src/content/docs/`, English only, listed by `group` and `order` (`src/lib/docs.ts`); the groups and their order are `docsGroups` in `theme.config.mjs`, and a page's `group` must be one of them. `index` is /docs/. `src/views/DocsView.astro` draws them with RocketHero and a Section: the groups in a sidebar, the text with its table of contents (`PostToc`, "On this page") and a copy button on each code block, and the previous and next page. Its own words are under `docsPage` in the translations, in all four languages; the docs' text is English. They're in the header's menu, the footer and the announcement bar. They describe the theme, so check every claim in them against the code, and update the page when you change what it describes.
 - `/components` is `src/pages/components/[...slug].astro`: each component in a `Specimen`, whose name, description and code come from `component-registry.json`, then the page sections. The groups are in `src/lib/showcase.ts`.
 
-- A post has a floating share bar (`src/components/blog/ShareBar.astro`, after deployvelocity.com): the device's share menu, copy link, X and LinkedIn. It sits outside the sections, so no later section covers it, and it stores nothing.
+- Under a post, beside the way back to the blog, are Velocity's share buttons (`src/components/blog/ShareButtons.astro`), which Hans asked back in place of the floating share bar: X, LinkedIn and copy the link. They store nothing.
 
 ### Forms
 
