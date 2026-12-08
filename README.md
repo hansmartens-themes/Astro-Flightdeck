@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a free Astro theme for a software product. The homepage, with a dashboard in its blue hero." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a free Astro theme for a software product. The homepage in dark mode, with a dashboard in its near-black Night hero." width="100%"></p>
 
 # Astro Flightdeck
 
