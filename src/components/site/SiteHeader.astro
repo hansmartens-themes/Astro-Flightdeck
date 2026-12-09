@@ -105,7 +105,9 @@ const actions = [
     z-index: 50;
   }
   /* The fixed bar: the header runs the full width of the page, with its
-     own background and a fine line under it from the start, and stays at
+     own background from the start and no line under it (Hans asked for it
+     gone; the 1px edge stays, transparent, so the page's measurements
+     hold), and stays at
      the top while the page scrolls. Its logo, menu and buttons line up
      with the page's width (max-w-6xl). Over the hero and in dark mode it's
      the hero's near-black, a little see-through, with the page blurred
@@ -113,14 +115,13 @@ const actions = [
   .fd-top .fd-header {
     transition: background-color 0.3s, border-color 0.3s;
     background-color: color-mix(in oklch, var(--background) 88%, transparent);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent !important;
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
     backdrop-filter: blur(16px) saturate(1.4);
   }
   .fd-top .fd-header.dark,
   html.dark .fd-top .fd-header {
     background-color: oklch(10% 0.006 var(--rk-hue) / 0.86);
-    border-bottom-color: rgb(255 255 255 / 0.08);
   }
   .fd-bar[hidden] {
     display: none;

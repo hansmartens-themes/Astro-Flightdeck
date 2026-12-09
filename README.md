@@ -15,7 +15,7 @@ A free Astro theme: a ready-made website for a software product (SaaS). It has a
 - **Light and dark mode,** the same layout in both, with a button in the header.
 - **Two heroes:** Night, the default, near-black in both modes with a soft glow of the site's colour rising behind the dashboard, or Daylight, white in light mode. The homepage's heading ends in a line highlighted in the site's colour, with white words.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
-- **A fixed header:** a see-through bar with a blur and a fine line under it, below a black announcement bar. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
+- **A fixed header:** a see-through bar with a blur, below a black announcement bar, with no line under either. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
 - **Docs** at `/docs/`: one Markdown file per page, in groups.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
 - **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
