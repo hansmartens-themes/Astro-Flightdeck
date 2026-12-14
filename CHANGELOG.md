@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Fixed
+
+- **No line above the header:** once the page scrolls, no thin strip of the announcement bar shows above the header any more, in dark or light mode. The bar is often a fraction of a pixel taller than a whole number (40.4px), and its height was rounded down, so the header stuck just below the top of the screen with that fraction of the bar above it. It's rounded up now (`src/components/site/SiteHeader.astro`).
+
 ### Changed
 
 - **Share buttons under a post, as in Velocity:** the floating share bar is gone (`ShareBar.astro` and its words in the four languages). Under the text, beside the way back to the blog, are Velocity's own share buttons again (`ShareButtons.astro`): X, LinkedIn and copy the link.
