@@ -169,7 +169,7 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 
 /* The announcement bar: a black strip above the header, the same as the
-   foot of the Night hero, without a line under it, which Hans asked for.
+   foot of the Night hero, without a line under it.
    The 1px edge stays, transparent, so the page's measurements hold. */
 [data-color="blue"] .fx-announce {
   background: oklch(8% 0.004 var(--rk-hue)) !important;
