@@ -58,6 +58,7 @@ const es: SiteStrings = {
     more: 'Más',
     theme: 'El tema',
     license: 'Licencia',
+    getTheme: 'Consigue el tema',
     product: 'Producto',
   },
   form: {

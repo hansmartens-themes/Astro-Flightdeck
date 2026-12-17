@@ -164,7 +164,7 @@ export const settings = {
     closable: false,
     id: 'flightdeck-demo',
     items: [
-      { href: 'https://github.com/hansmartensdev/Astro-Flightdeck', key: 'announcement.first' },
+      { href: '/#features', key: 'announcement.first' },
       { href: '/docs/', key: 'announcement.docs', icon: 'book-open' },
     ],
   },

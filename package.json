@@ -1,10 +1,10 @@
 {
   "name": "astro-flightdeck",
   "version": "1.0.0",
-  "description": "Astro Flightdeck: a free Astro 7 theme for a software product: a homepage, pricing, docs and a blog, built on Astro Rocket and Velocity by Southwell Media",
+  "description": "Astro Flightdeck: a premium Astro 7 theme for a software product: a homepage, pricing, docs and a blog, built on Astro Rocket and Velocity by Southwell Media",
   "type": "module",
   "author": "Hans Martens",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "astro",
     "astro-theme",
@@ -23,11 +23,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hansmartensdev/Astro-Flightdeck.git"
+    "url": "git+https://github.com/hansmartens-themes/Astro-Flightdeck.git"
   },
-  "homepage": "https://github.com/hansmartensdev/Astro-Flightdeck#readme",
+  "homepage": "https://hansmartens.dev/themes/astro-flightdeck/",
   "bugs": {
-    "url": "https://github.com/hansmartensdev/Astro-Flightdeck/issues"
+    "url": "https://github.com/hansmartens-themes/Astro-Flightdeck/issues"
   },
   "scripts": {
     "dev": "astro dev",
@@ -47,6 +47,7 @@
     "check:registry": "node scripts/check-registry.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/mdx": "8.1.6",
     "@astrojs/netlify": "8.2.14",
     "@astrojs/node": "11.1.14",
@@ -92,7 +93,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.175.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

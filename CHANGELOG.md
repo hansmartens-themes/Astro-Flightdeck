@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## Unreleased
+## 1.0.0 (17 December 2026)
+
+The first release of Astro Flightdeck as a premium theme.
 
 ### Fixed
 
@@ -14,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A premium theme:** Astro Flightdeck comes with its own licence now ([LICENSE](LICENSE)), the same for every buyer: build as many websites with it as you like, for yourself and for your clients, and change it as much as you like; don't share or sell the theme itself. The parts from others keep their own licences ([THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). The README, the docs, `site.config.ts`, `package.json` and the footer say so, and link to the theme's page on hansmartens.dev and its repository in hansmartens-themes. The open-source files (contributing, code of conduct, funding, the security policy and the pull request template) are gone.
+- **Ready for Cloudflare:** the Cloudflare adapter and Wrangler come with the theme (`wrangler.toml`), and the demo runs at astro-flightdeck.hansmartens.workers.dev.
 - **The AI kit, written for your site:** `AGENTS.md`, the rules (now `.agents/rules.md`), the seven skills (now `start-site`, `add-page`, `add-component`, `add-content`, `add-locale`, `connect-forms` and `rebrand`, without the `velocity-` prefix) and the docs page "Working with Claude Code" describe the theme as it is, for building your own site with an AI assistant. Steps and settings that weren't true of the theme are corrected, and neither the rules nor the comments in the code describe an upgrade tool.
 - **`/llms.txt`:** a plain-text summary of the site for AI tools, built from `site.config.ts`, the menu, the projects and the posts (`src/pages/llms.txt.ts`).
 - **Horizon in every dark hero:** the Night hero (and Daylight in dark mode) has the site's colour coming in at its top edge: a thin bright line with a soft wash under it, and small, faint dots below it that fade out towards the foot and the sides, on every page (`.rk-hero__horizon` and `.rk-hero__dots` in `RocketHero.astro`). They take the place of the grid of fine lines and the column of dots; the glow at the hero's foot stays. A Daylight hero in light mode keeps its faint lines.

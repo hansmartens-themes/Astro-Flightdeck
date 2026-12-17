@@ -64,6 +64,7 @@ const nl: SiteStrings & UIStrings = {
     more: 'Meer',
     theme: 'Het thema',
     license: 'Licentie',
+    getTheme: 'Koop het thema',
     rights: '© {year} {name}. Alle rechten voorbehouden.',
     builtWith: 'Gemaakt met Velocity',
     product: 'Product',

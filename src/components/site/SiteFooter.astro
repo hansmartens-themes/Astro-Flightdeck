@@ -22,8 +22,9 @@ type Props = ComponentProps<typeof Footer>;
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
-// The theme on GitHub: the credit and the demo's "The theme" column.
-const repo = 'https://github.com/hansmartensdev/Astro-Flightdeck';
+// The theme's repository is private, so the demo links to the theme's page on
+// hansmartens.dev: the credit and "Get the theme" in the "The theme" column.
+const themePage = 'https://hansmartens.dev/themes/astro-flightdeck/';
 // The theme's credit: names, the same in every language.
 const credit = { theme: 'Astro Flightdeck', author: 'Hans Martens' };
 // The person's own profiles, from site.config.ts → socialLinks.
@@ -60,8 +61,7 @@ const linkGroups = [
           links: [
             ...(settings.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale) }] : []),
             { label: t('nav.components'), href: localizeRoute('components', locale) },
-            { label: t('nav.github'), href: repo, external: true },
-            { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
+            { label: t('footer.getTheme'), href: themePage, external: true },
           ],
         },
       ]
@@ -88,7 +88,7 @@ const linkGroups = [
       <a href={localizeRoute('privacy', locale)} class="fd-credit">{t('privacy.link')}</a>
     </p>
     <p class="text-sm text-foreground-muted">
-      {t('footer.creditWith')} <a href={repo} class="fd-credit">{credit.theme}</a> {t('footer.creditBy')}{' '}
+      {t('footer.creditWith')} <a href={themePage} class="fd-credit">{credit.theme}</a> {t('footer.creditBy')}{' '}
       {credit.author}
     </p>
   </Fragment>
