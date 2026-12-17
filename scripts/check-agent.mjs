@@ -7,7 +7,7 @@
  *   npm run check:agent -- --strict         # warnings fail too
  *   npm run check:agent -- --write-baseline # record Velocity-owned files as they are now
  *
- * Every finding names the file, the rule in .agents/velocity.md it breaks, and the fix.
+ * Every finding names the file, the rule in .agents/rules.md it breaks, and the fix.
  * Errors exit 1. Warnings are printed but pass unless --strict is given.
  *
  * Rules
@@ -20,7 +20,7 @@
  *   links/broken           internal link, asset or #anchor that doesn't exist        (error)
  *   i18n/single-locale-page  a page with no other-language versions on a multilingual site (warning)
  *   forms/stub             a form Action that reports success but delivers nothing  (warning)
- *   ownership/edited       a Velocity-owned file changed since scaffold or upgrade   (warning)
+ *   ownership/edited       a file of Velocity's changed since the recorded baseline  (warning)
  *   strings/hardcoded      user-facing text written into a view or component         (warning)
  *   content/placeholder    a [[placeholder: …]] marker or an empty MediaSlot still on a page (warning)
  *   config/default-identity  site.config.ts still has the scaffold's name, author or email, or the build uses example.com (warning)
@@ -34,7 +34,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const BASELINE = '.velocity/baseline.json';
-const RULES_DOC = '.agents/velocity.md';
+const RULES_DOC = '.agents/rules.md';
 
 const RULES = {
   'i18n/missing-key': { severity: 'error', ref: 'Rules → No hardcoded user-facing strings' },
@@ -46,7 +46,7 @@ const RULES = {
   'links/broken': { severity: 'error', ref: 'Rules → Internal links' },
   'i18n/single-locale-page': { severity: 'warning', ref: 'Rules → Accessibility is tested' },
   'forms/stub': { severity: 'warning', ref: 'Rules → Forms' },
-  'ownership/edited': { severity: 'warning', ref: 'Who owns which files' },
+  'ownership/edited': { severity: 'warning', ref: "Velocity's files" },
   'strings/hardcoded': { severity: 'warning', ref: 'Rules → No hardcoded user-facing strings' },
   'content/placeholder': { severity: 'warning', ref: 'Rules → Placeholders' },
   'config/default-identity': { severity: 'warning', ref: 'Rules → Placeholders' },
@@ -208,7 +208,7 @@ export function checkUntranslated(dicts) {
         fix:
           `Translate them in src/i18n/translations/${locale}.ts.` +
           (builtIn.length
-            ? ` ${builtIn.length} are Velocity's built-in UI strings; add them to your translations file, not src/i18n/ui.ts, which upgrades replace.`
+            ? ` ${builtIn.length} are Velocity's built-in UI strings; add them to your translations file, not src/i18n/ui.ts, which only holds en, es and fr.`
             : ''),
       }),
     );
@@ -382,7 +382,7 @@ export function checkBuild(root, distRel, { keyIsRaw = () => false, defaultLocal
       once(`single:${page}`, finding('i18n/single-locale-page', {
         file,
         message: `${url} exists in one language only, so ${locales.filter((l) => l !== defaultLocale).map((l) => `/${l}/`).join(' and ')} visitors can't reach it in theirs.`,
-        fix: `Build pages with the velocity-add-page skill: a view in src/views/, wrappers in src/pages/ and src/pages/[lang]/, and a route with translated slugs in src/config/nav.config.ts. If the page is deliberately single-language, add a ${SINGLE_LANGUAGE} comment to its file in src/pages/.`,
+        fix: `Build pages with the add-page skill: a view in src/views/, wrappers in src/pages/ and src/pages/[lang]/, and a route with translated slugs in src/config/nav.config.ts. If the page is deliberately single-language, add a ${SINGLE_LANGUAGE} comment to its file in src/pages/.`,
       }));
     }
     const csp = html.match(/<meta[^>]+http-equiv=["']content-security-policy["'][^>]*>/i)?.[0];
@@ -549,7 +549,7 @@ export function checkFormStubs(root) {
             message: endpoint
               ? `actions.${name} discards submissions unless ${endpoint} is set where the server runs (it isn't set here), yet visitors are told their message was sent.`
               : `actions.${name} reports success but delivers nothing. Visitors think their message was sent.`,
-            fix: 'Set the endpoint variable named above in .env and on the host, or wire a provider (see the velocity-connect-forms skill) and delete the @velocity-stub line. Either way, send a real test message first. Secrets go through astro:env.',
+            fix: 'Set the endpoint variable named above in .env and on the host, or wire a provider (see the connect-forms skill) and delete the @velocity-stub line. Either way, send a real test message first. Secrets go through astro:env.',
           }));
         }
       });
@@ -565,7 +565,7 @@ export function checkFormStubs(root) {
  * at 2.7.4). Astro Flightdeck (like Astro Rocket) has no velocity-manifest.json, so this list stands in
  * for it: the hardcoded-text rule leaves these to Velocity, as before.
  */
-const VELOCITY_FILES = ["src/components/ui/", "src/components/seo/", "src/components/layout/", "src/layouts/", "src/lib/", "src/styles/tokens/", "src/styles/themes/", "src/styles/global.css", "src/content.config.ts", "tsconfig.json", "eslint.config.js", ".prettierrc", ".prettierignore", ".gitignore", "vercel.json", "netlify.toml", "wrangler.toml", "integrations/", "src/lib/forms.ts", "vitest.config.ts", "playwright.config.ts", ".nvmrc", ".github/workflows/deploy.yml", "src/i18n/ui.ts", "src/i18n/config.ts", "src/i18n/index.ts", "src/i18n/paths.ts", "src/components/layout/LanguageSwitcher.astro", "src/pages/og/", "src/pages/rss.xml.ts", "src/pages/404.astro", "tests/e2e/site.ts", "src/components/hero/", ".agents/velocity.md", ".agents/components.md", ".agents/skills/", ".claude/skills/", "scripts/check-agent.mjs", "src/components/blocks/"];
+const VELOCITY_FILES = ["src/components/ui/", "src/components/seo/", "src/components/layout/", "src/layouts/", "src/lib/", "src/styles/tokens/", "src/styles/themes/", "src/styles/global.css", "src/content.config.ts", "tsconfig.json", "eslint.config.js", ".prettierrc", ".prettierignore", ".gitignore", "vercel.json", "netlify.toml", "wrangler.toml", "integrations/", "src/lib/forms.ts", "vitest.config.ts", "playwright.config.ts", ".nvmrc", ".github/workflows/deploy.yml", "src/i18n/ui.ts", "src/i18n/config.ts", "src/i18n/index.ts", "src/i18n/paths.ts", "src/components/layout/LanguageSwitcher.astro", "src/pages/og/", "src/pages/rss.xml.ts", "src/pages/404.astro", "tests/e2e/site.ts", "src/components/hero/", ".agents/rules.md", ".agents/components.md", ".agents/skills/", ".claude/skills/", "scripts/check-agent.mjs", "src/components/blocks/"];
 
 /** Files Velocity ships (velocity-manifest.json → files.safe, else VELOCITY_FILES). */
 export function velocityOwnedFiles(root) {
@@ -579,7 +579,7 @@ export function velocityOwnedFiles(root) {
 export function writeBaseline(root) {
   const files = Object.fromEntries(velocityOwnedFiles(root).map((rel) => [rel, sha256(fs.readFileSync(path.join(root, rel)))]));
   fs.mkdirSync(path.join(root, path.dirname(BASELINE)), { recursive: true });
-  fs.writeFileSync(path.join(root, BASELINE), JSON.stringify({ note: 'Written by check:agent. Rewrite after an upgrade with npm run check:agent -- --write-baseline.', files }, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, BASELINE), JSON.stringify({ note: 'Written by check:agent. Rewrite it after a deliberate change to these files with npm run check:agent -- --write-baseline.', files }, null, 2) + '\n');
   return Object.keys(files).length;
 }
 
@@ -594,8 +594,8 @@ export function checkOwnership(root) {
     if (!fs.existsSync(abs) || sha256(fs.readFileSync(abs)) === hash) continue;
     out.push(finding('ownership/edited', {
       file: rel,
-      message: 'This file is Velocity-owned and the next upgrade replaces it, losing the edit.',
-      fix: 'Make the change in a file you own (src/components/site/, src/views/, src/components/patterns/, src/styles/theme.css, translations), or tell the user the edit will need reapplying after upgrades.',
+      message: "This file holds Velocity's code and has changed since the baseline was recorded.",
+      fix: 'If the change is meant, record it with npm run check:agent -- --write-baseline. Otherwise prefer the site\'s own files (src/components/site/, src/views/, src/components/patterns/, src/styles/theme.css, the translations).',
     }));
   }
   return { findings: out, skipped: false };
@@ -698,8 +698,7 @@ async function loadTypeScript(root) {
 
 /**
  * Files to scan for hardcoded text: every .astro and .tsx under src/, except
- * Velocity-owned files the project hasn't touched (they're Velocity's to fix,
- * and upgrades replace them). With a baseline, a Velocity-owned file counts as
+ * Velocity-owned files the project hasn't touched (they're Velocity's to fix). With a baseline, a Velocity-owned file counts as
  * the project's once it changes; without one, Velocity-owned paths are skipped.
  */
 function hardcodedFiles(root) {
@@ -851,7 +850,7 @@ export function checkHeadings(root, distRel) {
     out.push(finding('a11y/multiple-h1', {
       file: `${distRel}/${page}`,
       message: `/${page.replace(/index\.html$/, '').replace(/\.html$/, '')} has ${count} <h1> elements; screen readers and search engines expect one.`,
-      fix: 'Keep the Hero or PageHeader heading as the only <h1> and make the others <h2>. Check sections you added: a section heading is an <h2>.',
+      fix: 'Keep the hero\'s heading (RocketHero, or a post\'s title) as the only <h1> and make the others <h2>. Check sections you added: a section heading is an <h2>.',
     }));
   }
   return out;
@@ -887,7 +886,7 @@ export async function run(root, { strict = false } = {}) {
   findings.push(...checkFormStubs(root));
   const ownership = checkOwnership(root);
   findings.push(...ownership.findings);
-  if (ownership.skipped) notes.push(`No ${BASELINE}, so edits to Velocity-owned files weren't checked. Run npm run check:agent -- --write-baseline on a clean checkout to start tracking.`);
+  if (ownership.skipped) notes.push(`No ${BASELINE}, so edits to Velocity's files weren't checked. Run npm run check:agent -- --write-baseline on a clean checkout to start tracking.`);
   findings.push(...(await checkHardcoded(root)));
   findings.push(
     ...checkPlaceholders(root, distRel, dicts),
@@ -901,7 +900,7 @@ export async function run(root, { strict = false } = {}) {
   return { ok: errors === 0, errors, warnings, findings, notes };
 }
 
-/** Human-readable report: findings grouped by rule, at most 20 per rule, each group with its velocity.md reference and fix. */
+/** Human-readable report: findings grouped by rule, at most 20 per rule, each group with its rules.md reference and fix. */
 export function format(result) {
   const lines = [];
   const groups = Map.groupBy ? Map.groupBy(result.findings, (f) => f.rule) : new Map();

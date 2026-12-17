@@ -81,6 +81,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
+  {/* Horizon: the site's colour coming in at the hero's top edge, a thin
+      bright line with a soft wash under it, and faint dots below it. */}
+  <span class="rk-hero__horizon" aria-hidden="true"></span>
+  <span class="rk-hero__dots" aria-hidden="true"></span>
   {/* The second pattern, below the dots: a fine grid of lines, seen only in
       an oval low in the hero, its lines tinted with the site's colour. */}
   {grid && <span class="rk-hero__grid" aria-hidden="true"></span>}
@@ -596,6 +600,77 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       gap: 56px;
     }
   }
+  /* Horizon, on every dark hero (Night, and Daylight in dark mode): the
+     site's colour coming in at the hero's top edge, a soft wash from that
+     edge and a thin bright line along it with a little glow of its own,
+     fading out towards the sides; under it small, faint white dots 24px
+     apart, fading out towards the foot and the sides (on a desktop only in
+     the middle). It takes the place of the grid of lines and the column of
+     dots. Still, and the same in both modes, as the hero is. The glow at
+     the hero's foot stays. */
+  .rk-hero__horizon,
+  .rk-hero__dots {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .rk-hero__horizon {
+    inset: 0 0 auto;
+    height: 420px;
+    background: radial-gradient(70% 100% at 50% 0%, color-mix(in oklch, var(--brand-500) 34%, transparent), transparent 70%);
+  }
+  .rk-hero__horizon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, color-mix(in oklch, var(--brand-500) 90%, white) 30%, color-mix(in oklch, var(--brand-500) 90%, white) 70%, transparent);
+    box-shadow: 0 0 18px 2px color-mix(in oklch, var(--brand-500) 70%, transparent);
+  }
+  .rk-hero__dots {
+    inset: 0;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    background-position: center top;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 95%),
+      linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 95%),
+      linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
+    mask-composite: intersect;
+  }
+  /* The homepage's hero holds the dashboard: there the dots stop above it. */
+  .rk-hero--full .rk-hero__dots {
+    bottom: auto;
+    height: 560px;
+  }
+  @media (min-width: 1024px) {
+    .rk-hero__dots {
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 95%),
+        linear-gradient(to right, transparent 8%, #000 32%, #000 68%, transparent 92%);
+      mask-image:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 95%),
+        linear-gradient(to right, transparent 8%, #000 32%, #000 68%, transparent 92%);
+    }
+  }
+  /* Horizon replaces the grid of lines and the column of dots on a dark
+     hero; a Daylight hero in light mode keeps its own look without it. */
+  .rk-hero.dark .rk-hero__grid,
+  :global(html.dark) .rk-hero__grid,
+  .rk-hero.dark::after,
+  :global(html.dark) .rk-hero::after {
+    display: none;
+  }
+  :global(html:not(.dark)) .rk-hero--daylight .rk-hero__horizon,
+  :global(html:not(.dark)) .rk-hero--daylight .rk-hero__dots {
+    display: none;
+  }
+
   /* Daylight (theme.config.mjs → hero: 'daylight'), in light mode: a white
      ground with one soft glow of the site's paler colour low in it, a grid
      of faint dark lines and the heading in the page's dark text. In dark

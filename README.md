@@ -104,7 +104,7 @@ Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each s
 
 A site has one language, `language` in `theme.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the plans, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. The demo's posts are in English only, so a site in another language starts with an empty blog.
 
-For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
+For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `add-locale` skill in `.agents/skills/` walks through it.
 
 ## Deploying
 
@@ -125,7 +125,11 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Working with AI assistants
 
-`AGENTS.md` and `.agents/velocity.md` tell an AI coding assistant (Claude Code, Codex, Cursor and others) where things are and which rules keep a change in line with the theme. The skills in `.agents/skills/` walk it through common tasks: a new page, a component, content, a language, the forms, a new brand.
+`AGENTS.md` (which `CLAUDE.md` points Claude Code to) and `.agents/rules.md` tell an AI coding assistant (Claude Code, Codex, Cursor and others) what the theme is, that the demo's product, customers, people, quotes, prices and figures are made up, where things live, and which rules keep a change working in light and dark mode and in both hero looks. `.agents/components.md` describes each of Velocity's components.
+
+The skills in `.agents/skills/`, with the same in `.claude/skills/` for Claude Code, walk it through common tasks. Start with `start-site`: it asks about your product, writes a short brief to `.agents/site.md` and replaces the demo with your own name, words, plans and content, leaving a marked placeholder wherever a fact is missing. The others are `add-page`, `add-component`, `add-content`, `add-locale`, `connect-forms` and `rebrand`.
+
+`pnpm validate` ends with `check:agent`, which checks the source and the build for missing words, scripts the Content Security Policy would block, broken links, placeholders and more, and says for each finding what to fix.
 
 ## Credits and licence
 
