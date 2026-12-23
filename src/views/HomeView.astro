@@ -236,6 +236,12 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
       radial-gradient(30% 26% at 50% 40%, color-mix(in oklch, var(--brand-500) 75%, transparent), transparent 78%),
       radial-gradient(50% 48% at 50% 44%, color-mix(in oklch, var(--brand-600) 60%, transparent), transparent 78%);
   }
+  /* The glow reaches past the dashboard on each side; the hero clips it at
+     the screen's edges, so on a phone it can't make the page wider than the
+     screen. Only sideways: the glow keeps its full height. */
+  :global(.rk-hero:has(.fd-hero-mock)) {
+    overflow-x: clip;
+  }
   /* Daylight in light mode: the same glow in the paler 300. */
   :global(html:not(.dark) .rk-hero--daylight) .fd-hero-mock::before {
     background:

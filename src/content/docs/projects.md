@@ -24,17 +24,17 @@ The fields are described in `src/config/collections.ts`:
 | `tags` | Topics; each has its own page, `/customers/tag/<tag>/` |
 | `cover`, `coverAlt` | A picture for the card, in `src/assets/`, and what it shows |
 | `hero` | A picture for the story's own page when it has no `gallery` |
-| `gallery` | Pictures and videos to swipe through beside the story's title (see below) |
+| `gallery` | Pictures and videos shown one at a time under the story's hero (see below) |
 | `client` | The customer, in the facts |
 | `services` | What they use, "Uses" in the facts |
-| `url`, `repo` | Optional: the customer's site and code, the two buttons under the title |
+| `url`, `repo` | Optional: the customer's site and code, the two buttons in the story's hero, under the description |
 | `urlLabel` | The words on the first button, such as `View the demo`; without it, the button says "Visit the site" in the site's language |
 | `featured`, `order` | Featured stories come first, then by `order`, lower first |
 | `draft` | `true` keeps it off the site |
 
 ## The gallery
 
-A story's page is built like a blog post, on the page's own background: under the breadcrumbs comes the gallery, where a post has its cover, then the title, the facts and the buttons, then the text. Each slide is a picture in `src/assets/` or a video in `public/`:
+A story's page opens with a hero, as every page does, centred: the breadcrumbs, the category in the pill, the title, the description and the buttons to the site and the code. Under it, on the page, is a card with the gallery running its full width at the top and the story's facts under it (the customer, "Customer since" and "Uses"), then the text. Each slide is a picture in `src/assets/` or a video in `public/`:
 
 ```yaml
 gallery:
@@ -46,14 +46,17 @@ gallery:
 ```
 
 - The paths of pictures and posters are relative to the story's file; a video's path starts at `public/`.
-- A visitor swipes, uses the arrows or the dots, or the arrow keys.
-- The first picture loads at once and the others when they're needed. A video loads nothing until it's played, shows its poster until then, and stops when the visitor swipes away.
-- One picture is shown whole at its own shape; several pictures and a video are shown at 16:9.
+- One large picture shows at a time, on a dark panel lit in the site's colour from the top, the same in both modes, with the previous and next buttons, a count and a pause button in a capsule at its foot, and a row of small pictures under it to jump to one. With one picture there are none of these.
+- A visitor swipes, uses the buttons, taps a small picture, or uses the arrow keys once the gallery has focus.
+- It moves on to the next picture by itself every five seconds and starts again after the last. It waits while someone uses the keyboard in it, while a video plays, while it's off the screen and while the tab is hidden; with reduced motion it doesn't move by itself.
+- The first picture loads at once and the others when they're needed. A video loads nothing until it's played, shows its poster until then, and stops when the gallery moves on.
+- The whole gallery fits on the screen under the header, on a phone, a tablet and a laptop.
 - Without a `gallery`, the page shows the `hero` or `cover` picture, and without a picture, the drawn cover.
+- Its words, such as the buttons' names and the count, are under `projectsPage.gallery` in the translations.
 
 ## Where stories show
 
-- `/customers/` shows them all, three to a row and twelve to a page, with the tags above.
-- A story's page shows its facts, its links, its gallery or cover, its text with a table of contents, and up to three more stories, three in a row.
+- `/customers/` shows them all, three to a row and twelve to a page, with the tags in the hero above them.
+- A story's page shows the hero with its links, the card with its gallery or cover and its facts, its text with a table of contents, the way back to Customers, up to three more stories in a row, and the closing band.
 
 The demo's six stories in `src/content/projects/en/` are examples: the companies, people, quotes and figures are made up. Replace them with your own customers' stories, with their permission.

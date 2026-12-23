@@ -5,7 +5,7 @@ group: The theme
 order: 5
 ---
 
-The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host (`integrations/deploy-target.mjs`): Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. Cloudflare needs its adapter first: `pnpm add @astrojs/cloudflare`.
+The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host (`integrations/deploy-target.mjs`): Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. All four adapters are installed with the theme.
 
 At your host, set:
 

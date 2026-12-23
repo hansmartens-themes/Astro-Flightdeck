@@ -13,7 +13,7 @@ Posts and projects are read from the folder for the language: `src/content/blog/
 
 The pages keep their English addresses (`/pricing/`, `/about/`) in every language.
 
-These docs and the components page are in English in every language.
+The docs' text and the components page are in English in every language; the docs' own labels, such as "All docs pages" and the previous and next links, are under `docsPage` in the translations and follow the site's language.
 
 ## Several languages on one site
 

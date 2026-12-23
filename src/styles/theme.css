@@ -293,3 +293,40 @@ html:not(.dark) .rk-hero--daylight :is(a, button).bg-transparent.border[class~="
 html:not(.dark) .rk-hero--daylight :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:hover {
   border-color: var(--brand-500);
 }
+
+/* Moving between pages: the old page goes at once and the new one shows
+   straight away, with its own rise, as on a first visit. The browser used
+   to cross-fade them (@view-transition in global.css): halfway through, the
+   two pages showed at half strength over the light page's colour, so in
+   light mode the near-black hero washed out to grey for a moment, which
+   read as a flash. The view transition stays on, so the browser keeps the
+   old page on screen until the new one is ready. */
+::view-transition-group(*),
+::view-transition-new(*) {
+  animation: none;
+}
+::view-transition-old(*) {
+  animation: none;
+  opacity: 0;
+}
+
+/* The picture after a blog post's hero (the cover), pulled up over the
+   hero's foot, which leaves room for it (RocketHero `overlap`). */
+:root {
+  --entry-overlap: 160px;
+}
+@media (max-width: 639px) {
+  :root {
+    --entry-overlap: 72px;
+  }
+}
+.entry-media {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--entry-overlap));
+}
+/* The page under the hero stays where it is: the picture rises out of it
+   (without this, its margin would pull the page's background up too). */
+.rk-read--hero {
+  display: flow-root;
+}
