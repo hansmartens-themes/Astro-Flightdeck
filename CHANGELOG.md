@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.1 (23 December 2026)
+
+### Added
+
+- **Pictures in the demo stories' galleries:** every demo customer story's gallery shows four pictures of the theme's own pages (Home, Pricing, Customers and Docs) on a laptop, so the slider can be seen at work (`src/assets/customers/`). Replace them with pictures of your customers' own work.
+
+### Changed
+
+- **The gallery's panel is a neutral grey:** the panel behind the gallery's pictures was lit in the site's colour, which clashed with pictures of the same colour. It's a neutral grey with a faint white light from the top now, a light grey in light mode, with a fine edge, so it sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
+
 ## 1.1.0 (23 December 2026)
 
 ### Added
