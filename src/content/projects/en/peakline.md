@@ -10,6 +10,15 @@ tags: ["Web Vitals", "Visitors"]
 services: ["Web Vitals", "Visitors", "Uptime"]
 order: 2
 locale: en
+gallery:
+  - src: ../../../assets/customers/home.webp
+    alt: "Flightdeck's homepage in dark mode, on a laptop"
+  - src: ../../../assets/customers/pricing.webp
+    alt: "Flightdeck's pricing page in dark mode, on a laptop"
+  - src: ../../../assets/customers/customers.webp
+    alt: "Flightdeck's customer stories in dark mode, on a laptop"
+  - src: ../../../assets/customers/docs.webp
+    alt: "Flightdeck's docs in dark mode, on a laptop"
 ---
 
 ## Before

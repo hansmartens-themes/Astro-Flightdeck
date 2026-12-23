@@ -46,12 +46,13 @@ gallery:
 ```
 
 - The paths of pictures and posters are relative to the story's file; a video's path starts at `public/`.
-- One large picture shows at a time, on a dark panel lit in the site's colour from the top, the same in both modes, with the previous and next buttons, a count and a pause button in a capsule at its foot, and a row of small pictures under it to jump to one. With one picture there are none of these.
+- One large picture shows at a time, on a neutral grey panel with a faint white light from the top (a light grey in light mode), with the previous and next buttons, a count and a pause button in a capsule at its foot, and a row of small pictures under it to jump to one. With one picture there are none of these.
 - A visitor swipes, uses the buttons, taps a small picture, or uses the arrow keys once the gallery has focus.
 - It moves on to the next picture by itself every five seconds and starts again after the last. It waits while someone uses the keyboard in it, while a video plays, while it's off the screen and while the tab is hidden; with reduced motion it doesn't move by itself.
 - The first picture loads at once and the others when they're needed. A video loads nothing until it's played, shows its poster until then, and stops when the gallery moves on.
 - The whole gallery fits on the screen under the header, on a phone, a tablet and a laptop.
 - Without a `gallery`, the page shows the `hero` or `cover` picture, and without a picture, the drawn cover.
+- The demo's stories all show the same four pictures of the theme's own pages, from `src/assets/customers/`. Replace them with pictures of each customer's own site or app, or take the `gallery` out.
 - Its words, such as the buttons' names and the count, are under `projectsPage.gallery` in the translations.
 
 ## Where stories show
