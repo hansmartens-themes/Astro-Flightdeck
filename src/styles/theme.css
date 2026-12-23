@@ -8,9 +8,10 @@
 
 @import './themes/midnight.css';
 
-/* The colour: blue, Tailwind CSS's blue scale (v4). BaseLayout puts
-   `color` from src/config/theme.config.mjs on <html> as data-color, and the
-   scale below colours the whole site. */
+/* The colour: blue (the default) or violet, Tailwind CSS's blue and violet
+   scales (v4). BaseLayout puts `color` from src/config/theme.config.mjs on
+   <html> as data-color, and the matching scale below colours the whole
+   site. */
 :root,
 [data-color="blue"] {
   /* Astro Flightdeck's blue: Tailwind CSS's blue scale (v4), bright and
@@ -30,6 +31,23 @@
   --brand-800: oklch(42.4% 0.199 265.638);
   --brand-900: oklch(37.9% 0.146 265.522);
   --brand-950: oklch(28.2% 0.091 267.935);
+}
+[data-color="violet"] {
+  /* Violet: Tailwind CSS's violet scale (v4), between the blue and a
+     purple. White text keeps at least 4.5:1 on the 600 (buttons) and the
+     700 (hover). */
+  --rk-hue: 293;
+  --brand-50: oklch(96.9% 0.016 293.756);
+  --brand-100: oklch(94.3% 0.029 294.588);
+  --brand-200: oklch(89.4% 0.057 293.283);
+  --brand-300: oklch(81.1% 0.111 293.571);
+  --brand-400: oklch(70.2% 0.183 293.541);
+  --brand-500: oklch(60.6% 0.25 292.717);
+  --brand-600: oklch(54.1% 0.281 293.009);
+  --brand-700: oklch(49.1% 0.27 292.581);
+  --brand-800: oklch(43.2% 0.232 292.759);
+  --brand-900: oklch(38% 0.189 293.745);
+  --brand-950: oklch(28.3% 0.141 291.089);
 }
 
 /*
@@ -171,7 +189,7 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 /* The announcement bar: a black strip above the header, the same as the
    foot of the Night hero, without a line under it.
    The 1px edge stays, transparent, so the page's measurements hold. */
-[data-color="blue"] .fx-announce {
+[data-color] .fx-announce {
   background: oklch(8% 0.004 var(--rk-hue)) !important;
   border-bottom: 1px solid transparent;
 }

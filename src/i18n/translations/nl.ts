@@ -585,6 +585,14 @@ const nl: SiteStrings & UIStrings = {
     copied: 'Gekopieerd',
     copyLabel: 'De code kopiëren',
   },
+  /** De zwevende balk onder een bericht (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Dit bericht delen',
+    share: 'Delen',
+    copy: 'De link kopiëren',
+    copied: 'De link is gekopieerd.',
+    shareOn: 'Delen op {network}',
+  },
   blogPage: {
     readMore: 'Lees het artikel',
     description:
