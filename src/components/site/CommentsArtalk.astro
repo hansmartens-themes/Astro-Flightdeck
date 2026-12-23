@@ -58,12 +58,19 @@ Astro.csp?.insertStyleResource({ resource: new URL(cssUrl).origin, kind: 'elemen
     min-height: 0;
     color: var(--color-foreground-muted);
   }
-  /* Artalk's accent in the site's brand colour. */
+  /* Artalk's accent in the site's colour: the 600 on the light page, the
+     lighter 400 in dark mode (--brand-text, which it used before, isn't
+     defined in this theme, so Artalk lost its accent). Both keep 4.5:1. */
   :global(.artalk),
   :global(.atk-layer-wrap) {
-    --at-color-main: var(--brand-text);
-    --at-color-light: var(--brand-text);
+    --at-color-main: var(--brand-600);
+    --at-color-light: var(--brand-600);
     --at-color-bg-light: color-mix(in oklch, var(--brand-500) 12%, transparent);
+  }
+  :global(.dark .artalk),
+  :global(.dark .atk-layer-wrap) {
+    --at-color-main: var(--brand-400);
+    --at-color-light: var(--brand-400);
   }
   :global(.artalk .atk-send-btn),
   :global(.atk-layer-wrap .atk-send-btn) {

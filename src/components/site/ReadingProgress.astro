@@ -32,8 +32,11 @@
     transform: scaleX(0);
     transform-origin: left;
   }
+  /* In dark mode the colour's lighter 400 (--brand-text, which it used
+     before, isn't defined in this theme, so the bar never showed in dark
+     mode). */
   :global(.dark) .rk-progress__bar {
-    background: var(--brand-text);
+    background: var(--brand-400);
   }
 </style>
 

@@ -248,6 +248,7 @@ const fr: SiteStrings = {
     quotes: {
       eyebrow: "Ce qu'on en dit",
       title: "Des studios et des boutiques l'utilisent chaque jour",
+      rating: '5 étoiles sur 5',
       items: [
         {
           quote: 'Nous avions trois outils de surveillance et un tableur. Maintenant nous avons une page par client, et les clients la lisent eux-mêmes.',

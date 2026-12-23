@@ -186,11 +186,9 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   --color-foreground-muted: oklch(84% 0.015 285);
 }
 
-/* The announcement bar: a black strip above the header, the same as the
-   foot of the Night hero, without a line under it.
-   The 1px edge stays, transparent, so the page's measurements hold. */
+/* The announcement bar (fx/AnnounceBar.astro) has no line under it: the 1px
+   edge stays, transparent, so the page's measurements hold. */
 [data-color] .fx-announce {
-  background: oklch(8% 0.004 var(--rk-hue)) !important;
   border-bottom: 1px solid transparent;
 }
 

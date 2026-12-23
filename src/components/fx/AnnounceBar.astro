@@ -2,9 +2,13 @@
 /**
  * AnnounceBar: the bar above the header for launches and news.
  *
- * A gradient in the site's colour with one or two announcements side by side,
- * divided by a thin line. Each is one link: an optional label ("New"), a bold
- * title, a short line and an arrow. On a phone only the label and title show,
+ * A strip in the site's colour, as Astro Galaxy's: one even sweep from left to
+ * right, the brand's 800 into its 600 and on into a lighter 600 at the right
+ * end (0.04 lighter with blue, 0.06 with violet, so white keeps 4.5:1 there:
+ * 4.56:1 and 4.81:1), with white text, the title underlined and a near-black
+ * label. One or two announcements sit side by side, divided by a thin line.
+ * Each is one link: an optional label ("NEW"), a bold title, a short line and
+ * an arrow. On a phone only the label and title show,
  * and only the first announcement, centred like the rest. With `closable`, a
  * close button hides the bar, and it stays closed for this `id`
  * (localStorage); give each new announcement a new id. Without it there's no
@@ -72,11 +76,19 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
 <style>
   .fx-announce {
     position: relative;
+    --fx-bar-lift: 0.04;
     color: #fff;
-    background:
-      radial-gradient(60% 140% at 50% 0%, rgb(255 255 255 / 0.14), transparent 70%),
-      linear-gradient(90deg, var(--brand-800), var(--brand-600) 50%, var(--brand-800));
+    background: var(--brand-600);
+    background: linear-gradient(
+      90deg in oklch,
+      var(--brand-800) 0%,
+      var(--brand-600) 45%,
+      oklch(from var(--brand-600) calc(l + var(--fx-bar-lift)) c h) 100%
+    );
     font-size: 14px;
+  }
+  :global([data-color='violet']) .fx-announce {
+    --fx-bar-lift: 0.06;
   }
   .fx-announce[hidden] {
     display: none;
@@ -102,9 +114,16 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     color: inherit;
     text-decoration: none;
   }
-  .fx-announce__link:hover b {
+  /* The title is underlined, so the bar reads as a link; the line thickens
+     on hover. */
+  .fx-announce__link b {
+    font-weight: 600;
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+  }
+  .fx-announce__link:hover b {
+    text-decoration-thickness: 2px;
   }
   .fx-announce__link:focus-visible,
   .fx-announce__close:focus-visible {
@@ -114,17 +133,18 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   }
   .fx-announce__tag {
     flex: none;
-    padding: 2px 9px;
+    padding: 2px 10px;
     border-radius: 999px;
-    /* The hero's soft silver, as its heading and light button. */
-    background: oklch(94% 0.012 var(--rk-hue));
-    box-shadow: inset 0 0 0 1px oklch(82% 0.018 var(--rk-hue));
-    color: oklch(16% 0.03 var(--rk-hue));
-    font-size: 12px;
-    font-weight: 700;
+    /* Near-black with a trace of the site's colour, as the header below. */
+    background: oklch(14% 0.02 var(--rk-hue));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
   .fx-announce__more {
-    color: rgb(255 255 255 / 0.9);
+    color: #fff;
   }
   .fx-announce__link :global(.fx-announce__arrow) {
     flex: none;

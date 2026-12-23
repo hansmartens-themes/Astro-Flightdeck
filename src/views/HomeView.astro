@@ -167,6 +167,9 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
       {quotes.map((q, i) => (
         <Card variant="elevated" padding="lg" class="rk-glass h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
           <figure class="flex h-full flex-col gap-4">
+            <span class="fd-stars" role="img" aria-label={t('home.quotes.rating')}>
+              {[0, 1, 2, 3, 4].map(() => <Icon name="star" size="sm" />)}
+            </span>
             <blockquote class="flex-1 leading-relaxed text-foreground-muted">{q.quote}</blockquote>
             <figcaption class="flex items-center gap-3 border-t border-border pt-4">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>
@@ -197,6 +200,20 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
 </LandingLayout>
 
 <style>
+  /* The stars above each quote: five, filled, in the site's colour (the 600 on
+     the light page, the lighter 400 in dark mode, both well over 3:1). */
+  .fd-stars {
+    display: flex;
+    gap: 2px;
+    color: var(--brand-600);
+  }
+  :global(.dark) .fd-stars {
+    color: var(--brand-400);
+  }
+  .fd-stars :global(svg) {
+    fill: currentColor;
+  }
+
   .fd-hero-actions {
     display: flex;
     flex-wrap: wrap;

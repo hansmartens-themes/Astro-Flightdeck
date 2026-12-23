@@ -287,6 +287,7 @@ const nl: SiteStrings & UIStrings = {
     quotes: {
       eyebrow: 'Wat mensen zeggen',
       title: "Studio's en webshops gebruiken het elke dag",
+      rating: '5 van de 5 sterren',
       items: [
         {
           quote: 'We hadden drie monitoringtools en een spreadsheet. Nu hebben we één pagina per klant, en de klanten lezen die zelf.',

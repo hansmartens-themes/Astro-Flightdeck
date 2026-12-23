@@ -246,6 +246,7 @@ const es: SiteStrings = {
     quotes: {
       eyebrow: 'Lo que dicen',
       title: 'Estudios y tiendas lo usan cada día',
+      rating: '5 de 5 estrellas',
       items: [
         {
           quote: 'Teníamos tres herramientas de monitorización y una hoja de cálculo. Ahora tenemos una página por cliente, y los clientes la leen ellos mismos.',

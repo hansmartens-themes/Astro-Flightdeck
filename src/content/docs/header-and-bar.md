@@ -13,7 +13,7 @@ From 1024px wide the header shows the menu; narrower screens get a menu button. 
 
 ## The announcement bar
 
-The bar sits above the header, on black, with one or two announcements. Each is a link with an optional label such as "New", a title and a line. Visitors can close it, unless `closable` is `false`.
+The bar sits above the header: a strip in the site's colour, from its deepest shade on the left to a lighter one on the right, with white text and one or two announcements. Each is a link with an optional label such as "NEW" on near-black, an underlined title and a line. Visitors can close it, unless `closable` is `false`.
 
 It's set in `announcement` in `src/config/theme.config.mjs`:
 
