@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **The announcement bar in the site's colour:** as Astro Galaxy's, one even sweep from the brand's 800 into its 600 and a lighter 600 at the right end, with white text, the title underlined and a near-black NEW label, in place of the black strip (`src/components/fx/AnnounceBar.astro`). White keeps 4.5:1 on every part of it: 4.56:1 at its lightest in blue, 4.81:1 in violet.
 - **Five stars on each quote:** the three cards under What people say on the homepage have five filled stars above the quote, in the site's colour, read out as "5 out of 5 stars" in the four languages (`src/views/HomeView.astro`). They're drawn only, with no rating data for search engines, as the demo's quotes are made up.
 
+### Changed
+
+- **The reading progress bar along the foot of the header:** on a post the bar now runs along the bottom edge of the sticky header and moves with it, as on Astro Galaxy, in place of the top of the window (`src/components/site/ReadingProgress.astro`).
+
 ### Fixed
 
 - **The reading progress bar shows in dark mode:** on a post it was invisible in dark mode, because its dark-mode colour pointed at a variable the theme doesn't have (`--brand-text`). It takes the colour's lighter 400 now (`--brand-400`, `src/components/site/ReadingProgress.astro`).
