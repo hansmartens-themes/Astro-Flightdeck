@@ -275,6 +275,7 @@ const en = {
     quotes: {
       eyebrow: 'What people say',
       title: 'Studios and shops use it every day',
+      rating: '5 out of 5 stars',
       items: [
         {
           quote: 'We had three monitoring tools and a spreadsheet. Now we have one page per client, and the clients read it themselves.',

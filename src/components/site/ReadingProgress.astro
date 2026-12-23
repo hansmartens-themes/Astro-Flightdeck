@@ -1,7 +1,7 @@
 ---
 /**
- * ReadingProgress: a thin bar in the brand colour along the top of the
- * window that fills as the
+ * ReadingProgress: a thin bar in the brand colour along the bottom edge of
+ * the sticky header, in both modes, that fills as the
  * reader moves down a post: empty at the top of the page, full at its foot.
  * Rendered by BlogLayout;
  * theme.config.mjs → effects.readingProgress turns it off.
@@ -9,7 +9,9 @@
  * Decorative (aria-hidden): the scroll bar says the same. It follows the
  * scroll without animating, so reduced motion changes nothing. The length
  * comes from scroll events and a ResizeObserver, never from a layout read
- * before first paint.
+ * before first paint. Its script moves it into the header's block
+ * (SiteHeader's `.fd-top`), where it's easier to see than at the top of
+ * the window; without that block it stays at the top.
  */
 ---
 
@@ -26,14 +28,24 @@
     height: 3px;
     pointer-events: none;
   }
+  /* In the header's block: along its bottom edge. */
+  :global(.fd-top) > .rk-progress {
+    position: absolute;
+    inset: auto 0 0;
+    /* Above the header itself (z-50). */
+    z-index: 51;
+  }
   .rk-progress__bar {
     height: 100%;
     background: var(--brand-fill);
     transform: scaleX(0);
     transform-origin: left;
   }
+  /* In dark mode the colour's lighter 400 (--brand-text, which it used
+     before, isn't defined in this theme, so the bar never showed in dark
+     mode). */
   :global(.dark) .rk-progress__bar {
-    background: var(--brand-text);
+    background: var(--brand-400);
   }
 </style>
 
@@ -44,6 +56,8 @@
     root.dataset.ready = 'true';
     const bar = root.firstElementChild as HTMLElement | null;
     if (!bar) return;
+    // Along the bottom of the sticky header, so it moves with it.
+    document.querySelector('.fd-top')?.appendChild(root);
 
     let end = 1;
     let ticking = false;
