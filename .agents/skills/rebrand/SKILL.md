@@ -17,19 +17,19 @@ In this theme the site's colour is the brand scale in `src/styles/theme.css`, th
 
 ## 2. Set the brand colour
 
-`color` in `theme.config.mjs` is `'blue'`, the theme's one colour: Tailwind CSS's blue scale (v4). The scale is set step by step in `src/styles/theme.css`, under `:root, [data-color="blue"]`, and every shade of the site's colour comes from it:
+`color` in `theme.config.mjs` is `'blue'` (the default) or `'violet'`: Tailwind CSS's blue and violet scales (v4). Each scale is set step by step in `src/styles/theme.css`, under `:root, [data-color="blue"]` and `[data-color="violet"]`, and every shade of the site's colour comes from the chosen one:
 
 | Token | What it is |
 |-------|------------|
 | `--brand-50` to `--brand-950` | The scale. The 600 is the buttons on a light page and the homepage heading's highlight block, with white text; the 700 their hover and the outline buttons' text in light mode; the 300 the cards' edges in light mode and the Daylight hero's glow; the 500 to 950 the hero's glow, the covers and the closing band. |
 | `--rk-hue` | The colour's hue, for the places that mix their own tint of it: the zebra's second background (`--rk-alt`), the dark backgrounds, the hero's silver and the covers. |
 
-To change the colour, replace those values with the new colour's scale in OKLCH (a Tailwind CSS v4 scale, or one built at the same lightness steps), and set `--rk-hue` to its hue. Then put its 600 and 800 as hex in `src/config/colors.mjs` (`colorHex.blue`): the favicon, the browser's `theme-color` and the share images read them.
+To switch between the two, set `color`. To use a colour of your own, replace the values of one scale with the new colour's scale in OKLCH (a Tailwind CSS v4 scale, or one built at the same lightness steps), and set its `--rk-hue` to its hue. Then put its 600 and 800 as hex in `src/config/colors.mjs` (`colorHex.blue` or `colorHex.violet`): the favicon, the browser's `theme-color` and the share images read them.
 
-- The name `blue` stays in `theme.config.mjs`, the `[data-color]` selector and `colors.mjs` whatever the colour is. To rename it, change all three, and the type of `color` at the top of `theme.config.mjs`.
+- The names `blue` and `violet` stay in `theme.config.mjs`, the `[data-color]` selectors and `colors.mjs` whatever the colour is. To rename one, change all three, and the type of `color` at the top of `theme.config.mjs`.
 - Measure again, for at least 4.5:1: white on the 600 and the 700, the 700 on the light page and on `--rk-alt`, and the hero's words over the new glow in both hero looks (`AGENTS.md` names the numbers to keep).
 - Yellow and lime hues (about 85 to 130) look much lighter at the same OKLCH lightness; white text on them rarely reaches 4.5:1.
-- The cover tones `magenta` and `emerald` (`src/lib/post-tone.ts`) are fixed colours for the engineering and writing posts; `violet` is always the site's colour.
+- The cover tones `magenta` and `emerald` (`src/lib/post-tone.ts`) are fixed colours for the engineering and writing posts; the cover tone `violet` is always the site's colour, whether that's blue or violet.
 - Any other token can be overridden in `theme.css` after the import, such as `--theme-radius-md` or `--theme-heading-weight`. Put light-mode values in `:root` and dark-mode values in `.dark`.
 
 ## 3. Change the fonts

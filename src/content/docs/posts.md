@@ -35,7 +35,9 @@ With an `image`, the post shows that picture instead of the drawn cover.
 
 ## A post's page
 
-A post opens with the same hero as the other pages, centred (`src/layouts/BlogLayout.astro`): the breadcrumbs, the category in the pill, the title, the description, and the author with the date and the reading time (on a phone the date and the reading time on a line of their own). The cover follows, pulled up over the hero's foot, 160px on a larger screen and 72px on a phone (`--entry-overlap` and `.entry-media` in `src/styles/theme.css`). Under it are the text with a table of contents beside it (above it on a narrower screen), the tags, the way back to the blog with the share buttons (X, LinkedIn and copy the link, which store nothing), the newsletter signup, the comments when they're on, related posts (those that share a tag with it) and the closing band.
+A post opens with the same hero as the other pages, centred (`src/layouts/BlogLayout.astro`): the breadcrumbs, the category in the pill, the title, the description, and the author with the date and the reading time (on a phone the date and the reading time on a line of their own). The cover follows, pulled up over the hero's foot, 160px on a larger screen and 72px on a phone (`--entry-overlap` and `.entry-media` in `src/styles/theme.css`). Under it are the text with a table of contents beside it (above it on a narrower screen), the tags, the way back to the blog, the newsletter signup, the comments when they're on, related posts (those that share a tag with it) and the closing band.
+
+While a post is read, a share bar floats at the foot of the screen (`src/components/blog/ShareBar.astro`): the device's own share menu where there is one, copy the link, X and LinkedIn. It shows once the post's hero has scrolled away and hides again once the end of the text has risen above it; it slides in once and stands still with reduced motion. It stores nothing. Its words are under `shareBar` in the translations.
 
 ## The blog pages
 

@@ -1,6 +1,6 @@
 ---
 title: "Choose a colour of your own"
-description: "Astro Flightdeck is blue. One scale colours the whole site, and you can choose a colour of your own."
+description: "Astro Flightdeck comes in blue or violet. One scale colours the whole site, and you can choose a colour of your own."
 publishedAt: 2026-11-25
 author: "Alex Morgan"
 category: product
@@ -10,11 +10,13 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Flightdeck is blue: Tailwind CSS's blue scale. It's set in `src/config/theme.config.mjs`:
+Astro Flightdeck comes in two colours: blue, Tailwind CSS's blue scale, and violet, Tailwind CSS's violet scale. Blue is the default. The colour is set in `src/config/theme.config.mjs`:
 
 ```js
-color: 'blue',
+color: 'blue', // or 'violet'
 ```
+
+A site has one colour: visitors don't get a switch, and nothing about the colour is kept in their browser.
 
 ## What follows the colour
 
@@ -35,4 +37,4 @@ The hero at the top of each page stays near-black in light mode too, with a glow
 
 ## A colour of your own
 
-To use a colour of your own, change the scale in `src/styles/theme.css`, and its hue in `--rk-hue`. The favicon and the browser's theme colour can't read that file while the site builds, so they take two plain values from `src/config/colors.mjs`: shade 600 and shade 800. Change those two along with the scale.
+To use a colour of your own, change one of the two scales in `src/styles/theme.css`, and its hue in `--rk-hue`. The favicon and the browser's theme colour can't read that file while the site builds, so they take two plain values from `src/config/colors.mjs`: shade 600 and shade 800. Change those two along with the scale.

@@ -7,9 +7,9 @@ order: 2
 
 ## The colour
 
-The site's colour is blue, Tailwind CSS's blue scale (v4): `color: 'blue'` in `src/config/theme.config.mjs`. It runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon.
+The site's colour is blue or violet, Tailwind CSS's blue and violet scales (v4): `color: 'blue'` (the default) or `color: 'violet'` in `src/config/theme.config.mjs`. Visitors get no colour switch, and nothing about the colour is kept in the browser. It runs through the whole site: the buttons, the links, the hero, the dashboard in the homepage's hero, the cards' edges, the closing band, the post covers, the logo and the favicon.
 
-The colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]`, with its hue in `--rk-hue`. To use a colour of your own, change the scale and the hue there. `src/config/colors.mjs` holds the 600 and 800 shades as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
+The colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]` and `[data-color="violet"]`, with its hue in `--rk-hue`. To use a colour of your own, change one of the scales and its hue there. `src/config/colors.mjs` holds the 600 and 800 shades as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 

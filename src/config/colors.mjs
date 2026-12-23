@@ -10,4 +10,5 @@
  */
 export const colorHex = {
   blue: { 600: '#155dfc', 800: '#193cb8' },
+  violet: { 600: '#7f22fe', 800: '#5d0ec0' },
 };

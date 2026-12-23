@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.0 (23 December 2026)
+
+### Added
+
+- **A floating share bar on a post:** while a post is read, a capsule at the foot of the screen offers the device's own share menu (where there is one), copy the link, X and LinkedIn (`src/components/blog/ShareBar.astro`, words under `shareBar` in the four languages). It shows once the hero has scrolled away and hides once the end of the text has risen above it. It replaces the share buttons beside the way back to the blog (`ShareButtons.astro` is gone). It stores nothing.
+- **Violet as a second colour:** `color: 'violet'` in `src/config/theme.config.mjs` gives the whole site Tailwind CSS's violet scale (v4) in place of the blue: the hero's glow, the buttons, the links, the cards' edges, the dashboard picture, the closing band, the covers, the logo, the favicon and the share images. Blue stays the default. Visitors get no colour switch, and nothing is kept in the browser. White keeps at least 4.5:1 on the violet's 600 and 700 (5.9:1 and 7.3:1); every page passes the accessibility checks in violet, in both modes, on a laptop and a phone (`src/styles/theme.css`, `src/config/colors.mjs`).
+
 ## 1.0.0 (17 December 2026)
 
 The first release of Astro Flightdeck as a premium theme.

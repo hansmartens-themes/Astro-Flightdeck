@@ -586,6 +586,14 @@ const en = {
     copied: 'Copied',
     copyLabel: 'Copy the code',
   },
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Share this post',
+    share: 'Share',
+    copy: 'Copy the link',
+    copied: 'The link was copied.',
+    shareOn: 'Share on {network}',
+  },
   blogPage: {
     readMore: 'Read the post',
     description: 'The Astro Flightdeck blog: practical guides to setting up, configuring, and building with the theme.',

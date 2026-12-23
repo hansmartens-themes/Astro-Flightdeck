@@ -546,6 +546,14 @@ const fr: SiteStrings = {
     copied: 'Copié',
     copyLabel: 'Copier le code',
   },
+  /** La barre flottante sous un article (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Partager cet article',
+    share: 'Partager',
+    copy: 'Copier le lien',
+    copied: 'Le lien a été copié.',
+    shareOn: 'Partager sur {network}',
+  },
   blogPage: {
     readMore: 'Lire l\'article',
     description:
