@@ -18,8 +18,8 @@
  * apart — with no barrel re-exporting both — is what stops a layout pulling a
  * native module into every page, which is how #600 happened.
  */
-// fontkit ships no type declarations; declare the minimal surface we use.
-// @ts-expect-error - no types published for fontkit
+// fontkit ships its own type declarations (since 3.1); the interfaces below
+// describe the minimal surface we use.
 import * as fontkit from 'fontkit';
 import { GEIST_700_SUBSET_BASE64 } from './font-data.ts';
 

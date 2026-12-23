@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.2 (23 December 2026)
+
+### Fixed
+
+- **`pnpm check` passes again:** fontkit, which draws the favicon's letter, now ships its own types, so the `@ts-expect-error` in `src/lib/favicon/svg.ts` that said it had none became an error of its own. It's gone.
+
+### Changed
+
+- **The Vercel adapter is version 12** (`@astrojs/vercel` 12.0.3, was 11.0.22). Built on Node.js 22 or 24 nothing changes. If your host builds on Node.js 26, which the open `engines` range (`>=22.23.4`) allows, Vercel's functions now run on Node.js 26 too; to keep them on 24, set `"engines": { "node": "24.x" }` in `package.json`.
+
 ## 1.1.1 (23 December 2026)
 
 ### Added
