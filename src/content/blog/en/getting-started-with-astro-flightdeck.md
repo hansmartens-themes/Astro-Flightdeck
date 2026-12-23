@@ -22,7 +22,7 @@ Astro Flightdeck is a complete website for a software product: a homepage, prici
 ## Get the code
 
 ```bash
-git clone https://github.com/hansmartensdev/Astro-Flightdeck.git my-site
+git clone https://github.com/hansmartens-themes/Astro-Flightdeck.git my-site
 cd my-site
 pnpm install
 ```

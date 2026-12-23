@@ -60,7 +60,7 @@ const searchPages = new Set(
 );
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://astro-flightdeck.vercel.app',
+  site: process.env.SITE_URL || 'https://astro-flightdeck.hansmartens.workers.dev',
 
   // Old addresses sent on to current ones (src/config/redirects.mjs).
   redirects,

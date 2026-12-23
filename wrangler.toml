@@ -1,12 +1,11 @@
 # Cloudflare Workers configuration (opt-in)
 #
-# Velocity's forms use Astro Actions, which need a server runtime. To deploy on
-# Cloudflare, install the adapter and Wrangler first:
+# Velocity's forms use Astro Actions, which need a server runtime. The theme
+# comes with the Cloudflare adapter and Wrangler. Connect the repository to a
+# Worker in Cloudflare (Workers & Pages); its build (pnpm build) picks the
+# adapter by itself (CF_PAGES / WORKERS_CI) and its deploy runs
+# npx wrangler deploy.
 #
-#   pnpm add @astrojs/cloudflare
-#   pnpm add -D wrangler
-#
-# Cloudflare's own build picks the adapter by itself (CF_PAGES / WORKERS_CI).
 # From your computer:
 #
 #   DEPLOY_TARGET=cloudflare pnpm build
@@ -16,7 +15,7 @@
 # file, so only the name and the settings below are yours to change. The
 # [assets] block serves the prerendered site.
 
-name = "velocity"
+name = "astro-flightdeck"
 compatibility_date = "2026-11-01"
 
 [assets]

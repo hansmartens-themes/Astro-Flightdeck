@@ -12,7 +12,7 @@
  * in it moves but its parts sliding in.
  *
  * Its parts slide up one after another when the page opens (fx/Motion.astro,
- * with theme.config.mjs → motion on). Scrolling away, the hero sinks back.
+ * with theme.config.mjs → motion on). Scrolling away, the hero goes up with the page.
  *
  * size 'full' fills the first screen (the homepage); 'page' is lower, for
  * the other pages. Buttons go in the `actions` slot; anything else, such as
@@ -59,9 +59,16 @@ interface Props {
    *  deep colour with two glows and a grid of fine lines); or 'light', the
    *  near-black ground with its still glows. */
   ground?: 'gradient' | 'band' | 'light';
+  /** A blog post's or a customer story's hero: the `top` slot (the
+   *  breadcrumbs) above the pill, and a heading sized for a title of a few
+   *  lines. */
+  entry?: boolean;
+  /** Room at the foot for the picture that follows the hero (a post's
+   *  cover), pulled up over it (`.entry-media` in theme.css). */
+  overlap?: boolean;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp, entry = false, overlap = false } = Astro.props;
 const grid = gridProp ?? ground !== 'light';
 const gradient = gradientProp || ground === 'gradient';
 // Every page but the homepage: the gradient ends in the site's deep colour,
@@ -77,12 +84,12 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', !daylight && ['dark', 'rk-dark-scope'], daylight && 'rk-hero--daylight', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', !daylight && ['dark', 'rk-dark-scope'], daylight && 'rk-hero--daylight', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band', entry && 'rk-hero--entry', overlap && 'rk-hero--overlap']} data-light-rise aria-labelledby={id}>
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
-  {/* Horizon: the site's colour coming in at the hero's top edge, a thin
-      bright line with a soft wash under it, and faint dots below it. */}
+  {/* Horizon: the site's colour coming in at the hero's top edge as a soft
+      wash, and faint dots below it. */}
   <span class="rk-hero__horizon" aria-hidden="true"></span>
   <span class="rk-hero__dots" aria-hidden="true"></span>
   {/* The second pattern, below the dots: a fine grid of lines, seen only in
@@ -101,6 +108,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
             gallery (slot "media") on the right; one above the other on a
             phone. */}
         <div class="rk-hero__text">
+        {Astro.slots.has('top') && <div class="rk-hero__top"><slot name="top" /></div>}
         {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line, li) => (
@@ -129,6 +137,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       </>
     ) : (
       <>
+    {Astro.slots.has('top') && <div class="rk-hero__top"><slot name="top" /></div>}
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line, li) => (
@@ -521,26 +530,61 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     }
   }
 
-  /* Scrolling away: the hero sinks back and blurs while the page comes up. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rk-hero__inner {
-        /* Longhands: the CSS minifier folds the `animation` shorthand and
-           animation-timeline into one `animation`, which browsers reject. */
-        animation-name: rk-hero-out;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 90%;
-      }
+  /* --- A blog post's or a customer story's hero (`entry`) ------------- */
+  /* The breadcrumbs above the pill, centred; on a dark hero their links are
+     near white, as the line under the heading. */
+  .rk-hero__top {
+    margin-bottom: 28px;
+    color: var(--color-foreground-muted);
+  }
+  .rk-hero__top :global(ol) {
+    justify-content: center;
+  }
+  .rk-hero__top :global(a) {
+    color: var(--color-foreground);
+  }
+  .rk-hero.dark .rk-hero__top :global(a),
+  :global(html.dark) .rk-hero__top :global(a) {
+    color: oklch(94% 0.012 var(--rk-hue));
+  }
+  .rk-hero__top :global(a:hover) {
+    color: var(--color-foreground);
+  }
+  /* On a phone the breadcrumbs stay on one line: the last one, the page's
+     own title (which the heading shows in full), ends in an ellipsis
+     rather than wrapping with its arrow at the start of a second line. */
+  @media (max-width: 639px) {
+    .rk-hero__top :global(ol) {
+      flex-wrap: nowrap;
+    }
+    .rk-hero__top :global(li) {
+      white-space: nowrap;
+    }
+    .rk-hero__top :global(li:last-child) {
+      min-width: 0;
+    }
+    .rk-hero__top :global(li:last-child span) {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
-  @keyframes rk-hero-out {
-    to {
-      transform: translateY(-8vh) scale(0.9);
-      opacity: 0;
-      filter: blur(8px);
-    }
+  /* The text takes the hero's width, not the breadcrumbs': otherwise a long
+     title in the last breadcrumb makes the page wider than a phone's screen
+     before its ellipsis can show. */
+  .rk-hero--entry .rk-hero__inner {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* A title of a few lines: a step smaller than a page's one-word heading. */
+  .rk-hero--entry .rk-hero__title {
+    font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+    max-width: 22ch;
+    margin-inline: auto;
+    line-height: 1.05;
+  }
+  /* Room at the foot for the picture pulled up over it (.entry-media). */
+  .rk-hero--page.rk-hero--overlap {
+    padding-bottom: calc(64px + var(--entry-overlap));
   }
 
   /* The other pages: lower, with a smaller heading. */
@@ -602,8 +646,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   /* Horizon, on every dark hero (Night, and Daylight in dark mode): the
      site's colour coming in at the hero's top edge, a soft wash from that
-     edge and a thin bright line along it with a little glow of its own,
-     fading out towards the sides; under it small, faint white dots 24px
+     edge, fading out towards the sides, without a line along the edge; under
+     it small, faint white dots 24px
      apart, fading out towards the foot and the sides (on a desktop only in
      the middle). It takes the place of the grid of lines and the column of
      dots. Still, and the same in both modes, as the hero is. The glow at
@@ -618,16 +662,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     inset: 0 0 auto;
     height: 420px;
     background: radial-gradient(70% 100% at 50% 0%, color-mix(in oklch, var(--brand-500) 34%, transparent), transparent 70%);
-  }
-  .rk-hero__horizon::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 10%;
-    right: 10%;
-    height: 1px;
-    background: linear-gradient(to right, transparent, color-mix(in oklch, var(--brand-500) 90%, white) 30%, color-mix(in oklch, var(--brand-500) 90%, white) 70%, transparent);
-    box-shadow: 0 0 18px 2px color-mix(in oklch, var(--brand-500) 70%, transparent);
   }
   .rk-hero__dots {
     inset: 0;
@@ -715,11 +749,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 </style>
 
 <style is:global>
-  /* Moving between pages, the browser cross-fades the old page into the new
-     one (global.css → @view-transition). The hero's text takes part on its
-     own: the old heading goes at once and the new one comes in with its
-     usual rise, so two headings never show on top of each other, and the
-     text isn't stretched from the old size to the new. */
+  /* Moving between pages, the old page goes at once and the new one shows
+     straight away (theme.css). The hero's text takes part on its own: the
+     old heading goes at once and the new one comes in with its usual rise,
+     so two headings never show on top of each other, and the text isn't
+     stretched from the old size to the new. */
   .rk-hero__inner {
     view-transition-name: rk-hero-text;
   }

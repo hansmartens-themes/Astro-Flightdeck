@@ -1,10 +1,10 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a free Astro theme for a software product. The homepage in dark mode, with a dashboard in its near-black Night hero." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a premium Astro theme for a software product. Its homepage in dark mode on a laptop, with a dashboard in its near-black Night hero." width="100%"></p>
 
 # Astro Flightdeck
 
-A free Astro theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A premium Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
-**Demo:** [astro-flightdeck.vercel.app](https://astro-flightdeck.vercel.app). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
+**Demo:** [astro-flightdeck.hansmartens.workers.dev](https://astro-flightdeck.hansmartens.workers.dev). **About the theme:** [hansmartens.dev/themes/astro-flightdeck](https://hansmartens.dev/themes/astro-flightdeck/). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
 ## What's in it
 
@@ -29,10 +29,10 @@ A free Astro theme: a ready-made website for a software product (SaaS). It has a
 
 ## Getting started
 
-You need Node.js 22.23.4 or later and pnpm 10.
+You need Node.js 22.23.4 or later, pnpm 10 and read access to the theme's repository on GitHub, which comes with your purchase.
 
 ```bash
-git clone https://github.com/hansmartensdev/Astro-Flightdeck.git my-site
+git clone https://github.com/hansmartens-themes/Astro-Flightdeck.git my-site
 cd my-site
 pnpm install
 cp .env.example .env
@@ -108,7 +108,7 @@ For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity
 
 ## Deploying
 
-The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. Cloudflare needs its adapter first: `pnpm add @astrojs/cloudflare`.
+The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. The theme comes with the Cloudflare adapter and Wrangler (`wrangler.toml`).
 
 ## Commands
 
@@ -131,8 +131,12 @@ The skills in `.agents/skills/`, with the same in `.claude/skills/` for Claude C
 
 `pnpm validate` ends with `check:agent`, which checks the source and the build for missing words, scripts the Content Security Policy would block, broken links, placeholders and more, and says for each finding what to fix.
 
-## Credits and licence
+## Updates and support
 
-Astro Flightdeck is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), his theme for freelancers, and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Every release is listed in [CHANGELOG.md](CHANGELOG.md) and under this repository's Releases. For a bug or a question, open an issue in this repository.
 
-MIT licence, see [LICENSE](LICENSE).
+## Licence and credits
+
+Astro Flightdeck is a premium theme by [Hans Martens](https://hansmartens.dev). With your licence you may build as many websites with it as you like, for yourself and for your clients, and change it as much as you like; you may not share or sell the theme itself. [LICENSE](LICENSE) has the full terms.
+
+Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), a theme for freelancers by the same author, and on [Velocity](https://github.com/southwellmedia/velocity), the Astro starter by [Southwell Media](https://southwellmedia.com). Built with [Claude Code](https://www.anthropic.com/claude-code). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the code and assets from others, each under its own licence. The demo's product, companies, people and posts are made up.

@@ -12,8 +12,9 @@ order: 1
 - `name`: your product's name. It's in the logo beside the badge, the logo's letter and the favicon's letter, the title of every page, the copyright line and the sender of the forms' emails.
 - `description`: the description search engines and share cards show.
 - `url`: the address. It reads `SITE_URL` from the environment, so set that at your host.
-- `email`: the address contact messages go to. The demo's is an example; replace it with your own.
-- `socialLinks`: your profiles, such as GitHub or LinkedIn. They show in the footer, and a GitHub link becomes the GitHub icon in the header. Without one, there's no icon.
+- `author`: your name. The demo's, Alex Morgan, is made up.
+- `email`: the address contact messages go to, also shown on the Contact page. The demo's is an example; replace it with your own.
+- `socialLinks`: your profiles, such as GitHub or LinkedIn. They show in the footer and on the Contact page, and a GitHub link becomes the GitHub icon in the header. Without one, there's no icon.
 - `defaultTheme`: `'dark'`, `'light'` or `'system'` for visitors who haven't used the theme toggle. The demo opens in dark mode.
 - `branding`: the logo (see [Colour, fonts and logo](/docs/look/)) and the favicon.
 
@@ -35,8 +36,8 @@ The footer is `src/components/site/SiteFooter.astro`. It has the logo with a lin
 
 - Product: Features, Pricing and Customers;
 - More: About, Blog and Contact;
-- The theme: the docs, the components page, the theme on GitHub and its licence.
+- The theme: the docs, the components page and "Get the theme", which leads to the theme's page.
 
-At the bottom are the copyright, the privacy page and the theme's credit, "Built with Astro Flightdeck by Hans Martens".
+At the bottom are the copyright, the privacy page and the theme's credit, which names the theme and its maker and links to the theme's page (`credit` in `SiteFooter.astro`).
 
 The "The theme" group is for the demo: it goes with the components page (`showcase` in the settings).

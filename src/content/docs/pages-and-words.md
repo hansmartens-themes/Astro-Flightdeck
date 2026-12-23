@@ -20,7 +20,7 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 | Search | `SearchView.astro` | `search` |
 | Not found | `NotFoundView.astro` | `notFound` |
 
-`notFound` and most of `search` are Velocity's own words, in `src/i18n/ui.ts`; the translations file has a few `search` keys of its own. To change one, add the same key to your translations file: a key there wins over `ui.ts`.
+Some of the search page's words (its title, the field's label and the line with the number of results) are Velocity's own, under `search` in `src/i18n/ui.ts`; the translations file has the rest of `search` and all of `notFound`. To change one of Velocity's, add the same key to your translations file: a key there wins over `ui.ts`.
 
 The titles and descriptions for search engines of the homepage, Pricing, Contact and the newsletter confirmation are under `meta`; the other pages take theirs from their own words, such as `about.title`. The line under the logo in the footer is `home.footerTagline`.
 
@@ -39,11 +39,11 @@ The parts these two pages share are in `src/components/saas/`:
 
 The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
-The call to action at the foot of the other pages takes its words from `closingContact`: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). The homepage, pricing, the blog, its posts and the customer stories pass their own heading, line and buttons; the blog's and its posts' have no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`).
+The call to action before the footer (`ClosingCta`) takes its words from `closingContact` unless a page passes its own: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). About uses `closingContact` as it is. The homepage, Pricing, the blog and its posts, the customers page and each story pass their own pill, heading, line and buttons; the blog's and its posts' have one button and no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`). Contact, Privacy, Search, the newsletter confirmation, the not-found page, the docs and the components page have none.
 
 ## How a page is built
 
-Every page starts with the same hero, `src/components/site/RocketHero.astro`. Below it, a page is made only of the theme's shared parts, so all pages look alike:
+Every page starts with the same hero, `src/components/site/RocketHero.astro`, a post and a customer story too. Below it, a page is made only of the theme's shared parts, so all pages look alike:
 
 - `Section`: a section of the page, with `tone` `'default'` or `'secondary'`. Sections take turns, starting with `'secondary'`.
 - `SectionHead`: the centred heading, with a pill above it and a line under it.
@@ -63,7 +63,7 @@ The demo is the website of a made-up product, Flightdeck. Replace these with you
 - the plans and their prices (`plans`), the table on Pricing (`pricingPage.compare`) and the questions and answers (`home.faq`);
 - the announcement bar (`announcement`);
 - the About and Contact pages' texts (`about`, `contact`);
-- the posts in `src/content/blog/`;
+- the posts in `src/content/blog/` and the customer stories in `src/content/projects/`;
 - the privacy page's text, which describes the demo's forms and host.
 
 Show only real customers, quotes, figures and prices. Where you don't have one yet, leave it out rather than keep the demo's.

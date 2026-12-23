@@ -62,7 +62,7 @@ const en = {
   footer: {
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Flightdeck by Hans Martens".
-     *  It links to the theme and to its maker; MIT lets you remove it. */
+     *  It links to the theme's page and names its maker; you may remove it. */
     creditWith: 'Built with',
     creditBy: 'by',
     work: 'Work',
@@ -71,6 +71,7 @@ const en = {
     /** The demo's column with the theme's links (theme.config.mjs → showcase). */
     theme: 'The theme',
     license: 'License',
+    getTheme: 'Get the theme',
     product: 'Product',
   },
 
@@ -521,6 +522,12 @@ const en = {
       choose: 'Choose a picture',
       goTo: 'Go to picture {n}',
       label: '{title}: pictures',
+      picture: 'Picture {n} of {total}',
+      show: 'Show picture {n}',
+      video: 'Video {n} of {total}',
+      showVideo: 'Show the video',
+      pause: 'Pause the slides',
+      play: 'Play the slides',
     },
     title: 'Customers',
     description: 'How studios, shops and software teams use Flightdeck: customer stories.',

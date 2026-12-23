@@ -16,7 +16,7 @@ The contact form and the newsletter signup are Astro Actions in `src/actions/ind
 
 ## The contact form
 
-A message goes to `email` in `site.config.ts`. Each visitor's IP address can send five submissions a minute.
+A message goes to `email` in `site.config.ts`. Each visitor's IP address can send five submissions a minute, per server instance (`src/lib/rate-limit.ts`).
 
 ## The newsletter
 

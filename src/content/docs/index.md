@@ -5,7 +5,7 @@ group: Start
 order: 1
 ---
 
-Astro Flightdeck is a free theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, docs, a blog, About, Contact and a privacy page, in blue and in one of four languages. Customer stories are at `/customers/`. You put your product's name in place of "Astro Flightdeck" and change the text.
+Astro Flightdeck is a premium theme for Astro 7: a ready-made website for a software product. It has a homepage, a pricing page, docs, a blog, About, Contact, a privacy page, search and a components page, in blue and in one of four languages. Customer stories are at `/customers/`. You put your product's name in place of "Astro Flightdeck" and change the text.
 
 The demo's product, Flightdeck, is made up: it watches websites for uptime, speed and visitors. Its companies, people, quotes, prices and figures are examples.
 
@@ -15,11 +15,12 @@ Astro Flightdeck is built on Astro Rocket, a theme for freelancers, which is bui
 
 - Node 22.23.4 or later
 - pnpm 10
+- Read access to the theme's repository on GitHub, which comes with your purchase
 
 ## Install
 
 ```bash
-git clone https://github.com/hansmartensdev/Astro-Flightdeck.git my-site
+git clone https://github.com/hansmartens-themes/Astro-Flightdeck.git my-site
 cd my-site
 pnpm install
 cp .env.example .env

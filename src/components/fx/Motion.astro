@@ -287,10 +287,8 @@
     .rk-hero__inner--split > .rk-hero__media {
       animation-delay: 300ms;
     }
-    /* A blog post's top, which has no hero (layouts/BlogLayout.astro): the
-       breadcrumbs, the cover, then the category and date, the title, the
-       description and the author slide up one after another, as the hero's
-       parts do. The title only rises. */
+    /* A blog post's cover, under its hero (layouts/BlogLayout.astro), slides
+       up with the hero's parts. */
     [data-post-intro] > * {
       animation: rk-hero-up 1s var(--rv-ease) both;
     }
@@ -337,23 +335,6 @@
       opacity: 0;
       translate: 0 calc(-100% - 1.5rem);
     }
-  }
-
-  /* Moving between pages, the browser cross-fades the old page into the new
-     one (global.css → @view-transition). A post's and a project's top have
-     no hero to cover the old page, so during the fade the old page showed
-     over the new picture and title while they rose, which Safari draws as a
-     jump. Arriving on a post or a project, the old page goes at once, with
-     every part that has a transition of its own (the project cards' covers,
-     the hero's text), and the new one shows straight away, as on a first
-     visit, with its own rise. */
-  :root:has([data-post-intro])::view-transition-group(*),
-  :root:has([data-post-intro])::view-transition-new(*) {
-    animation: none;
-  }
-  :root:has([data-post-intro])::view-transition-old(*) {
-    animation: none;
-    opacity: 0;
   }
 
   /* Scroll reveal: waiting below the screen, then into place. */

@@ -33,9 +33,13 @@ Besides Velocity's fields (`title`, `description`, `publishedAt`, `updatedAt`, `
 
 With an `image`, the post shows that picture instead of the drawn cover.
 
+## A post's page
+
+A post opens with the same hero as the other pages, centred (`src/layouts/BlogLayout.astro`): the breadcrumbs, the category in the pill, the title, the description, and the author with the date and the reading time (on a phone the date and the reading time on a line of their own). The cover follows, pulled up over the hero's foot, 160px on a larger screen and 72px on a phone (`--entry-overlap` and `.entry-media` in `src/styles/theme.css`). Under it are the text with a table of contents beside it (above it on a narrower screen), the tags, the way back to the blog with the share buttons (X, LinkedIn and copy the link, which store nothing), the newsletter signup, the comments when they're on, related posts (those that share a tag with it) and the closing band.
+
 ## The blog pages
 
-The blog shows the featured posts first, then the others, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. A post has a table of contents beside the text (above it on a phone), share buttons, its tags, the newsletter signup and related posts: those that share a tag with it. The blog has an RSS feed at `/rss.xml`.
+The blog shows the featured posts first, then the others, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. The blog has an RSS feed at `/rss.xml`.
 
 The reading bar along the top of a post is `readingProgress` in the settings.
 
