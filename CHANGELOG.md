@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.6 (25 December 2026)
+
+- **Fourteen more components from Velocity, 84 in all:** ButtonGroup, InputGroup, Combobox, CheckboxGroup, Toggle, Slider and Label (form), AlertDialog and HoverCard (overlay), NavigationMenu and ThemeToggle (a new Navigation group), ScrollArea, AspectRatio and Prose (content and layout), each in `src/components/ui/`, in `component-registry.json` and live on the components page. The combobox's words are under `form` in the four languages. Velocity's `Dialog` is brought up to date for AlertDialog (its new options change nothing for the dialogs already there). The theme toggle's sample has its own anchor (`#theme-toggle-component`), since the header's button is `#theme-toggle`.
+
 ## 1.1.5 (24 December 2026)
 
 - **A jump to a heading stops under the header:** clicking a link in a post's table of contents (or opening an address with `#heading`) put the heading at the very top of the window, behind the header. Headings in `.prose` (posts, projects, the docs) now keep 90px above them (`scroll-margin-top`, the end of `src/styles/theme.css`), so they stop just under it, on a desktop and a phone.
