@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.5 (24 December 2026)
+
+- **A jump to a heading stops under the header:** clicking a link in a post's table of contents (or opening an address with `#heading`) put the heading at the very top of the window, behind the header. Headings in `.prose` (posts, projects, the docs) now keep 90px above them (`scroll-margin-top`, the end of `src/styles/theme.css`), so they stop just under it, on a desktop and a phone.
+
 ## 1.1.4 (24 December 2026)
 
 - **Two more lights on the gallery's panel:** the neutral grey panel behind the gallery's pictures (Studio) is lit from both bottom corners as well as from the top, in white, so it keeps no colour of its own and still sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
