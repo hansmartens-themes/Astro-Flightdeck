@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## 1.1.4 (24 December 2026)
+
+- **Two more lights on the gallery's panel:** the neutral grey panel behind the gallery's pictures (Studio) is lit from both bottom corners as well as from the top, in white, so it keeps no colour of its own and still sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
+
 ## 1.1.3 (23 December 2026)
 
 ### Added
