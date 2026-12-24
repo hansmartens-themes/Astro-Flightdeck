@@ -23,7 +23,7 @@ A premium Astro 7 theme: a ready-made website for a software product (SaaS). It 
 - **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per IP address.
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
-- **70 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
+- **84 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
 - **Geist and Geist Mono** by Vercel, served from the site itself.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, share images made at build time, structured data and a sitemap.
 
