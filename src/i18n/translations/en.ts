@@ -18,6 +18,10 @@ const en = {
       title: 'Confirm your subscription',
       description: 'Confirm that you want new posts by email.',
     },
+    login: {
+      title: 'Sign in',
+      description: 'Sign in to your Flightdeck account.',
+    },
     contact: {
       title: 'Contact',
       description: 'Questions about Flightdeck, its plans or a trial for your agency? Send a message and get an answer within one working day.',
@@ -57,6 +61,7 @@ const en = {
     features: 'Features',
     pricing: 'Pricing',
     startFree: 'Start free',
+    signIn: 'Sign in',
   },
 
   footer: {
@@ -678,6 +683,25 @@ const en = {
         { year: '2026', title: 'Flightdeck 2.0', body: 'Alerts in Slack, monthly reports for clients, and checks from twelve regions.' },
       ],
     },
+  },
+
+  /** The sign-in page (views/LoginView.astro) and its form
+   *  (patterns/SignInForm.astro), when theme.config.mjs → signIn.show is on. */
+  login: {
+    hero: {
+      badge: 'Sign in',
+      title: 'Welcome back',
+      lead: 'Sign in with the email address and password you signed up with.',
+    },
+    form: {
+      title: 'Sign in to your account',
+    },
+    email: 'Email address',
+    password: 'Password',
+    submit: 'Sign in',
+    noAccount: 'No account yet?',
+    startFree: 'Start free',
+    notConnected: "Sign-in isn't connected on this site yet, so this form sends nothing.",
   },
 
   /** The Contact page (views/ContactView.astro): the form beside the other

@@ -2,7 +2,7 @@
 
 # Astro Flightdeck
 
-A premium Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A premium Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact, a sign-in page and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
 **Demo:** [astro-flightdeck.hansmartens.workers.dev](https://astro-flightdeck.hansmartens.workers.dev). **About the theme:** [hansmartens.dev/themes/astro-flightdeck](https://hansmartens.dev/themes/astro-flightdeck/). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
@@ -15,7 +15,8 @@ A premium Astro 7 theme: a ready-made website for a software product (SaaS). It 
 - **Light and dark mode,** the same layout in both, with a button in the header.
 - **Two heroes:** Night, the default, near-black in both modes with a soft glow of the site's colour rising behind the dashboard, or Daylight, white in light mode. The homepage's heading ends in a line highlighted in the site's colour, with white words.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
-- **A fixed header:** a see-through bar with a blur, below a black announcement bar, with no line under either. The menu is Features, Pricing, Docs, Customers and Blog, with a "Start free" button.
+- **A fixed header:** a see-through bar with a blur, below a black announcement bar, with no line under either. The menu is Features, Pricing, Docs, Customers and Blog, with a "Sign in" link and a "Start free" button.
+- **Sign in and sign up:** a sign-in page at `/login/` with an email and password form that posts straight to your app's own sign-in address (`signIn.action`), so the site never sees what's typed; until you set one, the form sends nothing. The "Start free" buttons lead to your app's sign-up page (`signUp`), or to Pricing without one.
 - **Docs** at `/docs/`: one Markdown file per page, in groups.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
 - **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
@@ -23,7 +24,7 @@ A premium Astro 7 theme: a ready-made website for a software product (SaaS). It 
 - **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per IP address.
 - **Animations:** the hero's parts slide up one after another, and sections and cards rise into view as they're scrolled to. Under reduced motion everything shows at once.
 - **Four languages:** English, Spanish, French and Dutch, every word of the theme included.
-- **84 components** from Velocity, listed in `component-registry.json` and shown live on the components page.
+- **85 components:** Velocity's 84 and the theme's sign-in form, listed in `component-registry.json` and shown live on the components page.
 - **Geist and Geist Mono** by Vercel, served from the site itself.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, share images made at build time, structured data and a sitemap.
 
@@ -59,11 +60,13 @@ The theme's switches are in `src/config/theme.config.mjs`. Each one is explained
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'blue'` (the default) or `'violet'` |
+| `signIn` | `show: false` removes the Sign in link and the `/login/` page; `action` is your app's sign-in address, where the form posts (`''` in the demo: the form sends nothing) |
+| `signUp` | Your app's sign-up page, where the "Start free" buttons lead; `''` leads them to Pricing |
 | `projects` | `false` removes the customer stories at `/customers/` and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them |
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup under each blog post |
-| `readingProgress` | `false` removes the reading bar from blog posts |
+| `readingProgress` | `true` shows the reading bar on blog posts (off in the demo) |
 | `backToTop` | `false` removes the back-to-top button with its progress ring |
 | `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
 | `showcase` | `false` leaves the components page out of the built site; `pnpm dev` still shows it |

@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet', hero: 'night' | 'daylight', projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet', hero: 'night' | 'daylight', signIn: { show: boolean, action: string }, signUp: string, projects: boolean, docs: boolean, docsGroups: [string, ...string[]], showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const settings = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -37,6 +37,31 @@ export const settings = {
    * and the button, and Night in dark mode.
    */
   hero: 'night',
+
+  /**
+   * Sign in, for the people who use your product: a "Sign in" link in the
+   * header and the phone menu, and a /login page with an email and password
+   * form (views/LoginView.astro, site/SignInForm.astro).
+   *
+   * `action` is the full address of your app's own sign-in endpoint, such as
+   * 'https://app.example.com/session'. The form posts `email` and `password`
+   * there, and the site's Content Security Policy allows that one address.
+   * The site itself never sees or keeps them. Without an address ('') the
+   * form sends nothing: its fields are switched off and a note says sign-in
+   * isn't connected yet. `show: false` removes the link and the page.
+   */
+  signIn: { show: true, action: '' },
+
+  /**
+   * Sign up: the full address of your app's own sign-up page, such as
+   * 'https://app.example.com/signup'. The "Start free" buttons lead there:
+   * the header's and the phone menu's, the homepage hero's first button, the
+   * closing bands' first button, and the Starter and Team plans. They open it
+   * in the same tab. Without an address ('') they lead to the Pricing page.
+   * "Compare plans" always leads to Pricing, and the last plan to Contact.
+   * It's a plain link: the site sends nothing there.
+   */
+  signUp: '',
 
   /**
    * The customer stories: a /customers overview and a page per story, from
@@ -78,11 +103,11 @@ export const settings = {
   motion: true,
 
   /**
-   * A thin bar in the site's colour along the top of the window that fills
+   * A thin bar in the site's colour along the foot of the header that fills
    * as a reader goes through a blog post (site/ReadingProgress.astro). It
-   * stands still under reduced motion. false removes it.
+   * stands still under reduced motion. Off in the demo; true shows it.
    */
-  readingProgress: true,
+  readingProgress: false,
 
   /**
    * A round button in the bottom-right corner, with a ring around it that

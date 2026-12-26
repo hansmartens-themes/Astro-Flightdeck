@@ -63,7 +63,8 @@ Ask before deleting anything else.
 
 **Every state:**
 - Set `name`, `description`, `author`, `email` and `socialLinks` in `src/config/site.config.ts` from facts the user gave; ask for any that are missing, never invent them. `SITE_URL` goes in `.env` and the host's settings.
-- The header's button (`headerConfig.cta` in `src/config/nav.config.ts`), the plans' buttons and the closing bands' first buttons lead to Pricing. If the app has its own sign-up page, ask whether they should lead there, and change those links.
+- The "Start free" buttons (the header's and the phone menu's, the homepage hero's first button, the plans' buttons but the last, the closing bands' first buttons) lead to `signUp` in `src/config/theme.config.mjs`, or to Pricing while it's `''`. If the app has its own sign-up page, set `signUp` to its full address.
+- Sign in (`signIn` in `theme.config.mjs`): a link in the header and a `/login/` page whose form posts to the app's own sign-in address. Ask for that address and set `signIn.action`; if the product has no sign-in, set `signIn.show: false`. Never leave the demo's form switched on with an invented address.
 - Apply the look the user asked for with the `rebrand` skill: hero look, colour, fonts, logo.
 - **Photos:** copy the user's photos into `src/assets/photos/` with descriptive file names and use them through `MediaSlot`'s `photo` prop, which optimizes them. Write alt text from what each photo shows; decorative images get `alt=""`. Never use stock or generated images unless the user asks.
 

@@ -14,6 +14,10 @@ const nl: SiteStrings & UIStrings = {
       title: 'Bevestig je aanmelding',
       description: 'Bevestig dat je nieuwe berichten per e-mail wilt ontvangen.',
     },
+    login: {
+      title: 'Inloggen',
+      description: 'Log in op je Flightdeck-account.',
+    },
     contact: {
       title: 'Contact',
       description: 'Vragen over Flightdeck, de abonnementen of een proefperiode voor je bureau? Stuur een bericht en krijg binnen één werkdag antwoord.',
@@ -55,6 +59,7 @@ const nl: SiteStrings & UIStrings = {
     docs: 'Documentatie',
     pricing: 'Prijzen',
     startFree: 'Begin gratis',
+    signIn: 'Inloggen',
   },
   footer: {
     backToTop: 'Terug naar boven',
@@ -678,6 +683,23 @@ const nl: SiteStrings & UIStrings = {
         { year: '2026', title: 'Flightdeck 2.0', body: 'Meldingen in Slack, maandrapporten voor klanten en controles vanuit twaalf regio\'s.' },
       ],
     },
+  },
+  /** The sign-in page (views/LoginView.astro). */
+  login: {
+    hero: {
+      badge: 'Inloggen',
+      title: 'Welkom terug',
+      lead: 'Log in met het e-mailadres en wachtwoord waarmee je je hebt aangemeld.',
+    },
+    form: {
+      title: 'Log in op je account',
+    },
+    email: 'E-mailadres',
+    password: 'Wachtwoord',
+    submit: 'Inloggen',
+    noAccount: 'Nog geen account?',
+    startFree: 'Begin gratis',
+    notConnected: 'Inloggen is op deze site nog niet gekoppeld, dus dit formulier verstuurt niets.',
   },
   contact: {
     hero: {

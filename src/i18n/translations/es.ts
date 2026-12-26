@@ -13,6 +13,10 @@ const es: SiteStrings = {
       title: 'Confirma tu suscripción',
       description: 'Confirma que quieres recibir los nuevos artículos por email.',
     },
+    login: {
+      title: 'Acceder',
+      description: 'Accede a tu cuenta de Flightdeck.',
+    },
     contact: {
       title: 'Contacto',
       description: '¿Preguntas sobre Flightdeck, sus planes o una prueba para tu agencia? Envía un mensaje y recibe respuesta en un día laborable.',
@@ -49,6 +53,7 @@ const es: SiteStrings = {
     features: 'Funciones',
     pricing: 'Precios',
     startFree: 'Empieza gratis',
+    signIn: 'Acceder',
   },
   footer: {
     backToTop: 'Volver arriba',
@@ -634,6 +639,23 @@ const es: SiteStrings = {
         { year: '2026', title: 'Flightdeck 2.0', body: 'Alertas en Slack, informes mensuales para clientes y comprobaciones desde doce regiones.' },
       ],
     },
+  },
+  /** The sign-in page (views/LoginView.astro). */
+  login: {
+    hero: {
+      badge: 'Acceder',
+      title: 'Hola de nuevo',
+      lead: 'Accede con el correo y la contraseña con los que te registraste.',
+    },
+    form: {
+      title: 'Accede a tu cuenta',
+    },
+    email: 'Correo electrónico',
+    password: 'Contraseña',
+    submit: 'Acceder',
+    noAccount: '¿Aún no tienes cuenta?',
+    startFree: 'Empieza gratis',
+    notConnected: 'El acceso aún no está conectado en este sitio, así que este formulario no envía nada.',
   },
   contact: {
     hero: {

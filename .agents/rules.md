@@ -41,7 +41,7 @@ A lockfile prevents duplicate dev servers. Use `astro dev --ignore-lock` only if
 - `src/content.config.ts`: Velocity's content collections (Content Layer, `glob()` loaders, Zod from `astro/zod`). The site's own collections (`siteCollections`: `projects`, `docs`) and extra blog frontmatter fields (`blogFields`) are in `src/config/collections.ts`, which is merged in. Add yours there, and change the blog schema through `blogFields`, not in `content.config.ts`.
 - `src/styles/tokens/` and `src/styles/themes/`: design tokens (OKLCH). Only `midnight.css` is imported; it names the theme's fonts (Geist and Geist Mono). `default.css` is there but unused.
 - `integrations/`: local Astro integrations: the deploy target, the Pagefind search index, the share images, the favicon and the layout's CSP hashes.
-- `component-registry.json`: the list of Velocity's components, every one of them installed here. You don't need to add your own components to it.
+- `component-registry.json`: the list of Velocity's components, every one of them installed here, and the theme's sign-in form (`sign-in-form`). You don't need to add your own components to it.
 
 ## The site brief
 

@@ -21,6 +21,7 @@ import MobileMenu from '@/components/site/MobileMenu.astro';
 import { settings } from '@/config/theme.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 type Props = ComponentProps<typeof Header> & {
   /** The page opens with a hero (RocketHero). Over a Night hero the header
@@ -46,23 +47,38 @@ const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'g
 const actions = [
   { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true, class: 'fd-search-action' },
   ...(github ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }] : []),
+  // Sign in, a text link beside the button (theme.config.mjs → signIn.show).
+  // On an upright phone the phone menu has it.
+  ...(settings.signIn.show ? [{ icon: '', href: localizeRoute('login' as never, getLocale(Astro)), label: 'nav.signIn', class: 'fd-signin' }] : []),
 ];
+// "Start free": your app's sign-up page (theme.config.mjs → signUp), in the
+// same tab, or the Pricing page without one.
+const cta = { label: 'nav.startFree', href: signUpHref(getLocale(Astro)), target: '_self' };
 ---
 
 <div class="fd-top">
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
-  <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...props} class:list={['fd-header', darkFromStart && 'dark rk-dark-scope rk-header-rest']}>
+  <Header position="static" shape="bar" size="lg" showActiveState showCta cta={cta} actions={actions} {...props} class:list={['fd-header', darkFromStart && 'dark rk-dark-scope rk-header-rest']}>
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
 </div>
 
 <style is:global>
-  /* On an upright phone the search lives in the phone menu (MobileMenu). */
+  /* On an upright phone the search and Sign in live in the phone menu
+     (MobileMenu). */
   @media (max-width: 639px) {
-    .fd-header .fd-search-action {
+    .fd-header :is(.fd-search-action, .fd-signin) {
       display: none;
     }
+  }
+  /* Sign in: a text link beside the button, in the header's own words'
+     colour. */
+  .fd-header .fd-signin {
+    padding-inline: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-foreground);
   }
   /* Buttons are pills (--theme-radius-button in theme.css), so the header's
      menu links, its icon buttons and the phone menu's links are too. */

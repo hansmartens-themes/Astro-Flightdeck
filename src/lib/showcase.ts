@@ -1,6 +1,6 @@
 /**
  * The groups on the /components page, in page order, with the registry keys
- * shown in each: all 84 components in component-registry.json. The page
+ * shown in each: all 85 components in component-registry.json. The page
  * reads this list. The sections are shown full width, without a Specimen.
  */
 export const showcaseGroups = [
@@ -11,7 +11,7 @@ export const showcaseGroups = [
   { id: 'navigation', title: 'Navigation', keys: ['navigation-menu', 'theme-toggle'] },
   { id: 'content', title: 'Content and layout', keys: ['code-block', 'kbd', 'separator', 'scroll-area', 'aspect-ratio', 'prose', 'icon'] },
   { id: 'marketing', title: 'Marketing', keys: ['cta', 'npm-copy-button', 'social-proof', 'terminal-demo', 'video-embed', 'announcement-bar'] },
-  { id: 'patterns', title: 'Patterns', keys: ['form-field', 'search-input', 'password-input', 'stat-card', 'empty-state', 'media-slot', 'contact-form', 'newsletter-form'] },
+  { id: 'patterns', title: 'Patterns', keys: ['form-field', 'search-input', 'password-input', 'stat-card', 'empty-state', 'media-slot', 'contact-form', 'newsletter-form', 'sign-in-form'] },
   { id: 'page', title: 'Page parts', keys: ['header', 'footer', 'logo', 'hero', 'page-header', 'breadcrumbs', 'consent-banner'] },
   {
     id: 'sections',

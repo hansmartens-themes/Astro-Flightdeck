@@ -29,6 +29,7 @@ import Faq from '@/components/saas/Faq.astro';
 import en from '@/i18n/translations/en';
 import { settings } from '@/config/theme.config.mjs';
 import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   locale: Locale;
@@ -70,6 +71,8 @@ const initials = (name: string) =>
     .join('')
     .slice(0, 2);
 const pricing = localizeRoute('pricing', locale);
+// "Start free": the sign-up page (theme.config.mjs → signUp) or Pricing.
+const signUp = signUpHref(locale);
 const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog/', locale);
 ---
 
@@ -77,7 +80,7 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
   {/* ---------- Hero, with the dashboard under the buttons ---------- */}
   <RocketHero badge={t('home.hero.badge')} pulse highlight lines={[t('home.hero.line1'), t('home.hero.line2')]} lead={t('home.hero.lead')}>
     <div slot="actions" class="fd-hero-actions">
-      <Button size="lg" href={pricing} leadingIcon="rocket" trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
+      <Button size="lg" href={signUp} leadingIcon="rocket" trailingIcon="arrow-right">{t('home.hero.primary')}</Button>
       <Button size="lg" variant="secondary" class="fd-hero-secondary" href={`${localizeRoute('home', locale)}#how-it-works`} leadingIcon="play" trailingIcon="arrow-right">{t('home.hero.secondary')}</Button>
     </div>
     <p class="fd-hero-note">{t('home.hero.note')}</p>
@@ -194,7 +197,7 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
     eyebrow={t('home.closing.eyebrow')}
     title={t('home.closing.title')}
     lead={t('home.closing.lead')}
-    primary={{ label: t('home.closing.primary'), href: pricing }}
+    primary={{ label: t('home.closing.primary'), href: signUp }}
     secondary={{ label: t('home.closing.secondary'), href: docs }}
   />
 </LandingLayout>

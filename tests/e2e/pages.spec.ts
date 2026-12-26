@@ -367,3 +367,37 @@ test('speculation rules ship only when site.config opts in', async ({ page }) =>
   await page.goto('/');
   await expect(page.locator('script[type="speculationrules"]')).toHaveCount(optedIn ? 1 : 0);
 });
+
+test('the Start free buttons lead to signUp, or to Pricing without it', async ({ page }) => {
+  const config = readFileSync(nodePath.join(process.cwd(), 'src/config/theme.config.mjs'), 'utf8');
+  const signUp = config.match(/^\s*signUp:\s*'([^']*)'/m)?.[1] ?? '';
+  const pricing = await (async () => {
+    await page.goto('/');
+    return page.locator('header').getByRole('link', { name: 'Pricing', exact: true }).first().getAttribute('href');
+  })();
+  const target = signUp || pricing || '/pricing/';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  // The header's button and the homepage hero's first button.
+  await expect(page.locator('header').getByRole('link', { name: 'Start free' })).toHaveAttribute('href', target);
+  await expect(page.locator('main').getByRole('link', { name: 'Start free' }).first()).toHaveAttribute('href', target);
+  // "Compare the plans" stays on Pricing whatever signUp is.
+  await expect(page.getByRole('link', { name: 'Compare the plans' })).toHaveAttribute('href', pricing ?? '/pricing/');
+});
+
+test('the sign-in form sends nothing until signIn.action is set', async ({ page }) => {
+  const config = readFileSync(nodePath.join(process.cwd(), 'src/config/theme.config.mjs'), 'utf8');
+  test.skip(!/signIn:\s*\{\s*show:\s*true/.test(config), 'sign in is off');
+  const action = config.match(/signIn:\s*\{[^}]*action:\s*'([^']*)'/)?.[1] ?? '';
+  await page.goto('/login/');
+  const form = page.locator('main form');
+  if (action) {
+    await expect(form).toHaveAttribute('action', action);
+    await expect(form.locator('input[name="email"]')).toBeEnabled();
+  } else {
+    await expect(form).not.toHaveAttribute('action', /.+/);
+    await expect(form.locator('input[name="email"]')).toBeDisabled();
+    await expect(form.getByRole('button')).toBeDisabled();
+    await expect(form.getByRole('note')).toBeVisible();
+  }
+});
