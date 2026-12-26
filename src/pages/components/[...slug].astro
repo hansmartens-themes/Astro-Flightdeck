@@ -3,8 +3,9 @@
 /**
  * Components: /components
  *
- * All 84 components that come with Astro Flightdeck, live: the design-system
- * components, the patterns and the parts each page is built from, each with
+ * All 85 components that come with Astro Flightdeck, live: the design-system
+ * components, the patterns (with the theme's sign-in form) and the parts each
+ * page is built from, each with
  * its description and example from component-registry.json (Specimen), then
  * the page sections. Page parts that hold a page's <h1> are shown with an
  * <h2> (headingLevel), as this page has its own.
@@ -89,6 +90,7 @@ import EmptyState from '@/components/patterns/EmptyState.astro';
 import MediaSlot from '@/components/patterns/MediaSlot.astro';
 import ContactForm from '@/components/patterns/ContactForm.astro';
 import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import SignInForm from '@/components/patterns/SignInForm.astro';
 import PatternSection from '@/components/patterns/Section.astro';
 // Page parts
 import Header from '@/components/layout/Header.astro';
@@ -611,6 +613,9 @@ const head = (id: string) => {
           </Specimen>
           <Specimen id="newsletter-form" wide note="The signup under each blog post. It's double opt-in: an address is added only after its owner clicks the link in the email.">
             <NewsletterForm buttonText="Subscribe" class="max-w-md" />
+          </Specimen>
+          <Specimen id="sign-in-form" wide note="The form on the sign-in page (/login/). The demo has no signIn.action in its settings, so here the fields are switched off.">
+            <SignInForm class="max-w-md" />
           </Specimen>
         </div>
       </section>

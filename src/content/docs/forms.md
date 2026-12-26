@@ -27,3 +27,7 @@ The signup sits under each blog post (`newsletter` in the settings). It's double
 Without `RESEND_API_KEY`, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` send each submission as JSON to an address of your own. With neither, a live site refuses a submission and the form shows an error, rather than losing the message.
 
 Keep the privacy page in step with what your forms do with personal data: its text is in `src/i18n/privacy/<language>.astro`.
+
+## The sign-in form
+
+The form on `/login/` isn't one of these: it posts straight to your app's own sign-in address, and the site never sees what's typed. See [Settings](/docs/settings/#sign-in).

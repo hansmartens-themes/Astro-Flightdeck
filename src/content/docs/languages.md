@@ -11,7 +11,7 @@ The words are in `src/i18n/translations/<language>.ts`, grouped by page, includi
 
 Posts and projects are read from the folder for the language: `src/content/blog/<language>/` and `src/content/projects/<language>/`. The demo's posts and customer stories are in English only, so a site in another language starts with an empty blog and an empty customers page.
 
-The pages keep their English addresses (`/pricing/`, `/about/`) in every language.
+The pages keep their English addresses (`/pricing/`, `/about/`, `/login/`) in every language.
 
 The docs' text and the components page are in English in every language; the docs' own labels, such as "All docs pages" and the previous and next links, are under `docsPage` in the translations and follow the site's language.
 

@@ -43,7 +43,7 @@ While a post is read, a share bar floats at the foot of the screen (`src/compone
 
 The blog shows the featured posts first, then the others, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. The blog has an RSS feed at `/rss.xml`.
 
-The reading bar along the top of a post is `readingProgress` in the settings.
+The reading bar along the foot of the header on a post is `readingProgress` in the settings. It's off in the demo; `true` turns it on.
 
 The demo's five posts describe the theme. [Getting started with Astro Flightdeck](/blog/getting-started-with-astro-flightdeck/) is the one the blog's closing band links to; replace the posts with your own, and point that link in `src/views/BlogIndexView.astro` and `src/layouts/BlogLayout.astro` at a post of yours.
 

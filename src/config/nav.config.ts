@@ -46,6 +46,9 @@ export const routes = {
   // What the site does with personal data (views/PrivacyView.astro).
   privacy: { path: 'privacy', slugs: slugs({ es: 'privacidad', fr: 'confidentialite', nl: 'privacy' }) },
   search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
+  // The sign-in page (views/LoginView.astro), when theme.config.mjs →
+  // signIn.show is on. The header links to it beside its button.
+  ...(settings.signIn.show ? { login: { path: 'login', slugs: slugs({ es: 'acceder', fr: 'connexion', nl: 'inloggen' }) } } : {}),
   // The docs and the components page, when theme.config.mjs → docs and
   // showcase are on. English only. The docs are in the header's menu, the
   // footer and the announcement bar; the components page in the footer.
@@ -91,7 +94,7 @@ export interface HeaderAction {
 
 /** Defaults for <Header />. Props passed to Header still win. */
 export const headerConfig: {
-  cta?: { label: string; href: string };
+  cta?: { label: string; href: string; target?: string };
   actions: HeaderAction[];
   /** Extra items shown before the nav, e.g. landing-page anchors */
   extraNav: NavItem[];
@@ -101,7 +104,9 @@ export const headerConfig: {
   // Seven menu items, the icons and the button fit from 1024px; narrower
   // screens get the phone menu.
   breakpoint: 'lg',
-  cta: { label: 'nav.startFree', href: '/pricing/' },
+  // The button ("Start free", to theme.config.mjs → signUp, or to Pricing
+  // without one) and Sign in are built in src/components/site/SiteHeader.astro,
+  // which passes them to Header; the phone menu uses the same button.
   actions: [
     {
       icon: 'github',

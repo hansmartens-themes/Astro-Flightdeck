@@ -8,8 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+
+- **Sign in:** a "Sign in" link beside the header's button, an outline Sign in button in the phone menu, and a sign-in page at `/login/` with an email and password form (`src/views/LoginView.astro`, words under `login` in the four languages). The form posts straight to your app's own sign-in address, `signIn.action` in `src/config/theme.config.mjs`, so the site never sees what's typed; the Content Security Policy's `form-action` allows that address, and the privacy page gets a "Signing in" section that names it. Without an address, as in the demo, the fields are switched off and a note says sign-in isn't connected yet. `signIn.show: false` removes the link and the page.
+- **Sign up:** `signUp` in the settings is your app's sign-up page. The "Start free" buttons lead there (the header's and the phone menu's, the homepage hero's first button, the closing bands' first button, the Starter and Team plans and the line under the sign-in form), in the same tab; without an address they lead to Pricing, as before (`src/lib/sign-up.ts`).
+- **The sign-in form on the components page:** `SignInForm` (`src/components/patterns/`), in the Patterns group beside the contact form and the newsletter, with its description and example in `component-registry.json` and `.agents/components.md`: 85 components in all.
+- **Docs:** Settings has Sign in and Sign up sections, and Forms, Deploying, Languages, Pages and words, Name, links and menu, The header and the bar, the components page and the post "Make Astro Flightdeck yours" describe them.
+
 ### Changed
 
+- **The reading progress bar is off** (`readingProgress: false` in `src/config/theme.config.mjs`): a post no longer shows the bar along the foot of the header. `true` brings it back.
 - **The demo deploys through Cloudflare's own builds:** Cloudflare builds and deploys the theme's demo when main changes, so the workflow's `deploy-demo` job is gone and the release waits for `validate` instead. Your copy is unchanged: it never ran that job.
 - **The deploy page on Cloudflare:** it gives the Worker's build and deploy commands (`pnpm run build`, `npx wrangler deploy --keep-vars`). The README says the same.
 

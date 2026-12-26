@@ -1043,6 +1043,30 @@
       "premium": false,
       "example": "---\nimport NewsletterForm from '@/components/patterns/NewsletterForm.astro';\n---\n\n<NewsletterForm buttonText=\"Subscribe\" class=\"max-w-md\" />"
     },
+    "sign-in-form": {
+      "name": "SignInForm",
+      "description": "Email and password sign-in form that posts straight to the app's own sign-in address (theme.config.mjs → signIn.action), so the site never sees what's typed. Without an address its fields are switched off and a note says sign-in isn't connected yet. A line under it leads people without an account to the Start free page.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/SignInForm.astro",
+        "src/lib/sign-up.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "input",
+          "button",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport SignInForm from '@/components/patterns/SignInForm.astro';\n---\n\n<SignInForm action=\"https://app.example.com/session\" />",
+      "useInstead": [
+        "Use SignInForm for the product's sign-in instead of building one from Input/Button; set the address once in theme.config.mjs → signIn.action, which the Content Security Policy also reads."
+      ]
+    },
     "form-field": {
       "name": "FormField",
       "description": "Label, hint, error and required marker around a custom control passed in the input slot. Give FormField an id and the control the same id, so the label points at it.",

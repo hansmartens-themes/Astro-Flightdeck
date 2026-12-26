@@ -1,0 +1,119 @@
+---
+/**
+ * SignInForm: the email and password form for the people who use the
+ * product, on the sign-in page (views/LoginView.astro) and on the
+ * components page.
+ *
+ * It posts `email` and `password` straight to the app's own sign-in address
+ * (theme.config.mjs → signIn.action, or `action`); the site never sees
+ * them, and the Content Security Policy allows that one address
+ * (astro.config.mjs). Without an address the fields are switched off, so
+ * the form can't send anything, and a note says sign-in isn't connected
+ * yet. Under the form, a line for people without an account leads to the
+ * "Start free" page (theme.config.mjs → signUp, or Pricing); `signUp={false}`
+ * leaves it out.
+ *
+ * Words under `login` in the translations.
+ */
+import Button from '@/components/ui/form/Button/Button.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { settings } from '@/config/theme.config.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  /** Where the form posts. Defaults to theme.config.mjs → signIn.action. */
+  action?: string;
+  /** false: no line for people without an account. */
+  signUp?: boolean;
+  class?: string;
+}
+
+const { action = settings.signIn.action, signUp = true, class: className } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const connected = Boolean(action);
+---
+
+<div class={cn('sif', className)}>
+  <form class="sif__form" method="post" action={connected ? action : undefined}>
+    <fieldset disabled={!connected} class="sif__fields">
+      <legend class="sr-only">{t('login.form.title')}</legend>
+      <Input label={t('login.email')} name="email" type="email" required autocomplete="email" />
+      <Input label={t('login.password')} name="password" type="password" required autocomplete="current-password" />
+      <Button type="submit" size="lg" fullWidth class="sif__submit" trailingIcon="arrow-right">{t('login.submit')}</Button>
+    </fieldset>
+    {
+      !connected && (
+        <p class="sif__note" role="note">
+          <Icon name="info" size="sm" />
+          <span>{t('login.notConnected')}</span>
+        </p>
+      )
+    }
+  </form>
+  {
+    signUp && (
+      <p class="sif__new">
+        {t('login.noAccount')} <a href={signUpHref(locale)}>{t('login.startFree')}</a>
+      </p>
+    )
+  }
+</div>
+
+<style>
+  .sif__fields {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* Switched off until signIn.action is set: the inputs and the button
+     fade (their own disabled style), the labels and the note stay at full
+     strength, so the page still reads. The inputs fade less than Velocity's
+     half, so their edges still show on a dark card. */
+  .sif__fields:disabled :global(input) {
+    opacity: 0.75;
+  }
+  .sif__note {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-md, 12px);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-foreground-secondary);
+  }
+  .sif__note :global(svg) {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--brand-600);
+  }
+  :global(.dark) .sif__note :global(svg) {
+    color: var(--brand-400);
+  }
+  .sif__new {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    font-size: 15px;
+    color: var(--color-foreground-muted);
+  }
+  .sif__new a {
+    color: var(--color-foreground);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-500);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .sif__new a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

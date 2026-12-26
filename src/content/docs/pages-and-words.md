@@ -15,6 +15,7 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 | Customer stories | `ProjectsIndexView.astro`, `ProjectView.astro` | `projectsPage` |
 | About: the product's story | `AboutView.astro` | `about` |
 | Contact: the form and the other ways to get in touch | `ContactView.astro` | `contact` |
+| Sign in | `LoginView.astro`, with the form in `src/components/patterns/SignInForm.astro` | `login` |
 | Privacy | `PrivacyView.astro` | `privacy`, and the text in `src/i18n/privacy/<language>.astro` |
 | Newsletter confirmation | `NewsletterView.astro` | `newsletterPage` |
 | Search | `SearchView.astro` | `search` |
@@ -22,11 +23,11 @@ Each page is a view in `src/views/`, and its words are in the translations, `src
 
 Some of the search page's words (its title, the field's label and the line with the number of results) are Velocity's own, under `search` in `src/i18n/ui.ts`; the translations file has the rest of `search` and all of `notFound`. To change one of Velocity's, add the same key to your translations file: a key there wins over `ui.ts`.
 
-The titles and descriptions for search engines of the homepage, Pricing, Contact and the newsletter confirmation are under `meta`; the other pages take theirs from their own words, such as `about.title`. The line under the logo in the footer is `home.footerTagline`.
+The titles and descriptions for search engines of the homepage, Pricing, Contact, Sign in and the newsletter confirmation are under `meta`; the other pages take theirs from their own words, such as `about.title`. The line under the logo in the footer is `home.footerTagline`.
 
 ## The homepage and Pricing
 
-The homepage, from top to bottom: the hero with a picture of the product's dashboard under the buttons (`home.hero`, `home.mock`), a row of customer names (`home.logos`), the features (`home.features`, with the id `features` that the menu links to), a section about alerts (`home.alerts`), three steps (`home.steps`), figures that count up (`home.numbers`), the plans (`home.pricing`), quotes (`home.quotes`), questions (`home.faq`) and the closing band (`home.closing`).
+The homepage, from top to bottom: the hero with a picture of the product's dashboard under the buttons (`home.hero`, `home.mock`; the first button leads to the sign-up page, `signUp`, or without one to Pricing; the second to the steps), a row of customer names (`home.logos`), the features (`home.features`, with the id `features` that the menu links to), a section about alerts (`home.alerts`), three steps (`home.steps`), figures that count up (`home.numbers`), the plans (`home.pricing`), quotes (`home.quotes`), questions (`home.faq`) and the closing band (`home.closing`).
 
 Pricing has the plans with a Monthly / Yearly switch, a table of what each plan includes (`pricingPage.compare`), the same questions as the homepage and its own closing band (`pricingPage.closing`). In the table, `'+'` shows a check and `'-'` a dash; anything else is shown as it is.
 
@@ -34,12 +35,12 @@ The parts these two pages share are in `src/components/saas/`:
 
 - `AppMock`: the dashboard in the homepage's hero, drawn in HTML and CSS in the site's colour.
 - `Bento`: the features as six cards in three rows, each row with one wide card, and a small picture on every card.
-- `Plans`: the three plans, the middle one marked. The names, prices, lines and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it the cards show the monthly price.
+- `Plans`: the three plans, the middle one marked. The names, prices, lines and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it the cards show the monthly price. The last plan's button leads to Contact, the others' to the sign-up page (`signUp`) or, without one, to Pricing.
 - `Faq`: the questions under `home.faq`, each on a card that opens, the first one open. It also sends them to search engines as `FAQPage` structured data.
 
 The lists on these pages (the customer names, the features, the steps, the figures, the plans, the quotes, the questions, the table's rows) take their length from `en.ts`. Keep the same number of items in every language's file.
 
-The call to action before the footer (`ClosingCta`) takes its words from `closingContact` unless a page passes its own: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). About uses `closingContact` as it is. The homepage, Pricing, the blog and its posts, the customers page and each story pass their own pill, heading, line and buttons; the blog's and its posts' have one button and no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`). Contact, Privacy, Search, the newsletter confirmation, the not-found page, the docs and the components page have none.
+The call to action before the footer (`ClosingCta`) takes its words from `closingContact` unless a page passes its own: the pill, the heading, the line, the buttons, the three points under them and the status panel beside them (`closingContact.panel`, the demo's sites and their uptime). Its first button leads to the sign-up page (`signUp`) or, without one, to Pricing; the second to Contact. About uses `closingContact` as it is. The homepage, Pricing, the blog and its posts, the customers page and each story pass their own pill, heading, line and buttons; the blog's and its posts' have one button and no points or panel (`points={[]}`, `panel={false}` on `ClosingCta`). Contact, Sign in, Privacy, Search, the newsletter confirmation, the not-found page, the docs and the components page have none.
 
 ## How a page is built
 

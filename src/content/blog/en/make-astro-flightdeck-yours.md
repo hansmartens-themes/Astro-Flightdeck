@@ -38,6 +38,26 @@ While the name is still Astro Flightdeck, the logo is a gauge. Once you put in y
 
 To use your own logo instead, set `letter: false` under `branding.logo` in `site.config.ts`. Then put your logo files in `src/assets/branding/` (`logo-full.svg`, and `logo-full-dark.svg` for dark mode) and your own icon in `public/favicon.svg`.
 
+## Sign in
+
+Most software has an app to sign in to, so the header has a Sign in link beside its button, and the site has a `/login/` page with an email and password form. Tell the form where your app signs people in, in `src/config/theme.config.mjs`:
+
+```js
+signIn: { show: true, action: 'https://app.example.com/session' },
+```
+
+`action` is the full address of your app's own sign-in endpoint. The form posts `email` and `password` there, and the site's Content Security Policy allows that one address. The site itself never sees them. With `action: ''`, as in the demo, the form's fields are switched off and a note says sign-in isn't connected yet, so the page sends nothing. `show: false` removes the link and the page.
+
+## Sign up
+
+The "Start free" buttons, in the header, the hero, the closing bands and on the Starter and Team plans, lead to your app's own sign-up page once you give its address:
+
+```js
+signUp: 'https://app.example.com/signup',
+```
+
+Without one they lead to the Pricing page, as in the demo.
+
 ## The demo bar
 
 The bar above the header carries the demo's news: the made-up product's 2.0 and a link to the docs. Switch it off in `src/config/theme.config.mjs`:

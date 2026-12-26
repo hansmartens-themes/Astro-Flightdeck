@@ -11,6 +11,11 @@ import { resolveDeployTarget } from './integrations/deploy-target.mjs';
 import { defaultLocale, locales } from './src/i18n/locales.mjs';
 import { routes } from './src/config/nav.config.ts';
 import { redirects } from './src/config/redirects.mjs';
+import { settings } from './src/config/theme.config.mjs';
+
+// Where the sign-in form posts (theme.config.mjs → signIn.action), for the
+// Content Security Policy's form-action.
+const signInOrigin = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).origin : '';
 
 /**
  * Deploy target: auto-detected from the build environment (Vercel, Netlify,
@@ -179,7 +184,9 @@ export default defineConfig({
           { resource: "'unsafe-inline'", kind: 'attribute' },
         ],
       },
-      directives: ["object-src 'none'", "base-uri 'self'", "form-action 'self'"],
+      // Forms post to the site itself, and the sign-in form to the app's
+      // sign-in address when theme.config.mjs → signIn.action names one.
+      directives: ["object-src 'none'", "base-uri 'self'", `form-action 'self'${signInOrigin ? ` ${signInOrigin}` : ''}`],
     },
   },
 

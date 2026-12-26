@@ -18,6 +18,9 @@ interface Props {
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
 const comments = settings.comments.enabled ? settings.comments.provider : undefined;
+// The app's sign-in address, when the sign-in form posts there
+// (theme.config.mjs → signIn).
+const signInHost = settings.signIn.show && settings.signIn.action ? new URL(settings.signIn.action).host : '';
 // The bar's close button keeps a closed bar in the browser; with closable: false
 // there's no button and nothing is kept.
 const barClosable = settings.announcement.show && settings.announcement.closable !== false;
@@ -91,6 +94,15 @@ const barClosable = settings.announcement.show && settings.announcement.closable
   Si me escribes por correo electrónico, recibo lo que envías, junto con tu correo electrónico, y
   solo lo uso para responderte.
 </p>
+
+{signInHost && (
+  <>
+    <h2>Acceder</h2>
+    <p>
+      El formulario de acceso envía el correo y la contraseña que escribes directamente al servicio de acceso de la propia aplicación, en {signInHost}. Este sitio web no los recibe ni los guarda.
+    </p>
+  </>
+)}
 
 <h2>Visitas</h2>
 <p>

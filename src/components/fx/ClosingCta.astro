@@ -12,7 +12,8 @@
  * hides on a phone, where the text and buttons fill the card.
  *
  * Text comes from `closingContact` in the translations: the first button
- * goes to Pricing, the second to Contact. A page can pass its own words,
+ * goes to the sign-up page (theme.config.mjs → signUp), or to Pricing
+ * without one, the second to Contact. A page can pass its own words,
  * links and points; what it leaves out comes from the translations.
  * `panel={false}` leaves the status panel out and centres the text.
  */
@@ -21,6 +22,7 @@ import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import en from '@/i18n/translations/en';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { signUpHref } from '@/lib/sign-up';
 
 interface Props {
   eyebrow?: string;
@@ -42,7 +44,7 @@ const k = 'closingContact';
 const tk = (key: string) => t(`${k}.${key}` as never);
 const primary = own.primary ?? {
   label: tk('primary'),
-  href: localizeRoute('pricing', locale),
+  href: signUpHref(locale),
 };
 const secondary = own.secondary === false ? undefined : own.secondary ?? {
   label: tk('secondary'),
