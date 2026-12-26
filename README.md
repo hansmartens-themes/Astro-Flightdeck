@@ -8,7 +8,7 @@ A premium Astro 7 theme: a ready-made website for a software product (SaaS). It 
 
 ## What's in it
 
-- **A homepage for a product:** a hero with a dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
+- **A homepage for a product:** a hero with a live dashboard drawn in HTML and CSS in the site's colour, a row of customer names, the features as a bento grid of six cards, each with a small picture (uptime, Web Vitals, an alert, top pages, a status page, a monthly report), a split section about alerts, three steps, figures that count up, the plans, quotes, questions and a closing band.
 - **Pricing:** three plans with the middle one marked, a Monthly / Yearly switch, a table of what each plan includes, the questions and a closing band. Prices and features are in the translations file.
 - **Questions with structured data:** the FAQ on the homepage and the pricing page sends its questions to search engines as `FAQPage`.
 - **Two colours:** blue or violet, Tailwind CSS's blue and violet scales, one per site (`color` in the settings). It colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.

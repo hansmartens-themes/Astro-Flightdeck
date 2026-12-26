@@ -33,7 +33,7 @@ Pricing has the plans with a Monthly / Yearly switch, a table of what each plan 
 
 The parts these two pages share are in `src/components/saas/`:
 
-- `AppMock`: the dashboard in the homepage's hero, drawn in HTML and CSS in the site's colour.
+- `AppMock`: the dashboard in the homepage's hero, drawn in HTML and CSS in the site's colour. It comes alive in view: the figures count up, the line draws itself and the bars grow, then every second and a half the line and the bars slide on a day, the visitors count goes up and one site lights up as it's checked. It pauses off screen and stands still under reduced motion.
 - `Bento`: the features as six cards in three rows, each row with one wide card, and a small picture on every card.
 - `Plans`: the three plans, the middle one marked. The names, prices, lines and features are under `plans`. With `billing`, as on Pricing, the Monthly / Yearly switch sits above them; without it the cards show the monthly price. The last plan's button leads to Contact, the others' to the sign-up page (`signUp`) or, without one, to Pricing.
 - `Faq`: the questions under `home.faq`, each on a card that opens, the first one open. It also sends them to search engines as `FAQPage` structured data.
