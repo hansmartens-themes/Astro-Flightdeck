@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **The demo deploys through Cloudflare's own builds:** Cloudflare builds and deploys the theme's demo when main changes, so the workflow's `deploy-demo` job is gone and the release waits for `validate` instead. Your copy is unchanged: it never ran that job.
+- **The deploy page on Cloudflare:** it gives the Worker's build and deploy commands (`pnpm run build`, `npx wrangler deploy --keep-vars`). The README says the same.
+
 ## 1.1.6 (25 December 2026)
 
 - **Fourteen more components from Velocity, 84 in all:** ButtonGroup, InputGroup, Combobox, CheckboxGroup, Toggle, Slider and Label (form), AlertDialog and HoverCard (overlay), NavigationMenu and ThemeToggle (a new Navigation group), ScrollArea, AspectRatio and Prose (content and layout), each in `src/components/ui/`, in `component-registry.json` and live on the components page. The combobox's words are under `form` in the four languages. Velocity's `Dialog` is brought up to date for AlertDialog (its new options change nothing for the dialogs already there). The theme toggle's sample has its own anchor (`#theme-toggle-component`), since the header's button is `#theme-toggle`.

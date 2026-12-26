@@ -70,53 +70,13 @@ jobs:
   # Cloudflare). The adapter is auto-detected there — no workflow needed.
   # To deploy from CI instead, add a job here that runs after `validate`.
 
-  # The theme's live demo (astro-flightdeck.hansmartens.workers.dev). It runs only in the theme's own
-  # repository (hansmartens-themes/Astro-Flightdeck), after `validate` passes on main, and deploys to
-  # the Worker `astro-flightdeck` with the repository secrets CLOUDFLARE_API_TOKEN
-  # and CLOUDFLARE_ACCOUNT_ID. In your copy it's skipped, so it does nothing.
-  deploy-demo:
-    needs: validate
-    if: github.repository == 'hansmartens-themes/Astro-Flightdeck' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: deploy-demo
-      cancel-in-progress: false
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build for Cloudflare
-        run: pnpm build
-        env:
-          DEPLOY_TARGET: cloudflare
-
-      # --keep-vars leaves the Worker's own variables and secrets as they are
-      - name: Deploy to Cloudflare
-        run: pnpm exec wrangler deploy --name astro-flightdeck --keep-vars
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-
-  # The release on GitHub's Releases page, after the demo is live. It runs only
+  # The release on GitHub's Releases page, after `validate` passes. It runs only
   # in the theme's own repository (hansmartens-themes/Astro-Flightdeck), on main: when package.json has
   # a version without a release yet, it tags the commit v<version> and makes
   # the release with that version's part of CHANGELOG.md as its notes. A merge
   # that doesn't raise the version makes no release. In your copy it's skipped.
   release:
-    needs: deploy-demo
+    needs: validate
     if: github.repository == 'hansmartens-themes/Astro-Flightdeck' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

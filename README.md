@@ -108,7 +108,7 @@ For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity
 
 ## Deploying
 
-The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. The theme comes with the Cloudflare adapter and Wrangler (`wrangler.toml`).
+The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. The theme comes with the Cloudflare adapter and Wrangler (`wrangler.toml`). On Cloudflare, set the Worker's build command to `pnpm run build` and its deploy command to `npx wrangler deploy --keep-vars`.
 
 ## Commands
 
