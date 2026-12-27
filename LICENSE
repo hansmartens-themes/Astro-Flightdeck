@@ -1,45 +1,22 @@
-Astro Flightdeck licence
+MIT License
 
-Copyright (c) 2026 Hans Martens. All rights reserved, except as set out below.
+Copyright (c) 2026 Southwell Media (Velocity)
+Copyright (c) 2026 Hans Martens (Astro Rocket, Astro Flightdeck)
 
-Astro Flightdeck ("the theme") is sold through Polar. This licence is between
-Hans Martens and the person or company that bought the theme ("you").
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. What you may do
-   - Use the theme to build as many websites as you like, for yourself and
-     for your clients.
-   - Change the theme's code, design and text as much as you like.
-   - Put the websites you build with it online, and hand a finished website,
-     with its code, to the client it was built for.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-2. What you may not do
-   - Share, publish, sell, sublicense or give away the theme itself, changed
-     or unchanged, as a theme, template, starter or kit, or as part of one.
-   - Share your access to the theme's GitHub repository, or put the theme's
-     code in a public repository.
-   - Pass this licence on to someone else.
-
-   A client who receives a finished website may keep it, change it and run
-   it, but may not use the theme to build other websites, unless they buy
-   their own licence.
-
-3. Other people's code
-   The theme contains code and assets from others, each under its own
-   licence, listed in THIRD-PARTY-NOTICES.md. Those licences apply to those
-   parts, and this licence doesn't limit them.
-
-4. No warranty
-   The theme is provided "as is". As far as the law allows, Hans Martens
-   gives no warranty of any kind and isn't liable for any claim, damage or
-   loss that comes from using it. This doesn't limit rights the law doesn't
-   allow to be excluded, such as a consumer's rights, or liability for intent
-   or gross negligence.
-
-5. Ending
-   If you break this licence, it ends, and you must stop using the theme to
-   build new websites. Websites already online stay yours.
-
-6. Which law applies
-   Dutch law applies to this licence. Disputes go to the competent court in
-   the Netherlands, unless the law gives a consumer the right to go to a
-   court where they live.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,8 +1,8 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a premium Astro theme for a software product. Its homepage in dark mode on a laptop, with a dashboard in its near-black Night hero." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Flightdeck: a free Astro theme for a software product. Its homepage in dark mode on a laptop, with a dashboard in its near-black Night hero." width="100%"></p>
 
 # Astro Flightdeck
 
-A premium Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact, a sign-in page and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A free Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact, a sign-in page and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
 **Demo:** [astro-flightdeck.hansmartens.workers.dev](https://astro-flightdeck.hansmartens.workers.dev). **About the theme:** [hansmartens.dev/themes/astro-flightdeck](https://hansmartens.dev/themes/astro-flightdeck/). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
@@ -30,7 +30,7 @@ A premium Astro 7 theme: a ready-made website for a software product (SaaS). It 
 
 ## Getting started
 
-You need Node.js 22.23.4 or later, pnpm 10 and read access to the theme's repository on GitHub, which comes with your purchase.
+You need Node.js 22.23.4 or later and pnpm 10.
 
 ```bash
 git clone https://github.com/hansmartens-themes/Astro-Flightdeck.git my-site
@@ -140,6 +140,6 @@ Every release is listed in [CHANGELOG.md](CHANGELOG.md) and under this repositor
 
 ## Licence and credits
 
-Astro Flightdeck is a premium theme by [Hans Martens](https://hansmartens.dev). With your licence you may build as many websites with it as you like, for yourself and for your clients, and change it as much as you like; you may not share or sell the theme itself. [LICENSE](LICENSE) has the full terms.
+Astro Flightdeck is a free theme by [Hans Martens](https://hansmartens.dev), under the MIT licence: use it for as many websites as you like, change it, and share it, as long as the licence and the copyright notice go with it. [LICENSE](LICENSE) has the full text.
 
 Astro Flightdeck is built on [Astro Rocket](https://github.com/hansmartensdev/Astro-Rocket), a theme for freelancers by the same author, and on [Velocity](https://github.com/southwellmedia/velocity), the Astro starter by [Southwell Media](https://southwellmedia.com). Built with [Claude Code](https://www.anthropic.com/claude-code). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the code and assets from others, each under its own licence. The demo's product, companies, people and posts are made up.

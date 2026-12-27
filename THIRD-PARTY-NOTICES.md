@@ -1,6 +1,6 @@
 # Third-party notices
 
-Astro Flightdeck contains code and assets from the projects below. Each part stays under its own licence, whatever the theme's licence says.
+Astro Flightdeck contains code and assets from the projects below. Each part stays under its own licence.
 
 ## Velocity
 

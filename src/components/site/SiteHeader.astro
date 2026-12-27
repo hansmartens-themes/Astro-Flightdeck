@@ -138,16 +138,19 @@ const cta = { label: 'nav.startFree', href: signUpHref(getLocale(Astro)), target
      with the page's width (max-w-6xl). Over the hero and in dark mode it's
      the hero's near-black, a little see-through, with the page blurred
      behind it; in light mode below the hero it's the light page's own. */
+  /* Nearly solid (96%), and it changes colour at once: more see-through, or
+     fading from dark to light, the header showed grey on a phone while the
+     dark hero and the light page met behind it. */
   .fd-top .fd-header {
-    transition: background-color 0.3s, border-color 0.3s;
-    background-color: color-mix(in oklch, var(--background) 88%, transparent);
+    transition: border-color 0.3s;
+    background-color: color-mix(in oklch, var(--background) 96%, transparent);
     border-bottom: 1px solid transparent !important;
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
     backdrop-filter: blur(16px) saturate(1.4);
   }
   .fd-top .fd-header.dark,
   html.dark .fd-top .fd-header {
-    background-color: oklch(10% 0.006 var(--rk-hue) / 0.86);
+    background-color: oklch(10% 0.006 var(--rk-hue) / 0.96);
   }
   .fd-bar[hidden] {
     display: none;
@@ -223,7 +226,9 @@ const cta = { label: 'nav.startFree', href: signUpHref(getLocale(Astro)), target
       // Only a dark hero (Night, or Daylight in dark mode) makes the header
       // dark; over Daylight's white hero it stays the light page's.
       const darkHero = !!hero && hero.classList.contains('rk-dark-scope');
-      const over = !open && darkHero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+      // The header turns light once the hero's edge is halfway under it.
+      const box = header.getBoundingClientRect();
+      const over = !open && darkHero && hero.getBoundingClientRect().bottom > box.top + box.height / 2;
       header.classList.toggle('dark', over);
       header.classList.toggle('rk-dark-scope', over);
       // At rest: the top of the page, not yet scrolled, and the menu closed.
