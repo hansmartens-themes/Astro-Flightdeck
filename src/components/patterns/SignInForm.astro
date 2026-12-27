@@ -41,8 +41,8 @@ const connected = Boolean(action);
   <form class="sif__form" method="post" action={connected ? action : undefined}>
     <fieldset disabled={!connected} class="sif__fields">
       <legend class="sr-only">{t('login.form.title')}</legend>
-      <Input label={t('login.email')} name="email" type="email" required autocomplete="email" />
-      <Input label={t('login.password')} name="password" type="password" required autocomplete="current-password" />
+      <Input label={t('login.email')} name="email" type="email" required autocomplete="email" size="lg" leadingIcon="mail" />
+      <Input label={t('login.password')} name="password" type="password" required autocomplete="current-password" size="lg" leadingIcon="lock-keyhole" />
       <Button type="submit" size="lg" fullWidth class="sif__submit" trailingIcon="arrow-right">{t('login.submit')}</Button>
     </fieldset>
     {
@@ -78,6 +78,9 @@ const connected = Boolean(action);
      half, so their edges still show on a dark card. */
   .sif__fields:disabled :global(input) {
     opacity: 0.75;
+  }
+  .sif__fields:disabled :global(.sif__submit) {
+    opacity: 0.7;
   }
   .sif__note {
     display: flex;

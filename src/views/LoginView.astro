@@ -4,10 +4,13 @@
  * for the people who use the product. Rendered by
  * src/pages/login/[...slug].astro and src/pages/[lang]/[...login].astro.
  *
- * Top to bottom: the hero, then one card in the middle of the section with
- * the email and password form (patterns/SignInForm.astro) and a line for
- * people without an account. No closing band: the visitor is already where
- * it would send them.
+ * Top to bottom: the hero, then one card in the middle of the section, in
+ * two halves: on the left a panel in the closing band's look (ClosingBand)
+ * with the logo at the top and the site's line and the closing card's three
+ * points at its foot; on the right the email and password form
+ * (patterns/SignInForm.astro) and a line for people without an account. On
+ * a phone the panel is above the form. No closing band below it: the
+ * visitor is already where it would send them.
  *
  * The form posts straight to theme.config.mjs → signIn.action, the app's
  * own sign-in address; the site never sees what's typed. Without an
@@ -19,6 +22,10 @@ import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import SignInForm from '@/components/patterns/SignInForm.astro';
+import Monogram from '@/components/site/Monogram.astro';
+import ClosingBand from '@/components/fx/ClosingBand.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import en from '@/i18n/translations/en';
 import { useTranslations, type Locale } from '@/i18n';
 
 interface Props {
@@ -27,6 +34,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const points = en.closingContact.points.map((_, i) => t(`closingContact.points.${i}` as never));
 ---
 
 <LandingLayout title={t('meta.login.title')} description={t('meta.login.description')}>
@@ -40,9 +48,98 @@ const t = useTranslations(locale);
   />
 
   <Section tone="secondary" aria-labelledby="lg-form-title" inner="flex justify-center">
-    <Card variant="elevated" padding="lg" class="rk-glass lg__card w-full max-w-md" data-spot data-reveal>
-      <h2 id="lg-form-title" class="mb-6 font-display text-2xl font-bold text-foreground">{t('login.form.title')}</h2>
-      <SignInForm />
+    <Card variant="elevated" padding="none" class="rk-glass lg__card lg__card--split w-full max-w-4xl" data-spot data-reveal>
+      <div class="lg__split">
+        <ClosingBand class="lg__side dark rk-dark-scope">
+          <div class="lg__side-in">
+            <Monogram class="lg__logo" />
+            <p class="lg__tag">{t('site.tagline')}</p>
+            <ul class="lg__points">
+              {points.map((p) => (
+                <li><Icon name="circle-check" size="sm" /><span>{p}</span></li>
+              ))}
+            </ul>
+          </div>
+        </ClosingBand>
+        <div class="lg__main">
+          <h2 id="lg-form-title" class="lg__title">{t('login.form.title')}</h2>
+          <SignInForm />
+        </div>
+      </div>
     </Card>
   </Section>
 </LandingLayout>
+
+<style>
+  .lg__card--split {
+    overflow: hidden;
+  }
+  .lg__split {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+  }
+  .lg__side {
+    height: 100%;
+  }
+  :global(.lg__side > .fx-band__content) {
+    height: 100%;
+  }
+  .lg__side-in {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    height: 100%;
+    padding: 44px 40px;
+  }
+  .lg__tag {
+    margin: auto 0 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+  .lg__points {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+    color: var(--band-muted, var(--color-foreground-secondary));
+  }
+  .lg__points li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lg__points :global(svg) {
+    color: oklch(80% 0.16 150);
+  }
+  .lg__main {
+    padding: 44px 40px 36px;
+  }
+  .lg__title {
+    margin: 0 0 26px;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+  @media (max-width: 767px) {
+    .lg__split {
+      grid-template-columns: 1fr;
+    }
+    .lg__side-in {
+      padding: 28px 22px;
+    }
+    .lg__tag {
+      margin-top: 6px;
+      font-size: 1.3rem;
+    }
+    .lg__main {
+      padding: 30px 22px 26px;
+    }
+  }
+</style>

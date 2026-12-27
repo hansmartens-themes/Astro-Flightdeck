@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The sign-in card in two halves:** on the left a panel in the closing band's look with the logo, the site's line and the closing card's three points; on the right the form, its fields with a mail and a lock icon. On a phone the panel is above the form (`LoginView`, `SignInForm`).
 - **One weight for headings, 500:** the hero's title, the sections', the closing card's, the cards' and the headings in a post or a story were 600 or 700; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
 - **Lighter covers:** the word on the drawn covers is 400 in place of 700, and the icon's line 1.5 in place of 2 (`ProjectCover`).
 - **A post's and a story's text closer together:** 19px with lines 1.4 apart (17px on a phone) in place of 18px at 1.78, 20px between paragraphs and list items in place of 24, and the headings in the text 22px with 50px above and 20px under in place of 30px with 56 and 32 (`.rk-text` in `theme.css`).
@@ -30,6 +31,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **The reading progress bar is off** (`readingProgress: false` in `src/config/theme.config.mjs`): a post no longer shows the bar along the foot of the header. `true` brings it back.
 - **The demo deploys through Cloudflare's own builds:** Cloudflare builds and deploys the theme's demo when main changes, so the workflow's `deploy-demo` job is gone and the release waits for `validate` instead. Your copy is unchanged: it never ran that job.
 - **The deploy page on Cloudflare:** it gives the Worker's build and deploy commands (`pnpm run build`, `npx wrangler deploy --keep-vars`). The README says the same.
+
+### Fixed
+
+- **Form fields show in dark mode:** they had the card's own background and an edge barely lighter than it; they now have the cards' edge in the site's colour, white in light mode and the other of the two backgrounds in dark mode (`theme.css`, as in Astro Rocket).
 
 ## 1.1.6 (25 December 2026)
 
