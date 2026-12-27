@@ -35,9 +35,9 @@ interface Props {
   badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
-  /** The last line on a block of the hero's silver, its words in the
-   *  brand's 700, and the lines before it a softer grey, after the key words
-   *  on deployvelocity.com. The homepage uses it. */
+  /** The last line on a block of the brand's 600 with white words, and the
+   *  lines before it in the heading's silver, after the key words on
+   *  deployvelocity.com. The homepage uses it. */
   highlight?: boolean;
   /** The line under the heading. */
   lead?: string;
@@ -460,11 +460,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 7vw, 5.6rem);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.045em;
-    /* The brand's 100, a faint tint of the site's colour rather than white.
-       The hero is dark in both modes; it keeps at least 6.4:1 against the
+    /* Silver: near-white with a trace of the site's colour (--rk-hue). The
+       hero is dark in both modes; it keeps at least 6.4:1 against the
        lightest part of the hero behind it. */
     color: oklch(94% 0.012 var(--rk-hue));
   }
@@ -476,10 +476,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-word {
     display: inline-block;
   }
-  /* highlight: the lines before the last in a softer grey, and the last on
-     a block of the brand's 600 with white words (5.3:1). The grey keeps at least 4.5:1 against the hero behind it. */
+  /* highlight: the lines before the last in the heading's silver, and the
+     last on a block of the brand's 600 with white words (5.3:1). */
   .rk-hero__line--soft {
-    color: color-mix(in oklch, var(--color-foreground) 78%, transparent);
+    color: inherit;
   }
   .rk-hero__line--mark {
     margin-top: 0.16em;
