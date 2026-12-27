@@ -2,7 +2,7 @@
 
 # Astro Flightdeck
 
-A free Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact, a sign-in page and a privacy page. It comes in blue and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
+A free Astro 7 theme: a ready-made website for a software product (SaaS). It has a homepage with a dashboard in its hero, a pricing page with a Monthly / Yearly switch and a table of plans, docs, customer stories, a blog, About, Contact, a sign-in page and a privacy page. It comes in blue or violet, and in one of four languages. Put your product's name in place of "Astro Flightdeck" and change the text.
 
 **Demo:** [astro-flightdeck.hansmartens.workers.dev](https://astro-flightdeck.hansmartens.workers.dev). **About the theme:** [hansmartens.dev/themes/astro-flightdeck](https://hansmartens.dev/themes/astro-flightdeck/). The demo's product, Flightdeck, is made up, and so are its companies, people, quotes, prices and figures.
 
@@ -14,11 +14,11 @@ A free Astro 7 theme: a ready-made website for a software product (SaaS). It has
 - **Two colours:** blue or violet, Tailwind CSS's blue and violet scales, one per site (`color` in the settings). It colours the whole site: the hero, the dashboard, the buttons, the cards' edges, the covers, the favicon and the share images.
 - **Light and dark mode,** the same layout in both, with a button in the header.
 - **Two heroes:** Night, the default, near-black in both modes with a soft glow of the site's colour rising behind the dashboard, or Daylight, white in light mode. The homepage's heading ends in a line highlighted in the site's colour, with white words.
-- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
-- **A fixed header:** a see-through bar with a blur, below a black announcement bar, with no line under either. The menu is Features, Pricing, Docs, Customers and Blog, with a "Sign in" link and a "Start free" button.
-- **Sign in and sign up:** a sign-in page at `/login/` with an email and password form that posts straight to your app's own sign-in address (`signIn.action`), so the site never sees what's typed; until you set one, the form sends nothing. The "Start free" buttons lead to your app's sign-up page (`signUp`), or to Pricing without one.
+- **Sections and cards:** the sections take turns on two quiet backgrounds, and cards have an edge in the site's colour. The footer is dark in both modes.
+- **A fixed header:** a bar across the top with a soft blur, below an announcement bar in the site's colour. The menu is Features, Pricing, Docs, Customers and Blog, with a "Sign in" link and a "Start free" button.
+- **Sign in and sign up:** a sign-in page at `/login/` with an email and password form that posts straight to your app's own sign-in address (`signIn.action`), so what's typed goes to your app; until you set one, the form's fields are switched off. The "Start free" buttons lead to your app's sign-up page (`signUp`), or to Pricing without one.
 - **Docs** at `/docs/`: one Markdown file per page, in groups.
-- **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
+- **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents beside each post, a share bar that floats at the foot of the screen, a reading bar you can turn on, related posts, comments from Giscus or Artalk, an RSS feed and a newsletter signup under each post.
 - **Customer stories** at `/customers/`: six example stories, each with Before, What changed and The result, a quote and the plan's features it uses. A story can have a gallery of pictures and videos.
 - **Search** with Pagefind, with filters for posts, customer stories and pages.
 - **Forms:** a contact form and a newsletter with double opt-in, both through Resend, with a limit of five submissions a minute per IP address.
