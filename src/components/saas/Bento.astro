@@ -2,105 +2,373 @@
 /**
  * Bento: the homepage's features as a grid of cards of two sizes, three rows
  * on a desktop, each with one wide card (two columns), on the left, right and
- * left. Each card has an icon, a title, a line and a picture:
- * 90 days of uptime as a strip of bars, the three Core Web Vitals as rings,
- * an alert and the all-clear after it, the top pages with their share of
- * visitors, a status page and a monthly report. Words under `home.features`
- * and `bento` in the translations, the icons in en.ts. The pictures are the
- * demo's figures, decorative.
+ * left. Each card has an icon, a title, a line and a picture of the app at
+ * work, built with the theme's own components where they fit (Badge,
+ * Spinner, Progress and the Tooltip's bubble):
+ * - 90 days of uptime as a strip of bars: they fill in from left to right,
+ *   then every four seconds a new day slides in on the right, today's bar
+ *   glowing; pointing at a bar shows the day and its uptime;
+ * - the three Core Web Vitals as rings, each marked Good: the rings draw
+ *   themselves and the values count up, then now and then one moves a
+ *   little (LCP 1.8–2.1 s, INP 70–95 ms, CLS 0.01–0.03) and its ring
+ *   follows;
+ * - an alert and the all-clear after it: the alert slides in, Investigating
+ *   with a spinner, the all-clear follows four seconds later and the alert
+ *   reads Resolved; then both go and it starts again;
+ * - the top pages with their share of visitors: the bars grow, the counts go
+ *   up every few seconds, and a page that overtakes another moves up;
+ * - a status page: every 20 seconds the API reads Degraded for a few
+ *   seconds, then Operational again;
+ * - a monthly report: the PDF is prepared (a Progress bar fills) while its
+ *   figures count up, then it's ready to send.
+ * It all starts as a card comes into view, runs on one timer for the grid,
+ * pauses off screen and in a hidden tab, and stands still under reduced
+ * motion (the cards as they end up). Words under `home.features` and `bento`
+ * in the translations, the icons in en.ts. The pictures are the demo's
+ * figures, decorative: nothing in them takes the keyboard's focus or speaks.
  */
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Progress from '@/components/ui/data-display/Progress/Progress.astro';
+import Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';
 import en from '@/i18n/translations/en';
-import { getLocale, useTranslations } from '@/i18n';
+import { getLocale, getLocaleTag, useTranslations } from '@/i18n';
 
-const t = useTranslations(getLocale(Astro));
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const tag = getLocaleTag(locale);
+const nf = (min: number, max = min) => new Intl.NumberFormat(tag, { minimumFractionDigits: min, maximumFractionDigits: max });
 const items = en.home.features.items.map((f, i) => ({
   icon: f.icon,
   title: t(`home.features.items.${i}.title` as never),
   body: t(`home.features.items.${i}.body` as never),
 }));
-// 90 days of uptime: two days with a short outage, one slow.
-const days = Array.from({ length: 90 }, (_, i) => (i === 23 || i === 61 ? 'down' : i === 74 ? 'slow' : 'up'));
-const vitals = [
-  { name: 'LCP', value: '1.9 s', share: 0.86 },
-  { name: 'INP', value: '84 ms', share: 0.94 },
-  { name: 'CLS', value: '0.02', share: 0.97 },
-];
-const pages = [
-  { path: '/', share: 100, n: '18.4k' },
-  { path: '/pricing/', share: 46, n: '8.5k' },
-  { path: '/blog/launch-week/', share: 31, n: '5.7k' },
-  { path: '/docs/', share: 22, n: '4.1k' },
-];
-const parts = en.bento.parts.map((_, i) => t(`bento.parts.${i}` as never));
-const report = en.bento.reportRows.map((_, i) => ({ label: t(`bento.reportRows.${i}` as never), value: ['99.98%', '1.9 s', '48.2k'][i] }));
-// Wide cards: the first, the fourth and the fifth.
-const wide = [0, 3, 4];
+// 90 days of uptime: two days with a short outage (minutes down), one slow.
+const days = Array.from({ length: 90 }, (_, i) => (i === 23 ? { s: 'down', m: 4 } : i === 61 ? { s: 'down', m: 7 } : i === 74 ? { s: 'slow', m: 0 } : { s: 'up', m: 0 }));
 const R = 26;
 const C = 2 * Math.PI * R;
+// The Web Vitals, and how much of each ring they fill (a smaller value is better).
+const vitals = [
+  { name: 'LCP', v: 1.9, dp: 1, unit: ' s', min: 1.8, max: 2.1, step: 0.1 },
+  { name: 'INP', v: 84, dp: 0, unit: ' ms', min: 70, max: 95, step: 6 },
+  { name: 'CLS', v: 0.02, dp: 2, unit: '', min: 0.01, max: 0.03, step: 0.01 },
+];
+const share = (name: string, v: number) => (name === 'LCP' ? 1 - v * 0.074 : name === 'INP' ? 1 - v / 1400 : 1 - v * 1.5);
+// The top pages this week; the launch week post is catching up.
+const pages = [
+  { path: '/', n: 18420, add: [6, 16] },
+  { path: '/pricing/', n: 8460, add: [3, 8] },
+  { path: '/blog/launch-week/', n: 8390, add: [14, 30] },
+  { path: '/docs/', n: 4130, add: [2, 6] },
+];
+const parts = en.bento.parts.map((_, i) => t(`bento.parts.${i}` as never));
+const report = en.bento.reportRows.map((_, i) => ({
+  label: t(`bento.reportRows.${i}` as never),
+  ...[{ v: 99.98, dp: 2, unit: '%' }, { v: 1.9, dp: 1, unit: ' s' }, { v: 48.2, dp: 1, unit: 'k' }][i],
+}));
+// Wide cards: the first, the fourth and the fifth.
+const wide = [0, 3, 4];
+// The words the script needs.
+const text = {
+  tipUptime: t('bento.tipUptime'),
+  tipSlow: t('bento.tipSlow'),
+  tipDown: t('bento.tipDown'),
+};
 ---
 
-<div class="fd-bento">
+<div class="fd-bento" data-fd-bento data-fd-text={JSON.stringify(text)}>
   {items.map((f, i) => (
     <Card variant="elevated" padding="lg" class:list={['rk-glass fd-bento__card', wide.includes(i) && 'fd-bento__card--wide']} data-spot data-reveal data-reveal-delay={(i % 3) || undefined}>
       <span class="fd-bento__icon"><Icon name={f.icon} size="md" /></span>
       <h3 class="mt-4 font-display text-lg font-semibold text-foreground">{f.title}</h3>
       <p class="mt-1.5 text-sm leading-relaxed text-foreground-muted">{f.body}</p>
       {i === 0 && (
-        <div class="fd-uptime" aria-hidden="true">
-          {days.map((d) => <span class={`is-${d}`} />)}
+        <div class="fd-uptime-w" aria-hidden="true" data-fd-card="uptime">
+          <div class="fd-uptime" data-fd-strip>
+            {days.map((d, k) => <span class:list={[`is-${d.s}`, k === 89 && 'is-today']} style={`--i:${k}`} data-m={d.m || undefined} />)}
+          </div>
+          <span class="fd-tip" data-tooltip-position="top" data-fd-tip><span class="tooltip-bubble" data-fd-tipb></span></span>
+          <p class="fd-uptime__legend"><span class="fd-uptime__ago">{t('bento.ago90')}</span><span>{t('bento.uptimeAll', { v: nf(2).format(99.99) + '%' })}</span><span>{t('bento.today')}</span></p>
         </div>
       )}
       {i === 1 && (
-        <div class="fd-vitals" aria-hidden="true">
+        <div class="fd-vitals" aria-hidden="true" data-fd-card="vitals">
           {vitals.map((v) => (
-            <div class="fd-vital">
+            <div class="fd-vital" data-fd-vital={v.name} data-v={v.v} data-dp={v.dp} data-unit={v.unit} data-min={v.min} data-max={v.max} data-step={v.step}>
               <svg viewBox="0 0 64 64" width="64" height="64">
                 <circle cx="32" cy="32" r={R} class="fd-vital__track" />
-                <circle cx="32" cy="32" r={R} class="fd-vital__bar" stroke-dasharray={`${C * v.share} ${C}`} />
+                <circle cx="32" cy="32" r={R} class="fd-vital__bar" stroke-dasharray={`${(C * share(v.name, v.v)).toFixed(2)} ${C.toFixed(2)}`} data-fd-ring />
               </svg>
-              <span class="fd-vital__value">{v.value}</span>
+              <span class="fd-vital__value" data-fd-val>{nf(v.dp).format(v.v) + v.unit}</span>
               <span class="fd-vital__name">{v.name}</span>
+              <Badge size="sm" variant="success" class="fd-vital__good">{t('bento.good')}</Badge>
             </div>
           ))}
         </div>
       )}
       {i === 2 && (
-        <div class="fd-alerts" aria-hidden="true">
-          <p class="fd-alert is-down"><Icon name="circle-alert" size="sm" /><span><b>{t('bento.alertDown')}</b><small>{t('bento.alertDetail')}</small></span><time>{t('bento.alertNow')}</time></p>
-          <p class="fd-alert is-up"><Icon name="circle-check" size="sm" /><span><b>{t('bento.alertUp')}</b></span></p>
+        <div class="fd-alerts is-resolved" aria-hidden="true" data-fd-card="alerts">
+          <div class="fd-alert is-down">
+            <Icon name="circle-alert" size="sm" />
+            <span class="fd-alert__text">
+              <b>{t('bento.alertDown')}</b><small>{t('bento.alertDetail')}</small>
+              <span class="fd-alert__meta">
+                <Badge size="sm" variant="warning" class="fd-alert__inv"><Spinner size="sm" class="fd-alert__spin" />{t('bento.investigating')}</Badge>
+                <Badge size="sm" variant="success" class="fd-alert__res">{t('bento.resolved')}</Badge>
+                <time>{t('bento.alertNow')}</time>
+              </span>
+            </span>
+          </div>
+          <div class="fd-alert is-up"><Icon name="circle-check" size="sm" /><span class="fd-alert__text"><b>{t('bento.alertUp')}</b></span></div>
         </div>
       )}
       {i === 3 && (
-        <div class="fd-pages" aria-hidden="true">
+        <div class="fd-pages" aria-hidden="true" data-fd-card="pages">
           <p class="fd-pages__head"><span>{t('bento.topPages')}</span><span>{t('bento.visitors')}</span></p>
-          {pages.map((pg) => (
-            <p class="fd-pages__row" style={`--w:${pg.share}%`}><span>{pg.path}</span><span>{pg.n}</span></p>
+          {pages.map((pg, k) => (
+            <p class="fd-pages__row" style={`--w:${((pg.n / pages[0].n) * 100).toFixed(1)}%; --i:${k}`} data-n={pg.n} data-add={pg.add.join(',')}><span>{pg.path}</span><span data-fd-n>{nf(0).format(pg.n)}</span></p>
           ))}
         </div>
       )}
       {i === 4 && (
-        <div class="fd-status" aria-hidden="true">
-          <p class="fd-status__all"><span class="fd-dot"></span>{t('bento.statusAll')}</p>
+        <div class="fd-status" aria-hidden="true" data-fd-card="status">
+          <p class="fd-status__all"><span class="fd-dot"></span><span class="fd-status__ok">{t('bento.statusAll')}</span><span class="fd-status__slow">{t('bento.statusSome')}</span></p>
           {parts.map((name, k) => (
-            <div class="fd-status__row">
-              <span>{name}</span>
-              <span class="fd-status__bars">{Array.from({ length: 30 }, (_, d) => <span class:list={[k === 1 && d === 19 && 'is-slow']} />)}</span>
-              <span class="fd-status__pct">{k === 1 ? '99.95%' : '100%'}</span>
+            <div class="fd-status__row" data-fd-part={k === 1 ? 'api' : undefined}>
+              <span class="fd-status__name">{name}</span>
+              <span class="fd-status__bars">{Array.from({ length: 30 }, (_, d) => <span class:list={[k === 1 && d === 19 && 'is-slow']} style={`--i:${d}`} />)}</span>
+              <span class="fd-status__pct">{nf(k === 1 ? 2 : 0).format(k === 1 ? 99.95 : 100)}%</span>
+              <span class="fd-status__badge">
+                <Badge size="sm" variant="success" class="fd-status__op">{t('bento.operational')}</Badge>
+                <Badge size="sm" variant="warning" class="fd-status__deg">{t('bento.degraded')}</Badge>
+              </span>
             </div>
           ))}
         </div>
       )}
       {i === 5 && (
-        <div class="fd-report" aria-hidden="true">
+        <div class="fd-report is-built" aria-hidden="true" data-fd-card="report">
           <p class="fd-report__head"><Icon name="file-text" size="sm" />{t('bento.reportTitle')}<span>PDF</span></p>
-          {report.map((r) => <p class="fd-report__row"><span>{r.label}</span><b>{r.value}</b></p>)}
+          <p class="fd-report__state"><span class="fd-report__building">{t('bento.reportBuilding')}</span><span class="fd-report__ready"><Icon name="circle-check" size="xs" />{t('bento.reportReady')}</span></p>
+          <Progress value={100} size="sm" variant="brand" class="fd-report__bar" />
+          {report.map((r) => <p class="fd-report__row"><span>{r.label}</span><b data-fd-count={r.v} data-dp={r.dp} data-unit={r.unit}>{nf(r.dp).format(r.v) + r.unit}</b></p>)}
         </div>
       )}
     </Card>
   ))}
 </div>
+
+<script>
+  // The cards at work: see the comment at the top. Runs once per grid
+  // (guarded), and again after a view-transition swap.
+  const BEAT = 500; // one tick of the grid's only timer
+  const rand = (a: number, b: number) => a + Math.random() * (b - a);
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const C = 2 * Math.PI * 26;
+  const share = (name: string, v: number) => (name === 'LCP' ? 1 - v * 0.074 : name === 'INP' ? 1 - v / 1400 : 1 - v * 1.5);
+
+  function init() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-fd-bento]:not([data-fd-ready])').forEach((grid) => {
+      grid.dataset.fdReady = '';
+      // Pictures: the components' roles stay quiet in them.
+      grid.querySelectorAll('[aria-hidden] [role]').forEach((el) => el.removeAttribute('role'));
+      const text = JSON.parse(grid.dataset.fdText || '{}');
+      const lang = document.documentElement.lang || 'en';
+      const nfs = new Map<number, Intl.NumberFormat>();
+      const nf = (dp: number) => nfs.get(dp) ?? nfs.set(dp, new Intl.NumberFormat(lang, { minimumFractionDigits: dp, maximumFractionDigits: dp })).get(dp)!;
+      const date = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short' });
+      const card = (name: string) => grid.querySelector<HTMLElement>(`[data-fd-card="${name}"]`);
+      // A figure counts from one value to another.
+      const count = (el: Element, from: number, to: number, dp: number, unit: string, ms = 1200) => {
+        const t0 = performance.now();
+        const step = (n: number) => {
+          const p = Math.min(1, (n - t0) / ms);
+          el.textContent = nf(dp).format(from + (to - from) * (1 - Math.pow(1 - p, 3))) + unit;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      // Uptime: pointing at a day shows its date and uptime, in the
+      // Tooltip's bubble (also under reduced motion: it only answers the
+      // pointer).
+      const up = card('uptime');
+      const strip = up?.querySelector<HTMLElement>('[data-fd-strip]');
+      const tip = up?.querySelector<HTMLElement>('[data-fd-tip]');
+      const bubble = up?.querySelector<HTMLElement>('[data-fd-tipb]');
+      const hideTip = () => {
+        bubble?.classList.remove('visible');
+        strip?.querySelector('.is-hover')?.classList.remove('is-hover');
+      };
+      strip?.addEventListener('pointermove', (e) => {
+        const bar = (e.target as HTMLElement).closest<HTMLElement>('[data-fd-strip] > span');
+        if (!bar || !up || !tip || !bubble || bar.classList.contains('is-out')) return;
+        const bars = [...strip.children].filter((b) => !b.classList.contains('is-out'));
+        const ago = bars.length - 1 - bars.indexOf(bar);
+        const m = parseInt(bar.dataset.m || '0', 10);
+        const pct = (1 - m / 1440) * 100;
+        let line = `${date.format(Date.now() - ago * 864e5)} · ${text.tipUptime.replace('{v}', nf(m ? 2 : 0).format(pct) + '%')}`;
+        if (m) line += ` · ${text.tipDown.replace('{m}', String(m))}`;
+        if (bar.classList.contains('is-slow')) line += ` · ${text.tipSlow}`;
+        bubble.textContent = line;
+        strip.querySelector('.is-hover')?.classList.remove('is-hover');
+        bar.classList.add('is-hover');
+        const r = up.getBoundingClientRect();
+        const b = bar.getBoundingClientRect();
+        const bw = bubble.offsetWidth;
+        tip.style.left = clamp(b.left + b.width / 2 - r.left, bw / 2, r.width - bw / 2) + 'px';
+        tip.style.top = b.top - r.top + 'px';
+        bubble.classList.add('visible');
+      });
+      strip?.addEventListener('pointerleave', hideTip);
+      if (still) return;
+
+      // A new day slides in on the right; the oldest folds away on the left.
+      const newDay = () => {
+        if (!strip) return;
+        const first = strip.querySelector<HTMLElement>(':scope > span:not(.is-out)');
+        if (first) {
+          first.classList.add('is-out');
+          setTimeout(() => first.remove(), 700);
+        }
+        strip.querySelector('.is-today')?.classList.remove('is-today');
+        const day = document.createElement('span');
+        day.className = Math.random() < 0.06 ? 'is-slow is-today is-new' : 'is-up is-today is-new';
+        strip.append(day);
+        requestAnimationFrame(() => requestAnimationFrame(() => day.classList.remove('is-new')));
+      };
+
+      // Web Vitals: now and then one moves a little, and its ring follows.
+      const vitals = [...(card('vitals')?.querySelectorAll<HTMLElement>('[data-fd-vital]') ?? [])];
+      const setVital = (el: HTMLElement, v: number, from: number) => {
+        const dp = +(el.dataset.dp || 0);
+        el.dataset.v = String(v);
+        count(el.querySelector('[data-fd-val]')!, from, v, dp, el.dataset.unit || '', 900);
+        el.querySelector('[data-fd-ring]')?.setAttribute('stroke-dasharray', `${(C * share(el.dataset.fdVital || '', v)).toFixed(2)} ${C.toFixed(2)}`);
+      };
+      let vi = 0;
+      const moveVital = () => {
+        const el = vitals[vi++ % vitals.length];
+        if (!el) return;
+        const v = +(el.dataset.v || 0);
+        const dp = +(el.dataset.dp || 0);
+        const next = clamp(v + rand(-1, 1) * +(el.dataset.step || 0), +(el.dataset.min || 0), +(el.dataset.max || 0));
+        setVital(el, Math.round(next * 10 ** dp) / 10 ** dp, v);
+      };
+
+      // Top pages: the counts go up, and a page that overtakes another moves up.
+      const pagesBox = card('pages');
+      let rows = [...(pagesBox?.querySelectorAll<HTMLElement>('.fd-pages__row') ?? [])].map((el) => ({
+        el,
+        n: +(el.dataset.n || 0),
+        add: (el.dataset.add || '1,2').split(',').map(Number),
+      }));
+      const tickPages = () => {
+        if (!pagesBox) return;
+        rows.forEach((r) => {
+          const from = r.n;
+          r.n += Math.round(rand(r.add[0], r.add[1]));
+          count(r.el.querySelector('[data-fd-n]')!, from, r.n, 0, '', 800);
+        });
+        const max = Math.max(...rows.map((r) => r.n));
+        rows.forEach((r) => r.el.style.setProperty('--w', ((r.n / max) * 100).toFixed(1) + '%'));
+        const sorted = [...rows].sort((a, b) => b.n - a.n);
+        if (sorted.every((r, i) => r === rows[i])) return;
+        const before = new Map(rows.map((r) => [r, r.el.getBoundingClientRect().top]));
+        sorted.forEach((r) => pagesBox.append(r.el));
+        sorted.forEach((r) => {
+          const dy = before.get(r)! - r.el.getBoundingClientRect().top;
+          if (dy) r.el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        });
+        rows = sorted;
+      };
+
+      // The report: its Progress bar fills while the PDF is prepared.
+      const report = card('report');
+      const reportBar = report?.querySelector<HTMLElement>('.fd-report__bar > div > div');
+
+      // The cards start as they come into view, each on its own beat count.
+      const kinds = ['uptime', 'vitals', 'alerts', 'pages', 'status', 'report'];
+      const boxes = kinds.map(card).filter(Boolean) as HTMLElement[];
+      const inView = new Set<HTMLElement>();
+      const born = new Map<HTMLElement, number>();
+      let b = 0;
+      let timer = 0;
+      const start = (box: HTMLElement) => {
+        born.set(box, b);
+        box.classList.add('is-live');
+        const kind = box.dataset.fdCard;
+        if (kind === 'vitals') vitals.forEach((el) => count(el.querySelector('[data-fd-val]')!, 0, +(el.dataset.v || 0), +(el.dataset.dp || 0), el.dataset.unit || '', 1400));
+        if (kind === 'report') {
+          box.classList.remove('is-built');
+          if (reportBar) {
+            reportBar.style.transition = 'none';
+            reportBar.style.width = '0%';
+            void reportBar.offsetWidth;
+            reportBar.style.transition = 'width 1.8s cubic-bezier(0.4, 0, 0.2, 1)';
+            reportBar.style.width = '100%';
+          }
+          box.querySelectorAll<HTMLElement>('[data-fd-count]').forEach((el) => count(el, 0, +(el.dataset.fdCount || 0), +(el.dataset.dp || 0), el.dataset.unit || '', 1600));
+        }
+        if (kind === 'alerts') box.classList.remove('is-resolved');
+      };
+      const tick = (box: HTMLElement, age: number) => {
+        switch (box.dataset.fdCard) {
+          case 'uptime':
+            if (age === 4) box.classList.add('is-settled');
+            if (age % 8 === 0) newDay();
+            break;
+          case 'vitals':
+            if (age % 7 === 0) moveVital();
+            break;
+          case 'alerts': {
+            // A round of 16 s: the alert, the all-clear 4 s later, then both go.
+            const a = age % 32;
+            box.classList.toggle('is-alert', a >= 1 && a < 28);
+            box.classList.toggle('is-resolved', a >= 9 && a < 28);
+            break;
+          }
+          case 'pages':
+            if (age % 5 === 0) tickPages();
+            break;
+          case 'status': {
+            // Every 20 s the API is slow for four seconds.
+            const a = age % 40;
+            box.classList.toggle('is-degraded', a >= 10 && a < 18);
+            break;
+          }
+          case 'report':
+            if (age === 4) box.classList.add('is-built');
+            break;
+        }
+      };
+      const beat = () => {
+        b++;
+        inView.forEach((box) => {
+          if (!born.has(box)) start(box);
+          else tick(box, b - born.get(box)!);
+        });
+      };
+      const run = () => {
+        clearInterval(timer);
+        if (inView.size && !document.hidden) timer = window.setInterval(beat, BEAT);
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? inView.add(e.target as HTMLElement) : inView.delete(e.target as HTMLElement)));
+          run();
+        },
+        { threshold: 0.4 }
+      );
+      boxes.forEach((box) => io.observe(box));
+      document.addEventListener('visibilitychange', run);
+    });
+  }
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
 
 <style>
   .fd-bento {
@@ -138,18 +406,58 @@ const C = 2 * Math.PI * R;
   :global(.dark) .fd-bento__icon {
     color: var(--brand-300);
   }
+  [data-fd-card] {
+    --ok: var(--color-success, oklch(0.7 0.16 155));
+    --warn: var(--color-warning, oklch(0.78 0.15 75));
+    --bad: var(--color-error, oklch(0.63 0.2 25));
+  }
+
+  /* Uptime: 90 days of bars, the date and uptime under the pointer. */
+  .fd-uptime-w {
+    position: relative;
+    margin-top: auto;
+    padding-top: 24px;
+  }
   .fd-uptime {
     display: flex;
     gap: 3px;
     height: 44px;
-    margin-top: auto;
-    padding-top: 24px;
-    box-sizing: content-box;
   }
-  .fd-uptime span {
-    flex: 1;
+  .fd-uptime > :global(span) {
+    flex: 1 1 0;
+    min-width: 0;
     border-radius: 2px;
     background: var(--brand-500);
+    transform-origin: bottom;
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s, filter 0.2s;
+  }
+  .fd-uptime > :global(.is-down) {
+    background: var(--bad);
+  }
+  .fd-uptime > :global(.is-slow) {
+    background: var(--warn);
+  }
+  .fd-uptime > :global(.is-out),
+  .fd-uptime > :global(.is-new) {
+    flex-grow: 0;
+    opacity: 0;
+  }
+  .fd-uptime > :global(.is-hover) {
+    filter: brightness(1.35);
+  }
+  .fd-uptime__legend {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .fd-tip {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
   }
   /* On a phone, 90 bars are hairlines: show the last 45 days, still with
      the outage and the slow day. */
@@ -157,16 +465,15 @@ const C = 2 * Math.PI * R;
     .fd-uptime {
       gap: 2px;
     }
-    .fd-uptime span:nth-child(-n + 45) {
+    .fd-uptime > :global(span:nth-child(-n + 45)) {
       display: none;
     }
+    .fd-uptime__ago {
+      visibility: hidden;
+    }
   }
-  .fd-uptime .is-down {
-    background: var(--color-error, oklch(0.63 0.2 25));
-  }
-  .fd-uptime .is-slow {
-    background: var(--color-warning, oklch(0.78 0.15 75));
-  }
+
+  /* Alerts: the alert, its state, and the all-clear. */
   .fd-alerts {
     display: grid;
     gap: 8px;
@@ -183,22 +490,24 @@ const C = 2 * Math.PI * R;
     background: color-mix(in oklch, var(--brand-500) 8%, transparent);
     box-shadow: inset 3px 0 0 var(--alert-c);
     color: var(--color-foreground);
+    transition: opacity 0.45s, translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .fd-alert.is-down {
-    --alert-c: var(--color-error, oklch(0.63 0.2 25));
+    --alert-c: var(--bad);
   }
   .fd-alert.is-up {
-    --alert-c: var(--color-success, oklch(0.7 0.16 155));
+    --alert-c: var(--ok);
   }
-  .fd-alert :global(svg) {
+  .fd-alert > :global(svg) {
     flex-shrink: 0;
     margin-top: 1px;
     color: var(--alert-c);
   }
-  .fd-alert span {
+  .fd-alert__text {
     display: grid;
     gap: 2px;
     flex: 1;
+    min-width: 0;
   }
   .fd-alert b {
     font-weight: 600;
@@ -208,6 +517,24 @@ const C = 2 * Math.PI * R;
     font-size: 12px;
     color: var(--color-foreground-muted);
   }
+  .fd-alert__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .fd-alert__meta :global(.fd-alert__spin svg) {
+    width: 10px;
+    height: 10px;
+  }
+  .fd-alert__meta :global(.fd-alert__res),
+  .fd-alerts.is-resolved :global(.fd-alert__inv) {
+    display: none;
+  }
+  .fd-alerts.is-resolved :global(.fd-alert__res) {
+    display: inline-flex;
+  }
+
   .fd-report {
     display: grid;
     margin-top: auto;
@@ -219,7 +546,7 @@ const C = 2 * Math.PI * R;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding-bottom: 10px;
+    padding-bottom: 6px;
     font-weight: 600;
   }
   .fd-report__head :global(svg) {
@@ -236,6 +563,29 @@ const C = 2 * Math.PI * R;
     color: var(--color-foreground-muted);
     box-shadow: inset 0 0 0 1px var(--color-border);
   }
+  .fd-report__state {
+    display: flex;
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .fd-report__state span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .fd-report__ready :global(svg) {
+    color: var(--ok);
+  }
+  .fd-report__ready,
+  .fd-report.is-built .fd-report__building {
+    display: none !important;
+  }
+  .fd-report.is-built .fd-report__ready {
+    display: inline-flex !important;
+  }
+  .fd-report :global(.fd-report__bar) {
+    margin: 6px 0 10px;
+  }
   .fd-report__row {
     display: flex;
     justify-content: space-between;
@@ -248,6 +598,7 @@ const C = 2 * Math.PI * R;
   .fd-report__row b {
     font-variant-numeric: tabular-nums;
   }
+
   .fd-pages {
     display: grid;
     gap: 6px;
@@ -271,6 +622,9 @@ const C = 2 * Math.PI * R;
     color: var(--color-foreground);
     isolation: isolate;
   }
+  .fd-pages__row [data-fd-n] {
+    font-variant-numeric: tabular-nums;
+  }
   .fd-pages__row::before {
     content: '';
     position: absolute;
@@ -279,7 +633,9 @@ const C = 2 * Math.PI * R;
     border-radius: 6px;
     background: color-mix(in oklch, var(--brand-500) 16%, transparent);
     z-index: -1;
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .fd-status {
     display: grid;
     gap: 10px;
@@ -295,15 +651,27 @@ const C = 2 * Math.PI * R;
     font-weight: 600;
   }
   .fd-dot {
+    --dot: var(--ok);
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--color-success, oklch(0.7 0.16 155));
-    box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-success, oklch(0.7 0.16 155)) 25%, transparent);
+    background: var(--dot);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--dot) 25%, transparent);
+    transition: background-color 0.4s, box-shadow 0.4s;
+  }
+  .fd-status.is-degraded .fd-dot {
+    --dot: var(--warn);
+  }
+  .fd-status__slow,
+  .fd-status.is-degraded .fd-status__ok {
+    display: none;
+  }
+  .fd-status.is-degraded .fd-status__slow {
+    display: inline;
   }
   .fd-status__row {
     display: grid;
-    grid-template-columns: 5.5rem 1fr auto;
+    grid-template-columns: 5.5rem 1fr auto 6.5rem;
     align-items: center;
     gap: 12px;
   }
@@ -315,16 +683,44 @@ const C = 2 * Math.PI * R;
   .fd-status__bars span {
     flex: 1;
     border-radius: 2px;
-    background: var(--color-success, oklch(0.7 0.16 155));
+    background: var(--ok);
     opacity: 0.85;
+    transition: background-color 0.4s;
   }
-  .fd-status__bars .is-slow {
-    background: var(--color-warning, oklch(0.78 0.15 75));
+  .fd-status__bars .is-slow,
+  .fd-status.is-degraded [data-fd-part] .fd-status__bars span:last-child {
+    background: var(--warn);
   }
   .fd-status__pct {
     color: var(--color-foreground-muted);
     font-variant-numeric: tabular-nums;
   }
+  .fd-status__badge {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .fd-status :global(.fd-status__deg),
+  .fd-status.is-degraded [data-fd-part] :global(.fd-status__op) {
+    display: none;
+  }
+  .fd-status.is-degraded [data-fd-part] :global(.fd-status__deg) {
+    display: inline-flex;
+  }
+  /* On a phone: the name and the state on one line, the bars under them. */
+  @media (max-width: 639px) {
+    .fd-status__row {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+    }
+    .fd-status__bars {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .fd-status__pct {
+      display: none;
+    }
+  }
+
   .fd-vitals {
     display: flex;
     justify-content: space-between;
@@ -350,15 +746,44 @@ const C = 2 * Math.PI * R;
     stroke: var(--brand-500);
     stroke-width: 6;
     stroke-linecap: round;
+    transition: stroke-dasharray 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .fd-vital__value {
     margin-top: 6px;
     font-weight: 700;
     font-size: 15px;
     color: var(--color-foreground);
+    font-variant-numeric: tabular-nums;
   }
   .fd-vital__name {
     font-size: 12px;
     color: var(--color-foreground-muted);
+  }
+  .fd-vital :global(.fd-vital__good) {
+    margin-top: 4px;
+  }
+
+  /* At work (the script adds .is-live as a card comes into view; nothing
+     moves without it or under reduced motion). Until then each picture
+     waits at its start: no bars, empty rings, no alerts, an empty report. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-fd-card]:not(.is-live) .fd-uptime > :global(span) { transform: scaleY(0); }
+    .is-live:not(.is-settled) .fd-uptime > :global(span) { animation: fd-rise 0.5s calc(var(--i, 0) * 9ms) cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .is-live .fd-uptime > :global(.is-today) { animation: fd-today 2s ease-in-out infinite; }
+    [data-fd-card]:not(.is-live) .fd-vital__bar { stroke-dasharray: 0 200; }
+    [data-fd-card]:not(.is-live) .fd-pages__row::before { width: 0; }
+    .is-live .fd-pages__row::before { transition-delay: calc(var(--i, 0) * 0.1s); }
+    [data-fd-card]:not(.is-live) .fd-status__bars span { opacity: 0; }
+    .is-live .fd-status__bars span { animation: fd-fade 0.4s calc(var(--i, 0) * 25ms) both; }
+    [data-fd-card='alerts'] .fd-alert { opacity: 0; translate: 24px 0; }
+    .fd-alerts.is-live.is-alert .fd-alert.is-down,
+    .fd-alerts.is-live.is-resolved .fd-alert.is-up { opacity: 1; translate: 0 0; }
+    [data-fd-card]:not(.is-live) :global(.fd-report__bar > div > div) { width: 0 !important; }
+    [data-fd-card]:not(.is-live) .fd-report__row b { opacity: 0; }
+  }
+  @keyframes fd-rise { from { transform: scaleY(0); } }
+  @keyframes fd-fade { from { opacity: 0; } }
+  @keyframes fd-today {
+    50% { filter: brightness(1.45); box-shadow: 0 0 10px color-mix(in oklch, var(--brand-400) 70%, transparent); }
   }
 </style>

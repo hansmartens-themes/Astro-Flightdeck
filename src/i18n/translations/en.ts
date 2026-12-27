@@ -161,6 +161,29 @@ const en = {
       passing: 'Passing',
       chartVisitors: 'Visitors',
       chartResponse: 'Response time by day',
+      period: 'Period',
+      uptime7: 'Uptime, 7 days',
+      uptime24: 'Uptime, 24 hours',
+      chartResponseHour: 'Response time by hour',
+      /** Under the pointer on the chart; {n} is the number of visitors. */
+      tipVisitors: '{n} visitors',
+      /** Above the sites: where they're checked from, and when last. */
+      checking: 'Checking from 12 regions',
+      checkedNow: 'Checked just now',
+      checkedAgo: 'Last checked {s} s ago',
+      colSite: 'Site',
+      colResponse: 'Response',
+      colStatus: 'Status',
+      colScore: 'Score',
+      up: 'Up',
+      slow: 'Slow',
+      /** The alerts that slide in; {site} is the site, {ms} its time, {region} where it was checked from. */
+      slowTitle: '{site} is slow',
+      slowText: '{ms} ms from {region} · Alert sent to Slack',
+      upTitle: '{site} is back up',
+      upText: '{ms} ms · all 12 regions',
+      /** The places the sites are checked from; Frankfurt first. */
+      regions: ['Frankfurt', 'London', 'Amsterdam', 'Paris', 'Virginia', 'Oregon', 'São Paulo', 'Tokyo', 'Singapore', 'Sydney', 'Mumbai', 'Toronto'],
     },
     logos: {
       title: 'Used by teams at',
@@ -344,6 +367,24 @@ const en = {
     /** The report in the "Monthly reports" card. */
     reportTitle: 'Northwind, November',
     reportRows: ['Uptime', 'LCP, median', 'Visitors'],
+    /** Under the uptime bars, and under the pointer on them; {v} is a percentage, {m} minutes. */
+    ago90: '90 days ago',
+    today: 'Today',
+    uptimeAll: '{v} uptime',
+    tipUptime: 'Uptime {v}',
+    tipSlow: 'slow responses',
+    tipDown: '{m} min down',
+    /** Under each Web Vital. */
+    good: 'Good',
+    /** The alert's state, then the status page's. */
+    investigating: 'Investigating',
+    resolved: 'Resolved',
+    operational: 'Operational',
+    degraded: 'Degraded',
+    statusSome: 'Some systems are slow',
+    /** Above the report's figures, while it's made and once it's done. */
+    reportBuilding: 'Preparing the PDF',
+    reportReady: 'Ready to send',
   },
 
   plans: {

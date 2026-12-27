@@ -1,37 +1,107 @@
 ---
 /**
  * AppMock: a picture of the demo product's dashboard, drawn in HTML and CSS
- * in the site's colour, in a browser window. It changes with the colour
- * (theme.config.mjs → color) and the language. Decorative: screen readers
- * get its label only. The site names and figures are the demo's.
+ * in the site's colour, in a browser window, from the theme's own components
+ * (ToggleGroup, Skeleton, Badge, Spinner, Progress, Alert and the Tooltip's
+ * bubble). It's always dark, changes with the colour (theme.config.mjs →
+ * color) and the language, and its figures come from the date
+ * (app-mock-data.ts): visitors that rise with a weekly rhythm, response
+ * times a few ms apart, uptime at 99.9x%. Decorative: screen readers get its
+ * label only, nothing in it takes the keyboard's focus and its alerts and
+ * spinners don't speak. The site names and figures are the demo's.
+ *
+ * It works as an app does once it's in view (its script, one timer):
+ * - the figures count up, the visitors line draws itself (with dates under
+ *   it and values beside it) and the response bars grow;
+ * - every 7.5 seconds it moves on to the next period (30 days, 7 days,
+ *   24 hours), loading for half a second behind Skeleton blocks, then the
+ *   new chart, figures and bars come in; once a visitor picks a period
+ *   it stays there;
+ * - every 3 seconds the next site is checked: a Spinner in place of its
+ *   light, then its new time and the place it was checked from; the line
+ *   above the sites counts the seconds since the last check, and the bar
+ *   under it fills up to the next one;
+ * - today's visitors go up with each check, and once per period the
+ *   current day (or hour) joins the chart, which slides along with a bright
+ *   dot riding its end;
+ * - every 12 seconds an alert slides in at the bottom right and goes again
+ *   four seconds later: the API is slow (its row reads Slow), then it's
+ *   back up (Up);
+ * - pointing at the chart shows the day's or the hour's visitors.
+ * It pauses off screen and in a hidden tab. Under reduced motion nothing
+ * moves: the 30-day dashboard stands still, the bar is full, and a chosen
+ * period shows at once.
  */
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { getLocale, useTranslations } from '@/i18n';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+import Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Progress from '@/components/ui/data-display/Progress/Progress.astro';
+import Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';
+import Alert from '@/components/ui/feedback/Alert/Alert.astro';
+import en from '@/i18n/translations/en';
+import { getLocale, getLocaleTag, useTranslations } from '@/i18n';
+import { labels, periodData, REGION_FACTORS } from './app-mock-data';
 
-const t = useTranslations(getLocale(Astro));
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const L = labels(getLocaleTag(locale));
+const D = periodData('d30');
+const regions = en.home.mock.regions.map((_, i) => t(`home.mock.regions.${i}` as never));
+
 const kpis = [
-  { label: t('home.mock.uptime'), value: '99.98%', delta: '+0.02%', icon: 'activity' },
-  { label: t('home.mock.response'), value: '182 ms', delta: '−24 ms', icon: 'timer' },
-  { label: t('home.mock.visitors'), value: '48.2k', delta: '+12%', icon: 'users' },
-  { label: t('home.mock.vitals'), value: '3 / 3', delta: t('home.mock.passing'), icon: 'gauge' },
+  { key: 'uptime', label: t('home.mock.uptime'), value: L.uptime(D.uptime), delta: L.signed(D.uptimeDelta, L.two) + '%', icon: 'activity' },
+  { key: 'response', label: t('home.mock.response'), value: L.num(D.response) + ' ms', delta: L.signed(D.responseDelta, L.one) + ' ms', icon: 'timer', bad: D.responseDelta > 0 },
+  { key: 'visitors', label: t('home.mock.visitors'), value: L.num(D.visitors), delta: L.signed(D.visitorsDelta, L.one) + '%', icon: 'users', bad: D.visitorsDelta < 0 },
+  { key: '', label: t('home.mock.vitals'), value: '3 / 3', delta: t('home.mock.passing'), icon: 'gauge' },
 ];
+// The sites: their time from Frankfurt when they're up, the place each was
+// last checked from (an index into `regions`) and a score. The API starts
+// slow, as in its alert.
+const API_SLOW = 612;
+const API_UP = 184;
+// The API is listed first, as an app lists the site with a problem.
 const sites = [
-  { name: 'shop.example.com', slow: false, ms: '164 ms', score: 98 },
-  { name: 'docs.example.com', slow: false, ms: '121 ms', score: 100 },
-  { name: 'example.com', slow: false, ms: '203 ms', score: 96 },
-  { name: 'api.example.com', slow: true, ms: '612 ms', score: 81 },
-];
+  { name: 'api.example.com', base: API_UP, rg: 0, score: 81, api: true },
+  { name: 'shop.example.com', base: 160, rg: 0, score: 98 },
+  { name: 'docs.example.com', base: 118, rg: 1, score: 100 },
+  { name: 'example.com', base: 166, rg: 4, score: 96 },
+].map((s) => ({ ...s, ms: s.api ? API_SLOW : Math.round(s.base * REGION_FACTORS[s.rg]) }));
 const nav = ['layout-dashboard', 'activity', 'bell-ring', 'gauge', 'globe', 'settings'];
-// The chart: visitors over 30 days.
-const pts = [30, 34, 31, 38, 42, 40, 47, 45, 52, 50, 49, 56, 61, 58, 63, 60, 66, 71, 68, 74, 72, 79, 76, 82, 88, 84, 90, 93, 89, 96];
-const w = 600, h = 160;
-const xy = pts.map((v, i) => [Math.round((i / (pts.length - 1)) * w), Math.round(h - (v / 100) * (h - 12))]);
-const line = xy.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
-const area = `${line} L${w} ${h} L0 ${h} Z`;
-const bars = [62, 80, 54, 91, 73, 86, 97];
+
+// The chart: visitors per day over 30 days, drawn in a 600 × 160 box.
+const W = 600, H = 160;
+const y = (v: number) => H - (Math.min(v, D.yMax) / D.yMax) * (H - 12);
+const xy = D.pts.map((v, i) => [(i / (D.pts.length - 1)) * W, y(v)]);
+const line = xy.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join(' ');
+const area = `${line} L${W} ${H} L0 ${H} Z`;
+const grid = [0.5, 1].map((k) => ({ top: y(D.yMax * k) / H, text: L.compact(D.yMax * k) }));
+const ticks = L.ticks(D).map(({ i, text }) => ({ text, f: i / (D.pts.length - 1) }));
+// The bars: the response time on each of the last seven days.
+const barH = (ms: number) => Math.max(8, Math.min(100, ((ms - 100) / 120) * 100));
+const bars = D.resp.slice(-7).map((ms, i) => ({ h: barH(ms), label: L.bar(D.times.slice(-7)[i], D.unit) }));
+
+// The words the script needs.
+const text = {
+  uptime: { d30: t('home.mock.uptime'), d7: t('home.mock.uptime7'), h24: t('home.mock.uptime24') },
+  bars: { day: t('home.mock.chartResponse'), hour: t('home.mock.chartResponseHour') },
+  checkedNow: t('home.mock.checkedNow'),
+  checkedAgo: t('home.mock.checkedAgo'),
+  tip: t('home.mock.tipVisitors'),
+  regions,
+  apiSlow: API_SLOW,
+  apiUp: API_UP,
+};
+const periods = [
+  { value: 'd30', label: t('home.mock.d30') },
+  { value: 'd7', label: t('home.mock.d7') },
+  { value: 'h24', label: t('home.mock.h24') },
+];
+const api = 'api.example.com';
 ---
 
-<div class="am" role="img" aria-label={t('home.mock.label')}>
+<div class="am dark rk-dark-scope" data-am data-am-text={JSON.stringify(text)}>
+  <span role="img" aria-label={t('home.mock.label')}></span>
   <div aria-hidden="true">
   <div class="am__bar">
     <span class="am__dot"></span><span class="am__dot"></span><span class="am__dot"></span>
@@ -48,53 +118,424 @@ const bars = [62, 80, 54, 91, 73, 86, 97];
           <p class="am__title">{t('home.mock.site')}</p>
           <p class="am__sub">{t('home.mock.sub')}</p>
         </div>
-        <div class="am__chips"><span class="am__chip is-on">{t('home.mock.d30')}</span><span class="am__chip">{t('home.mock.d7')}</span><span class="am__chip">{t('home.mock.h24')}</span></div>
+        <ToggleGroup name="am-period" label={t('home.mock.period')} options={periods} value="d30" size="sm" class="am__tabs" inputAttrs={{ tabindex: -1, 'data-am-period': '' }} />
       </div>
       <div class="am__kpis">
         {kpis.map((k) => (
           <div class="am__kpi">
-            <p class="am__kl"><Icon name={k.icon} size="xs" />{k.label}</p>
-            <p class="am__kv">{k.value}</p>
-            <p class="am__kd">{k.delta}</p>
+            <p class="am__kl"><Icon name={k.icon} size="xs" /><span data-am-ul={k.key === 'uptime' ? '' : undefined}>{k.label}</span></p>
+            <div class="am__kvw">
+              <p class="am__kv" data-am-k={k.key || undefined}>{k.value}</p>
+              {k.key && <Skeleton class="am__sk" height="20px" />}
+            </div>
+            <p class="am__kd" data-am-d={k.key || undefined} data-bad={k.bad ? '' : undefined}>{k.delta}</p>
           </div>
         ))}
       </div>
       <div class="am__grid">
         <div class="am__card">
           <p class="am__ct">{t('home.mock.chartVisitors')}</p>
-          <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" class="am__chart">
-            <defs>
-              <linearGradient id="am-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="var(--brand-400)" stop-opacity="0.45" />
-                <stop offset="1" stop-color="var(--brand-400)" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            {[0.25, 0.5, 0.75].map((f) => <line x1="0" x2={w} y1={h * f} y2={h * f} class="am__gl" />)}
-            <path d={area} fill="url(#am-fill)" />
-            <path d={line} class="am__line" />
-          </svg>
+          <div class="am__chartw">
+            <div class="am__plot" data-am-plot>
+              {grid.map((g) => <span class="am__gl" style={`top:${(g.top * 100).toFixed(2)}%`} data-am-gl><span>{g.text}</span></span>)}
+              <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" class="am__chart">
+                <defs>
+                  <linearGradient id="am-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="var(--brand-400)" stop-opacity="0.45" />
+                    <stop offset="1" stop-color="var(--brand-400)" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d={area} fill="url(#am-fill)" class="am__area" data-am-area />
+                <path d={line} class="am__line" data-am-line pathLength="1" />
+              </svg>
+              <span class="am__now" data-am-now style={`--y:${(xy[xy.length - 1][1] / H).toFixed(3)}`}></span>
+              <span class="am__guide" data-am-guide></span>
+              <span class="am__gdot" data-am-gdot></span>
+              <span class="am__tip" data-tooltip-position="top" data-am-tip><span class="tooltip-bubble" data-am-tipb></span></span>
+              <Skeleton class="am__sk am__sk--chart" />
+            </div>
+            <div class="am__xax" data-am-x>
+              {ticks.map((k) => <span style={`left:${(k.f * 100).toFixed(2)}%`} data-edge={k.f < 0.04 ? 'start' : k.f > 0.96 ? 'end' : undefined}>{k.text}</span>)}
+            </div>
+          </div>
         </div>
         <div class="am__card">
-          <p class="am__ct">{t('home.mock.chartResponse')}</p>
-          <div class="am__bars">
-            {bars.map((b) => <span style={`--h:${b}%`}></span>)}
+          <p class="am__ct" data-am-bt>{t('home.mock.chartResponse')}</p>
+          <div class="am__barsw">
+            <div class="am__bars">
+              {bars.map((b, i) => <span style={`--h:${b.h.toFixed(1)}%; --i:${i}`} data-am-bar></span>)}
+              <Skeleton class="am__sk am__sk--chart" />
+            </div>
+            <div class="am__bl">
+              {bars.map((b) => <span data-am-bl>{b.label}</span>)}
+            </div>
           </div>
         </div>
       </div>
       <div class="am__card am__table">
-        {sites.map((s) => (
-          <div class="am__row">
-            <span class:list={['am__st', s.slow && 'is-slow']}></span>
+        <div class="am__check">
+          <span><Icon name="globe" size="xs" />{t('home.mock.checking')}</span>
+          <span data-am-ago>{t('home.mock.checkedNow')}</span>
+        </div>
+        <Progress value={100} size="sm" variant="brand" class="am__prog" aria-label={t('home.mock.checking')} />
+        <div class="am__row am__thead">
+          <span></span>
+          <span>{t('home.mock.colSite')}</span>
+          <span>{t('home.mock.colResponse')}</span>
+          <span>{t('home.mock.colStatus')}</span>
+          <span>{t('home.mock.colScore')}</span>
+        </div>
+        {sites.map((s, i) => (
+          <div class:list={['am__row', s.api && 'is-slow']} style={`--i:${i}`} data-am-row data-base={s.base} data-rg={s.rg} data-api={s.api ? '' : undefined}>
+            <span class="am__stw"><span class="am__st"></span><Spinner size="sm" class="am__spin" /></span>
             <span class="am__site">{s.name}</span>
-            <span class="am__ms">{s.ms}</span>
+            <span class="am__resp"><b data-am-ms>{s.ms} ms</b><span class="am__rg" data-am-rg>{regions[s.rg]}</span></span>
+            <span class="am__badge"><Badge size="sm" variant="success" class="am__up">{t('home.mock.up')}</Badge><Badge size="sm" variant="warning" class="am__slow">{t('home.mock.slow')}</Badge></span>
             <span class="am__score">{s.score}</span>
           </div>
         ))}
       </div>
     </div>
   </div>
+  <div class="am__toasts">
+    <Alert variant="warning" title={t('home.mock.slowTitle', { site: api })} class="am__toast" data-am-toast="slow">
+      {t('home.mock.slowText', { ms: API_SLOW, region: regions[0] })}
+    </Alert>
+    <Alert variant="success" title={t('home.mock.upTitle', { site: api })} class="am__toast" data-am-toast="up">
+      {t('home.mock.upText', { ms: API_UP })}
+    </Alert>
+  </div>
   </div>
 </div>
+
+<script>
+  // The dashboard at work: see the comment at the top. Runs once per
+  // dashboard (guarded), and again after a view-transition swap.
+  import { PERIODS, REGION_FACTORS, labels, periodData, type Period } from './app-mock-data';
+
+  const W = 600, H = 160;
+  const BEAT = 500; // one tick of the dashboard's only timer
+  const CHECK = 6; // beats from one site's check to the next (3 s)
+  const SWITCH = 15; // beats between periods (7.5 s)
+  const TOASTS = 48; // beats in a round of the two alerts (24 s: one every 12 s)
+  const rand = (a: number, b: number) => a + Math.random() * (b - a);
+  const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+  const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+
+  function init() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll<HTMLElement>('[data-am]:not([data-am-ready])').forEach((root) => {
+      root.dataset.amReady = '';
+      // A picture: the components' live regions and roles stay quiet in it.
+      root.querySelectorAll('[aria-hidden] [role]').forEach((el) => el.removeAttribute('role'));
+      const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s);
+      const $$ = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+      const text = JSON.parse(root.dataset.amText || '{}');
+      const L = labels(document.documentElement.lang || 'en');
+      const line = $<SVGPathElement>('[data-am-line]');
+      const area = $<SVGPathElement>('[data-am-area]');
+      const now = $('[data-am-now]');
+      const plot = $('[data-am-plot]');
+      const gls = $$('[data-am-gl]');
+      const xax = $('[data-am-x]');
+      const bars = $$('[data-am-bar]');
+      const bls = $$('[data-am-bl]');
+      const bt = $('[data-am-bt]');
+      const ul = $('[data-am-ul]');
+      const k = { uptime: $('[data-am-k="uptime"]'), response: $('[data-am-k="response"]'), visitors: $('[data-am-k="visitors"]') };
+      const d = { uptime: $('[data-am-d="uptime"]'), response: $('[data-am-d="response"]'), visitors: $('[data-am-d="visitors"]') };
+      const rows = $$('[data-am-row]');
+      const ago = $('[data-am-ago]');
+      const prog = $('.am__prog > div > div');
+      const toasts = { slow: $('[data-am-toast="slow"]'), up: $('[data-am-toast="up"]') };
+      const radios = $$<HTMLInputElement>('input[data-am-period]');
+      const guide = $('[data-am-guide]');
+      const gdot = $('[data-am-gdot]');
+      const tip = $('[data-am-tip]');
+      const bubble = $('[data-am-tipb]');
+
+      let period: Period = 'd30';
+      let D = periodData(period);
+      let pts = D.pts.slice();
+      let times = D.times.slice();
+      let resp = D.resp.slice();
+      let slid = false;
+      const shown = { uptime: D.uptime, response: D.response, visitors: D.visitors };
+
+      // Drawing.
+      const yf = (v: number) => 1 - (Math.min(v, D.yMax) / D.yMax) * ((H - 12) / H);
+      const draw = (vals: number[]) => {
+        const n = vals.length;
+        const p = vals.map((v, i) => `${i ? 'L' : 'M'}${((i / (n - 1)) * W).toFixed(1)} ${(yf(v) * H).toFixed(1)}`).join(' ');
+        line?.setAttribute('d', p);
+        area?.setAttribute('d', `${p} L${W} ${H} L0 ${H} Z`);
+        now?.style.setProperty('--y', yf(vals[n - 1]).toFixed(3));
+      };
+      const barH = (ms: number) => clamp(((ms - 100) / 120) * 100, 8, 100);
+      const axes = () => {
+        gls.forEach((g, i) => {
+          const v = D.yMax * (i ? 1 : 0.5);
+          g.style.top = (yf(v) * 100).toFixed(2) + '%';
+          g.firstElementChild!.textContent = L.compact(v);
+        });
+        xax?.replaceChildren(
+          ...L.ticks({ ...D, times }).map(({ i, text: s }) => {
+            const el = document.createElement('span');
+            const f = i / (times.length - 1);
+            el.textContent = s;
+            el.style.left = (f * 100).toFixed(2) + '%';
+            if (f < 0.04) el.dataset.edge = 'start';
+            else if (f > 0.96) el.dataset.edge = 'end';
+            return el;
+          })
+        );
+        const last = resp.slice(-7);
+        const lt = times.slice(-7);
+        bars.forEach((b, i) => b.style.setProperty('--h', barH(last[i]).toFixed(1) + '%'));
+        bls.forEach((b, i) => (b.textContent = L.bar(lt[i], D.unit)));
+        if (bt) bt.textContent = text.bars[D.unit];
+      };
+      const fmt = {
+        uptime: (v: number) => L.uptime(v),
+        response: (v: number) => L.num(Math.round(v)) + ' ms',
+        visitors: (v: number) => L.num(Math.round(v)),
+      };
+      // A figure counts from what it shows to its new value.
+      const countTo = (key: keyof typeof shown, to: number, ms = 900) => {
+        const el = k[key];
+        const from = shown[key];
+        shown[key] = to;
+        if (!el) return;
+        if (still) return void (el.textContent = fmt[key](to));
+        const t0 = performance.now();
+        const step = (n: number) => {
+          const p = Math.min(1, (n - t0) / ms);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt[key](from + (to - from) * e);
+          if (p < 1 && shown[key] === to) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const deltas = () => {
+        if (ul) ul.textContent = text.uptime[period];
+        if (d.uptime) d.uptime.textContent = L.signed(D.uptimeDelta, L.two) + '%';
+        if (d.response) {
+          d.response.textContent = L.signed(D.responseDelta, L.one) + ' ms';
+          d.response.toggleAttribute('data-bad', D.responseDelta > 0);
+        }
+        if (d.visitors) {
+          d.visitors.textContent = L.signed(D.visitorsDelta, L.one) + '%';
+          d.visitors.toggleAttribute('data-bad', D.visitorsDelta < 0);
+        }
+      };
+      const paint = (counted: boolean) => {
+        draw(pts);
+        axes();
+        deltas();
+        if (counted) (['uptime', 'response', 'visitors'] as const).forEach((key) => countTo(key, key === 'uptime' ? D.uptime : key === 'response' ? D.response : D.visitors));
+        else (Object.keys(k) as (keyof typeof k)[]).forEach((key) => k[key] && (k[key]!.textContent = fmt[key](shown[key])));
+      };
+      const load = (p: Period) => {
+        period = p;
+        D = periodData(p);
+        pts = D.pts.slice();
+        times = D.times.slice();
+        resp = D.resp.slice();
+        slid = false;
+      };
+      // The figures for the visitor's own date, before anything moves.
+      paint(false);
+
+      // The tooltip: the nearest day's (or hour's) visitors, with a guide
+      // line and a dot on the line.
+      const hideTip = () => {
+        root.classList.remove('is-tip');
+        bubble?.classList.remove('visible');
+      };
+      plot?.addEventListener('pointermove', (e) => {
+        if (root.classList.contains('is-loading') || !bubble || !tip) return hideTip();
+        const r = plot.getBoundingClientRect();
+        const n = pts.length;
+        const i = Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * (n - 1));
+        const fx = i / (n - 1);
+        const fy = yf(pts[i]);
+        guide?.style.setProperty('left', fx * 100 + '%');
+        gdot?.style.setProperty('left', fx * 100 + '%');
+        gdot?.style.setProperty('top', fy * 100 + '%');
+        const date = document.createElement('span');
+        date.className = 'am__tipd';
+        date.textContent = L.point(times[i], D.unit);
+        bubble.replaceChildren(date, text.tip.replace('{n}', L.num(pts[i])));
+        const bw = bubble.offsetWidth;
+        tip.style.left = clamp(fx * r.width, bw / 2 - 30, r.width - bw / 2 + 8) + 'px';
+        tip.style.top = fy * 100 + '%';
+        root.classList.add('is-tip');
+        bubble.classList.add('visible');
+      });
+      plot?.addEventListener('pointerleave', hideTip);
+
+      // Choosing a period.
+      let b = 0;
+      let timer = 0;
+      let started = false;
+      let picked = false;
+      let pendingAt = -1;
+      let loadBeat = 0;
+      const apply = () => {
+        pendingAt = -1;
+        root.classList.remove('is-loading', 'is-draw');
+        paint(true);
+        void root.offsetWidth;
+        root.classList.add('is-draw');
+      };
+      const choose = (p: Period, delay: number) => {
+        hideTip();
+        load(p);
+        if (still || !started) {
+          shown.uptime = D.uptime;
+          shown.response = D.response;
+          shown.visitors = D.visitors;
+          paint(false);
+          return;
+        }
+        root.classList.remove('is-draw');
+        root.classList.add('is-loading');
+        pendingAt = b + delay;
+        loadBeat = pendingAt;
+      };
+      // The tabs answer the pointer only: a click doesn't move the focus
+      // into the picture.
+      radios.forEach((r) => r.closest('label')?.addEventListener('mousedown', (e) => e.preventDefault()));
+      radios.forEach((r) =>
+        r.addEventListener('change', (e) => {
+          if (!r.checked) return;
+          if (e.isTrusted) picked = true;
+          choose(r.value as Period, 2);
+        })
+      );
+      if (still) return;
+
+      // A new day (or hour) joins the chart: the line slides one step to
+      // the left and the bright dot rides its end.
+      const slide = () => {
+        slid = true;
+        hideTip();
+        const from = pts.slice();
+        const to = [...pts.slice(1), D.next.v];
+        const t0 = performance.now();
+        const step = (n: number) => {
+          const p = Math.min(1, (n - t0) / 900);
+          const e = ease(p);
+          draw(from.map((v, i) => v + (to[i] - v) * e));
+          if (p < 1) return void requestAnimationFrame(step);
+          pts = to;
+          times = [...times.slice(1), D.next.t];
+          resp = [...resp.slice(1), D.next.r];
+          axes();
+        };
+        requestAnimationFrame(step);
+        countTo('visitors', shown.visitors + D.next.v - from[0]);
+      };
+
+      // Checking the sites, one after another.
+      let row = 0;
+      let lastCheck = 0;
+      let apiSlow = true;
+      const setRow = (r: HTMLElement, ms: number, rg: number) => {
+        r.dataset.rg = String(rg);
+        const m = r.querySelector('[data-am-ms]');
+        const g = r.querySelector('[data-am-rg]');
+        if (m) m.textContent = ms + ' ms';
+        if (g) g.textContent = text.regions[rg];
+      };
+      const api = rows.find((r) => r.hasAttribute('data-api'));
+      const startCheck = () => rows[row % rows.length]?.classList.add('is-checking');
+      const finishCheck = () => {
+        const r = rows[row % rows.length];
+        row++;
+        lastCheck = b;
+        if (prog) {
+          prog.style.transition = 'none';
+          prog.style.width = '0%';
+        }
+        if (!r) return;
+        r.classList.remove('is-checking', 'is-check');
+        void r.offsetWidth;
+        r.classList.add('is-check');
+        const rg = (parseInt(r.dataset.rg || '0', 10) + 5) % text.regions.length;
+        const slow = r === api && apiSlow;
+        const base = slow ? text.apiSlow : parseFloat(r.dataset.base || '150');
+        setRow(r, Math.round(base * (slow ? rand(0.94, 1.08) : REGION_FACTORS[rg] * rand(0.97, 1.03))), rg);
+        // Today's visitors go up a little with each check.
+        const more = Math.round(D.unit === 'hour' ? rand(1, 3) : rand(2, 7));
+        countTo('visitors', shown.visitors + more, 600);
+        if (slid) {
+          pts[pts.length - 1] += more;
+          draw(pts);
+        }
+        countTo('response', clamp(shown.response + Math.round(rand(-1.4, 1.4)), D.response - 3, D.response + 3), 400);
+      };
+      const toast = (name: 'slow' | 'up', on: boolean) => {
+        toasts[name]?.classList.toggle('is-in', on);
+        if (!on || !api) return;
+        apiSlow = name === 'slow';
+        api.classList.toggle('is-slow', apiSlow);
+        setRow(api, apiSlow ? text.apiSlow : text.apiUp, 0);
+      };
+
+      const beat = () => {
+        b++;
+        if (pendingAt === b) apply();
+        if (!picked && b % SWITCH === 0) {
+          const next = PERIODS[(PERIODS.indexOf(period) + 1) % PERIODS.length];
+          const r = radios.find((x) => x.value === next);
+          if (r) r.checked = true;
+          choose(next, 1);
+        }
+        if (!slid && pendingAt < 0 && b - loadBeat === 9) slide();
+        const c = (b - 2) % CHECK;
+        if (c === 0) startCheck();
+        if (c === 2) finishCheck();
+        // The seconds since the last check, and the bar that fills up to the next.
+        const e = b - lastCheck;
+        const s = Math.floor(e / 2);
+        if (ago) ago.textContent = s ? text.checkedAgo.replace('{s}', String(s)) : text.checkedNow;
+        if (prog && e > 0) {
+          prog.style.transition = `width ${BEAT}ms linear`;
+          prog.style.width = Math.min(100, (e / (CHECK - 2)) * 100) + '%';
+        }
+        const tb = b % TOASTS;
+        if (tb === 5) toast('slow', true);
+        if (tb === 13) toast('slow', false);
+        if (tb === 29) toast('up', true);
+        if (tb === 37) toast('up', false);
+      };
+
+      let visible = false;
+      const run = () => {
+        clearInterval(timer);
+        if (visible && !document.hidden && started) timer = window.setInterval(beat, BEAT);
+      };
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !started) {
+          started = true;
+          if (prog) {
+            prog.style.transition = 'none';
+            prog.style.width = '0%';
+          }
+          shown.uptime = shown.response = shown.visitors = 0;
+          root.classList.add('is-live', 'is-draw');
+          paint(true);
+        }
+        run();
+      }, { threshold: 0.2 }).observe(root);
+      document.addEventListener('visibilitychange', run);
+    });
+  }
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
 
 <style>
   .am {
@@ -103,6 +544,13 @@ const bars = [62, 80, 54, 91, 73, 86, 97];
     --am-line: color-mix(in oklch, var(--brand-300) 16%, transparent);
     --am-text: oklch(0.95 0.01 var(--rk-hue));
     --am-muted: oklch(0.74 0.03 var(--rk-hue));
+    /* The components inside take the dashboard's colours. */
+    --color-secondary: color-mix(in oklch, var(--brand-300) 13%, transparent);
+    --color-background: color-mix(in oklch, var(--brand-500) 38%, var(--am-bg));
+    --color-foreground: var(--am-text);
+    --color-foreground-secondary: var(--am-muted);
+    --color-foreground-muted: var(--am-muted);
+    position: relative;
     width: 100%;
     max-width: 68rem;
     margin-inline: auto;
@@ -147,40 +595,165 @@ const bars = [62, 80, 54, 91, 73, 86, 97];
   .am__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   .am__title { font-weight: 700; font-size: 16px; }
   .am__sub { color: var(--am-muted); font-size: 12px; }
-  .am__chips { display: flex; gap: 6px; }
-  .am__chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--am-line); color: var(--am-muted); font-size: 12px; }
-  .am__chip.is-on { background: color-mix(in oklch, var(--brand-500) 25%, transparent); color: var(--am-text); border-color: transparent; }
+  .am :global(.am__tabs) { border: 1px solid var(--am-line); }
   .am__kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .am__kpi, .am__card { border: 1px solid var(--am-line); border-radius: 10px; background: var(--am-panel); padding: 12px 14px; }
-  .am__kl { display: flex; align-items: center; gap: 6px; color: var(--am-muted); font-size: 12px; }
-  .am__kv { margin-top: 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .am__kpi, .am__card { border: 1px solid var(--am-line); border-radius: 10px; background: var(--am-panel); padding: 12px 14px; min-width: 0; }
+  .am__kl { display: flex; align-items: center; gap: 6px; color: var(--am-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .am__kl :global(svg) { flex-shrink: 0; }
+  .am__kvw { position: relative; margin-top: 4px; }
+  .am__kv { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .am__kd { margin-top: 2px; font-size: 12px; color: oklch(0.8 0.12 160); }
+  .am__kd[data-bad] { color: oklch(0.83 0.12 70); }
   .am__grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
   .am__ct { color: var(--am-muted); font-size: 12px; margin-bottom: 8px; }
-  .am__chart { width: 100%; height: 150px; display: block; }
-  .am__gl { stroke: var(--am-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+  /* The visitors chart: values on the left, dates under it. */
+  .am__chartw { padding-left: 34px; }
+  .am__plot { position: relative; height: 150px; }
+  .am__chart { width: 100%; height: 100%; display: block; overflow: visible; }
+  .am__gl { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--am-line); }
+  .am__gl span {
+    position: absolute; right: calc(100% + 8px); top: -7px;
+    font-size: 10px; line-height: 14px; color: var(--am-muted); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .am__xax, .am__bl { position: relative; height: 14px; margin-top: 6px; font-size: 10px; line-height: 14px; color: var(--am-muted); white-space: nowrap; }
+  .am__xax :global(span) { position: absolute; top: 0; translate: -50% 0; }
+  .am__xax :global(span[data-edge='start']) { translate: 0 0; }
+  .am__xax :global(span[data-edge='end']) { translate: -100% 0; }
+  /* The bright dot at the end of the line, where each new day comes in. */
+  .am__now {
+    position: absolute; left: 100%; top: calc(var(--y) * 100%);
+    width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+    background: var(--brand-200); color: var(--brand-300);
+    box-shadow: 0 0 12px 2px color-mix(in oklch, var(--brand-400) 70%, transparent);
+    opacity: 0;
+  }
   .am__line { fill: none; stroke: var(--brand-300); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-  .am__bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; }
-  .am__bars span {
+  /* The tooltip: a guide line and a dot at the nearest point, and the
+     Tooltip's bubble above it. */
+  .am__guide, .am__gdot, .am__tip { position: absolute; pointer-events: none; opacity: 0; }
+  .am__guide { top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: color-mix(in oklch, var(--brand-200) 45%, transparent); }
+  .am__gdot {
+    width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+    background: var(--am-bg); box-shadow: 0 0 0 2px var(--brand-200);
+  }
+  .am__tip { width: 0; height: 0; z-index: 2; }
+  .am.is-tip .am__guide, .am.is-tip .am__gdot, .am.is-tip .am__tip { opacity: 1; }
+  .am.is-tip .am__now { visibility: hidden; }
+  .am :global(.am__tipd) { margin-right: 6px; opacity: 0.7; }
+
+  .am__barsw { display: flex; flex-direction: column; }
+  .am__bars { position: relative; display: flex; align-items: flex-end; gap: 8px; height: 150px; }
+  .am__bars span[data-am-bar] {
     flex: 1; height: var(--h); border-radius: 5px 5px 2px 2px;
     background: linear-gradient(to top, color-mix(in oklch, var(--brand-500) 45%, transparent), var(--brand-400));
+    transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .am__table { padding: 4px 14px; }
-  .am__row { display: grid; grid-template-columns: 14px 1fr auto 40px; align-items: center; gap: 12px; padding: 9px 0; }
+  .am__bl { display: flex; gap: 8px; }
+  .am__bl span { flex: 1; text-align: center; overflow: hidden; }
+
+  /* Loading: Skeleton blocks stand in for the figures, the chart and the bars. */
+  .am :global(.am__sk) { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+  .am :global(.am__kvw .am__sk) { inset: 3px auto auto 0; width: 70%; }
+  .am :global(.am__sk--chart) { inset: 0; }
+  .am.is-loading :global(.am__sk) { visibility: visible; }
+  .am__kv, .am__kd, .am__chart, .am__bars span[data-am-bar], .am__now { transition: opacity 0.2s; }
+  .am.is-loading .am__kv[data-am-k], .am.is-loading .am__kd[data-am-d], .am.is-loading .am__chart, .am.is-loading .am__bars span[data-am-bar], .am.is-loading .am__now { opacity: 0; }
+
+  /* The sites. */
+  .am__table { padding: 12px 14px 4px; }
+  .am__check { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--am-muted); font-size: 12px; }
+  .am__check span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .am :global(.am__prog) { margin: 8px 0 4px; }
+  .am__row {
+    display: grid; grid-template-columns: 14px minmax(0, 1fr) 11rem 4.5rem 40px; align-items: center; gap: 12px;
+    padding: 9px 0;
+  }
   .am__row + .am__row { border-top: 1px solid var(--am-line); }
-  .am__st { width: 8px; height: 8px; border-radius: 50%; background: oklch(0.78 0.16 160); box-shadow: 0 0 0 3px oklch(0.78 0.16 160 / 0.2); }
-  .am__st.is-slow { background: oklch(0.82 0.15 80); box-shadow: 0 0 0 3px oklch(0.82 0.15 80 / 0.2); }
-  .am__ms { color: var(--am-muted); }
+  .am__thead { padding: 6px 0; font-size: 11px; color: var(--am-muted); }
+  .am__thead span:last-child { text-align: center; }
+  .am__stw { position: relative; display: grid; place-items: center; width: 14px; height: 16px; }
+  .am__st { width: 8px; height: 8px; border-radius: 50%; background: oklch(0.78 0.16 160); box-shadow: 0 0 0 3px oklch(0.78 0.16 160 / 0.2); color: oklch(0.78 0.16 160); }
+  .am__row.is-slow .am__st { background: oklch(0.82 0.15 80); box-shadow: 0 0 0 3px oklch(0.82 0.15 80 / 0.2); color: oklch(0.82 0.15 80); }
+  .am :global(.am__spin) { position: absolute; inset: 0; display: none; place-items: center; color: var(--brand-300); }
+  .am__row.is-checking .am__st { display: none; }
+  .am__row.is-checking :global(.am__spin) { display: grid; }
+  .am__site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .am__resp { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; overflow: hidden; }
+  .am__resp b { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .am__rg { color: var(--am-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .am__rg::before { content: '· '; }
+  .am__row.is-slow .am__resp b { color: oklch(0.86 0.13 80); }
+  .am :global(.am__slow), .am__row.is-slow :global(.am__up) { display: none; }
+  .am__row.is-slow :global(.am__slow) { display: inline-flex; }
   .am__score {
     text-align: center; border-radius: 6px; padding: 2px 0; font-weight: 600; font-size: 12px;
     background: color-mix(in oklch, var(--brand-500) 20%, transparent); color: var(--brand-200);
   }
+
+  /* The alerts, at the bottom right of the window. */
+  .am__toasts { position: absolute; right: 16px; bottom: 16px; width: min(320px, calc(100% - 32px)); pointer-events: none; }
+  .am :global(.am__toast) {
+    position: absolute; right: 0; bottom: 0; width: 100%; gap: 12px; padding: 12px 14px;
+    background: color-mix(in oklch, var(--brand-900) 30%, oklch(0.2 0.02 var(--rk-hue)));
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.7);
+    opacity: 0; translate: calc(100% + 24px) 0;
+    transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+  }
+  .am :global(.am__toast.is-in) { opacity: 1; translate: 0 0; }
+  .am :global(.am__toast h5) { font-size: 13px; margin-bottom: 2px; }
+  .am :global(.am__toast .text-sm) { font-size: 12px; }
+
+  /* Alive (the script adds .is-live in view and .is-draw for each period;
+     nothing moves without them or under reduced motion): the line draws
+     itself, the area fades in, the bars grow one after another, the rows
+     come in, the lights pulse. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-am]:not(.is-live) .am__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    [data-am]:not(.is-live) .am__area { opacity: 0; }
+    [data-am]:not(.is-live) .am__bars span[data-am-bar] { height: 0; }
+    [data-am]:not(.is-live) .am__row { opacity: 0; transform: translateY(6px); }
+    [data-am]:not(.is-live) :global(.am__prog > div > div) { width: 0 !important; }
+    .am.is-draw .am__line { stroke-dasharray: 1; animation: am-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both; }
+    .am.is-draw .am__area { animation: am-fade 1s 0.5s ease both; }
+    .am.is-draw .am__bars span[data-am-bar] { animation: am-grow 0.8s calc(0.2s + var(--i) * 0.07s) cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .am.is-live .am__row { animation: am-row 0.5s calc(0.5s + var(--i) * 0.1s) ease both; }
+    .am.is-live .am__st { animation: am-pulse 2.4s calc(var(--i, 0) * 0.3s) ease-out infinite; }
+    .am.is-live .am__row.is-slow .am__st { animation-duration: 1.4s; }
+    .am.is-draw .am__now { animation: am-fade 0.4s 1.4s both, am-pulse 1.5s 1.8s ease-out infinite; opacity: 1; }
+    .am__row.is-check { animation: am-check 1.4s ease-out; }
+    .am__thead { animation: none !important; }
+  }
+  @keyframes am-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes am-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes am-grow { from { height: 0; } }
+  @keyframes am-row { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes am-check {
+    0% { background: color-mix(in oklch, var(--brand-500) 26%, transparent); box-shadow: -10px 0 0 color-mix(in oklch, var(--brand-500) 26%, transparent), 10px 0 0 color-mix(in oklch, var(--brand-500) 26%, transparent); }
+    100% { background: transparent; box-shadow: -10px 0 0 transparent, 10px 0 0 transparent; }
+  }
+  @keyframes am-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, currentColor 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .am__now { opacity: 1; }
+  }
+
   @media (max-width: 767px) {
     .am__body { grid-template-columns: 1fr; }
     .am__side { display: none; }
-    .am__kpis { grid-template-columns: repeat(2, 1fr); }
+    .am__main { padding: 14px; gap: 12px; }
+    .am__kpis { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .am__kv { font-size: 20px; }
     .am__grid { grid-template-columns: 1fr; }
     .am__grid .am__card:last-child { display: none; }
-    .am__chips { display: none; }
+    .am__thead, .am__score { display: none; }
+    .am__row { grid-template-columns: 14px minmax(0, 1fr) auto; grid-template-areas: 'st site badge' 'st resp badge'; row-gap: 2px; column-gap: 10px; }
+    .am__stw { grid-area: st; }
+    .am__site { grid-area: site; }
+    .am__resp { grid-area: resp; font-size: 12px; }
+    .am__badge { grid-area: badge; }
+    .am__toasts { right: 12px; bottom: 12px; width: calc(100% - 24px); }
   }
 </style>
