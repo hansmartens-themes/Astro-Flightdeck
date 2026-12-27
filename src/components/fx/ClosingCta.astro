@@ -9,7 +9,11 @@
  * check; on the right a status panel in the style of the homepage's
  * dashboard: the demo's sites, their uptime over 30 days, and an alert
  * that a site is up again. The panel is decorative (aria-hidden) and
- * hides on a phone, where the text and buttons fill the card.
+ * hides on a phone, where the text and buttons fill the card. It's at
+ * work as the homepage's uptime card is (Bento): once it's in view the
+ * bars rise, each row's last bar (today) glows, and every four seconds a
+ * new day slides in on one row while the oldest folds away; the two
+ * lights pulse as the dashboard's do. Nothing moves under reduced motion.
  *
  * Text comes from `closingContact` in the translations: the first button
  * goes to the sign-up page (theme.config.mjs → signUp), or to Pricing
@@ -112,7 +116,7 @@ const days = Array.from({ length: 30 }, (_, d) => d);
 
       {showPanel && (
         <div class="fd-cta__visual" aria-hidden="true">
-          <div class="fd-cta__panel">
+          <div class="fd-cta__panel" data-fd-cta-panel>
             <div class="fd-cta__head">
               <span class="fd-cta__live"></span>
               <b>{tk('panel.status')}</b>
@@ -123,8 +127,8 @@ const days = Array.from({ length: 30 }, (_, d) => d);
                 <li>
                   <span class="fd-cta__name">{s.name}</span>
                   <span class="fd-cta__uptime">{s.uptime}</span>
-                  <span class="fd-cta__bars">
-                    {days.map((d) => <i class:list={[d === s.slow && 'is-slow']} />)}
+                  <span class="fd-cta__bars" data-fd-cta-bars>
+                    {days.map((d) => <i class:list={[d === s.slow && 'is-slow', d === days.length - 1 && 'is-today']} style={`--i:${d}`} />)}
                   </span>
                 </li>
               ))}
@@ -281,6 +285,37 @@ const days = Array.from({ length: 30 }, (_, d) => d);
     background: var(--success);
     box-shadow: 0 0 0 4px color-mix(in oklch, var(--success) 25%, transparent);
   }
+  /* The two lights pulse as the dashboard's status lights do (AppMock's
+     am-pulse): a ring swells out of each and fades, the panel's a little
+     after the pill's. Still under reduced motion. */
+  .fd-cta__dot,
+  .fd-cta__live {
+    color: var(--success);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fd-cta__dot,
+    .fd-cta__live {
+      animation: fd-cta-pulse 2.4s ease-out infinite;
+    }
+    .fd-cta__live {
+      animation-delay: 0.3s;
+    }
+  }
+  /* At work, as the homepage's uptime card (Bento): the script adds
+     .is-live once the panel is in view. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-fd-cta-panel]:not(.is-live) .fd-cta__bars :global(i) { transform: scaleY(0); }
+    .is-live:not(.is-settled) .fd-cta__bars :global(i) { animation: fd-cta-rise 0.5s calc(var(--i, 0) * 9ms) cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .is-live .fd-cta__bars :global(i.is-today) { animation: fd-cta-today 2s ease-in-out infinite; }
+  }
+  @keyframes fd-cta-rise { from { transform: scaleY(0); } }
+  @keyframes fd-cta-today {
+    50% { filter: brightness(1.45); box-shadow: 0 0 10px color-mix(in oklch, var(--success) 70%, transparent); }
+  }
+  @keyframes fd-cta-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklch, currentColor 55%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+  }
   .fd-cta__sites li {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -305,12 +340,20 @@ const days = Array.from({ length: 30 }, (_, d) => d);
     gap: 3px;
     height: 18px;
   }
-  .fd-cta__bars i {
-    flex: 1;
+  .fd-cta__bars :global(i) {
+    flex: 1 1 0;
+    min-width: 0;
     border-radius: 2px;
     background: color-mix(in oklch, var(--success) 70%, var(--brand-200));
+    transform-origin: bottom;
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
   }
-  .fd-cta__bars i.is-slow {
+  .fd-cta__bars :global(i.is-out),
+  .fd-cta__bars :global(i.is-new) {
+    flex-grow: 0;
+    opacity: 0;
+  }
+  .fd-cta__bars :global(i.is-slow) {
     background: var(--color-warning, oklch(0.78 0.15 75));
   }
   /* The alert, overlapping the panel's bottom left corner. */
@@ -340,3 +383,61 @@ const days = Array.from({ length: 30 }, (_, d) => d);
     color: oklch(45% 0.03 260);
   }
 </style>
+
+<script>
+  // The status panel at work, as the homepage's uptime card (Bento): one
+  // timer of 500 ms beats while the panel is in view and the tab shows.
+  const BEAT = 500;
+  function init() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLElement>('[data-fd-cta-panel]:not([data-fd-ready])').forEach((panel) => {
+      panel.dataset.fdReady = '';
+      const rows = [...panel.querySelectorAll<HTMLElement>('[data-fd-cta-bars]')];
+      let row = 0;
+      // A new day slides in on the right of one row; its oldest folds away.
+      const newDay = () => {
+        const strip = rows[row++ % rows.length];
+        if (!strip) return;
+        const first = strip.querySelector<HTMLElement>(':scope > i:not(.is-out)');
+        if (first) {
+          first.classList.add('is-out');
+          setTimeout(() => first.remove(), 700);
+        }
+        strip.querySelector('.is-today')?.classList.remove('is-today');
+        const day = document.createElement('i');
+        day.className = 'is-today is-new';
+        strip.append(day);
+        requestAnimationFrame(() => requestAnimationFrame(() => day.classList.remove('is-new')));
+      };
+      let born = -1;
+      let b = 0;
+      let timer = 0;
+      let inView = false;
+      const beat = () => {
+        b++;
+        if (born < 0) {
+          born = b;
+          panel.classList.add('is-live');
+          return;
+        }
+        const age = b - born;
+        if (age === 4) panel.classList.add('is-settled');
+        if (age % 8 === 0) newDay();
+      };
+      const run = () => {
+        clearInterval(timer);
+        if (inView && !document.hidden) timer = window.setInterval(beat, BEAT);
+      };
+      new IntersectionObserver(
+        ([e]) => {
+          inView = e.isIntersecting;
+          run();
+        },
+        { threshold: 0.4 }
+      ).observe(panel);
+      document.addEventListener('visibilitychange', run);
+    });
+  }
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
