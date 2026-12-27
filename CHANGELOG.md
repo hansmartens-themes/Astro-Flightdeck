@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A free theme under the MIT licence:** Astro Flightdeck is free and its repository public. [LICENSE](LICENSE) is the MIT licence (it was the premium licence for buyers on Polar), `package.json` says `MIT`, and the README says so and no longer asks for read access to a private repository.
+- **The header no longer turns grey between the hero and the page:** in light mode the see-through header, its blur and its fade from dark to light mixed the dark hero and the light page into grey, most of all on a phone. It's nearly solid now (96%), changes colour at once, and turns light once the hero's edge is halfway under it (`src/components/site/SiteHeader.astro`).
 - **The reading progress bar is off** (`readingProgress: false` in `src/config/theme.config.mjs`): a post no longer shows the bar along the foot of the header. `true` brings it back.
 - **The demo deploys through Cloudflare's own builds:** Cloudflare builds and deploys the theme's demo when main changes, so the workflow's `deploy-demo` job is gone and the release waits for `validate` instead. Your copy is unchanged: it never ran that job.
 - **The deploy page on Cloudflare:** it gives the Worker's build and deploy commands (`pnpm run build`, `npx wrangler deploy --keep-vars`). The README says the same.
