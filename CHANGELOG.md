@@ -34,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The announcement bar drops in with the header:** when a visitor arrives, the bar and the header slide down from above together, as one block, with the same timing as the header had; before, the header slid in under a bar that stood still (`Motion`).
 - **Form fields show in dark mode:** they had the card's own background and an edge barely lighter than it; they now have the cards' edge in the site's colour, white in light mode and the other of the two backgrounds in dark mode (`theme.css`, as in Astro Rocket).
 
 ## 1.1.6 (25 December 2026)
