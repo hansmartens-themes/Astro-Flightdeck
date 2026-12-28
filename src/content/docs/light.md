@@ -38,7 +38,7 @@ The covers the theme draws for posts and customer stories (`src/components/fx/Pr
 The animations are in `src/components/fx/Motion.astro`:
 
 - when a page loads, the hero's parts (the breadcrumbs on a post or a story, the pill, the heading, the line, the buttons and a post's author) slide up one after another, and a post's cover rises with them;
-- the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
+- the announcement bar and the header drop in together when a visitor arrives from elsewhere (not when moving between the site's own pages);
 - below the hero, every piece of a page rises into view as it's scrolled to, once: each heading, paragraph, list and picture of a post or a story, each card and tile, each link and line. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the top three-quarters of the first screen fades in and rises just after the hero, one piece after another.
 
 In your own markup:
