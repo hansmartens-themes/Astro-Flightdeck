@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **The pictures show a laptop with a number pad:** the README's banner and the customer stories' gallery pictures are a laptop seen from a little above with its keyboard in front (dark keys and a number pad), fading out below the keys, with the page in a Chrome window on its 16:9 screen. Four old pictures that nothing used any more are gone from `.github/`.
+- **The pictures show a laptop with a number pad:** the README's banner and the customer stories' gallery pictures are a laptop seen from a little above with its keyboard in front (dark keys, with the number pad on the same grid as the other keys), fading out below the keys, with the page in a Chrome window on its 16:9 screen. Four old pictures that nothing used any more are gone from `.github/`.
 - **The sign-in card in two halves:** on the left a panel in the closing band's look with the logo, the site's line and the closing card's three points; on the right the form, its fields with a mail and a lock icon. On a phone the panel is above the form (`LoginView`, `SignInForm`).
 - **One weight for headings, 500:** the hero's title, the sections', the closing card's, the cards' and the headings in a post or a story were 600 or 700; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
 - **Lighter covers:** the word on the drawn covers is 400 in place of 700, and the icon's line 1.5 in place of 2 (`ProjectCover`).
