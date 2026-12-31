@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Room round the gallery's buttons, and rounded pictures:** on a project's page the capsule with the gallery's buttons has the same room above and below it, 12px on a phone and up to 20px on a large screen, on every device upright and on its side; on a phone and a tablet it touched the picture, and on a phone on its side it overlapped it. Every picture in the gallery, the small ones under it too, has rounded corners (`src/components/site/ProjectCarousel.astro`).
 - **The announcement bar drops in with the header:** when a visitor arrives, the bar and the header slide down from above together, as one block, with the same timing as the header had; before, the header slid in under a bar that stood still (`Motion`).
 - **Form fields show in dark mode:** they had the card's own background and an edge barely lighter than it; they now have the cards' edge in the site's colour, white in light mode and the other of the two backgrounds in dark mode (`theme.css`, as in Astro Rocket).
 
