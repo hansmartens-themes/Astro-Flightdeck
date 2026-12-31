@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The announcement bar and the header stay in place:** they no longer drop in from above when a page opens, which left an empty band where they would be while they slid in (`src/components/fx/Motion.astro`; the `nav-within` class in `src/layouts/theme-script.js`, used only for that, is gone).
 - **The pictures show a MacBook Pro 16 inch:** the README's banner and the customer stories' gallery pictures show the page in Safari on a MacBook Pro 16 inch, seen straight from the front, at the size the MacBook shows it (1728 × 1117). Four old pictures that nothing used any more are gone from `.github/`.
 - **The sign-in card in two halves:** on the left a panel in the closing band's look with the logo, the site's line and the closing card's three points; on the right the form, its fields with a mail and a lock icon. On a phone the panel is above the form (`LoginView`, `SignInForm`).
 - **One weight for headings, 500:** the hero's title, the sections', the closing card's, the cards' and the headings in a post or a story were 600 or 700; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
