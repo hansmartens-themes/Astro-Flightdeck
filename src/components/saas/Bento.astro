@@ -81,7 +81,7 @@ const text = {
   {items.map((f, i) => (
     <Card variant="elevated" padding="lg" class:list={['rk-glass fd-bento__card', wide.includes(i) && 'fd-bento__card--wide']} data-spot data-reveal data-reveal-delay={(i % 3) || undefined}>
       <span class="fd-bento__icon"><Icon name={f.icon} size="md" /></span>
-      <h3 class="mt-4 font-display text-lg font-semibold text-foreground">{f.title}</h3>
+      <h3 class="mt-4 font-display text-lg font-medium text-foreground">{f.title}</h3>
       <p class="mt-1.5 text-sm leading-relaxed text-foreground-muted">{f.body}</p>
       {i === 0 && (
         <div class="fd-uptime-w" aria-hidden="true" data-fd-card="uptime">
