@@ -574,7 +574,13 @@ const api = 'api.example.com';
     border-bottom: 1px solid var(--am-line);
     background: color-mix(in oklch, var(--brand-900) 30%, var(--am-bg));
   }
-  .am__dot { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklch, var(--brand-200) 25%, transparent); }
+  /* The window's three buttons in red, amber and green, as on a Mac
+     window, so the dashboard reads as an app on screen; in the site's
+     colour they read as lights switched off. The same in every colour and
+     mode: the dashboard is always dark. */
+  .am__dot { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+  .am__dot:nth-child(2) { background: #febc2e; }
+  .am__dot:nth-child(3) { background: #28c840; }
   .am__url {
     display: inline-flex; align-items: center; gap: 6px;
     margin-inline: auto; padding: 4px 14px; border-radius: 6px;
