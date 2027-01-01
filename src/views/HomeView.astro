@@ -89,7 +89,7 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
 
   {/* ---------- Logos ---------- */}
   <Section tone="secondary" aria-labelledby="fd-logos" inner="flex flex-col gap-8">
-    <h2 id="fd-logos" class="text-center text-sm font-semibold tracking-[0.1em] text-foreground-muted uppercase" data-reveal>{t('home.logos.title')}</h2>
+    <h2 id="fd-logos" class="text-center text-sm font-medium tracking-[0.1em] text-foreground-muted uppercase" data-reveal>{t('home.logos.title')}</h2>
     <ul class="fd-logos" role="list" data-reveal>
       {logos.map((l) => <li><Icon name={l.icon} size="md" />{l.name}</li>)}
     </ul>
@@ -105,7 +105,7 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
   <Section tone="secondary" aria-labelledby="fd-alerts" inner="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
     <div class="flex flex-col items-start gap-6" data-reveal>
       <Badge variant="brand" pill><Icon name="bell-ring" size="sm" />{t('home.alerts.eyebrow')}</Badge>
-      <h2 id="fd-alerts" class="font-display text-3xl font-bold text-foreground md:text-4xl">
+      <h2 id="fd-alerts" class="rk-title-lg font-display text-3xl text-foreground md:text-4xl">
         {t('home.alerts.title')} <span class="text-brand-600 dark:text-brand-400">{t('home.alerts.titleHighlight')}</span>
       </h2>
       <p class="text-lg leading-relaxed text-foreground-muted">{t('home.alerts.body')}</p>
@@ -147,7 +147,7 @@ const docs = settings.docs ? localizeRoute('docs', locale) : localizePath('/blog
     <div class="grid grid-cols-2 gap-6 lg:grid-cols-4">
       {numbers.map((n, i) => (
         <ProofTile size="sm" data-reveal data-reveal-delay={i || undefined}>
-          <strong class="block font-display text-4xl font-bold text-foreground"><CountUp value={n.value} /></strong>
+          <strong class="rk-title-lg block font-display text-4xl text-foreground"><CountUp value={n.value} /></strong>
           <span class="mt-1 block">{n.label}</span>
         </ProofTile>
       ))}

@@ -19,7 +19,7 @@ The announcement bar, the hero (unless `hero` is `'daylight'`), the call to acti
 
 Astro Flightdeck uses [Geist](https://vercel.com/font) for text and headings and Geist Mono for code, served from the site itself. They're registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/midnight.css`, the theme `src/styles/theme.css` loads, maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
 
-Every heading is weight 500: the page's titles, the sections', the cards' and the headings in a post or a customer story; only bold words in the text are heavier. A post's and a story's text is 19px with lines 1.4 apart (17px on a phone), 20px between paragraphs and list items, and its headings 22px with 50px above and 20px under (`.rk-text` in `src/styles/theme.css`).
+Headings come in two weights: 600 for the large ones (every hero's title, a section's heading, the closing card's, the big figures and the word on the drawn covers, `.rk-title-lg` and `.fx-cover__label`), and 500 for every other title (the cards', the headings in a post or a customer story, the forms'). Bold words in the text are 600. A post's and a story's text is 19px with lines 1.4 apart (17px on a phone), 20px between paragraphs and list items, and its headings 22px with 50px above and 20px under (`.rk-text` in `src/styles/theme.css`).
 
 For another font: install its `@fontsource-variable` package, register it in `astro.config.mjs`, and point the theme variable at it. Don't `@import` font CSS. The share images use Geist too, from `@fontsource/geist` (`integrations/og-images.mjs`), and the favicon's letter is drawn from a Geist subset in `src/lib/favicon/font-data.ts`; change those with the font.
 

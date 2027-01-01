@@ -51,7 +51,7 @@ const href = (i: number) => (i === plans.length - 1 ? localizeRoute('contact', l
     {plans.map((p, i) => (
       <Card variant="elevated" padding="lg" class:list={['rk-glass relative flex h-full flex-col', i === top && 'fd-plan--top']} data-spot data-reveal data-reveal-delay={i || undefined}>
         {i === top && <span class="fd-plan__flag">{t('plans.flag')}</span>}
-        <h3 class="font-display text-xl font-bold text-foreground">{p.name}</h3>
+        <h3 class="font-display text-xl font-medium text-foreground">{p.name}</h3>
         <p class="mt-1 text-sm text-foreground-muted">{p.lead}</p>
         <p class="mt-6 flex items-baseline gap-2" data-price="monthly">
           <span class="font-display text-5xl font-bold tracking-tight text-foreground">{p.monthly}</span>

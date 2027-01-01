@@ -356,11 +356,13 @@ html:not(.dark) .rk-hero--daylight :is(a, button).bg-transparent.border[class~="
 }
 
 
-/* One weight for every heading, 500: the page's titles, the sections',
-   the closing band's, the cards' and the headings in a post or a project
-   alike. Outside any
-   layer, so it wins over a font-bold or font-semibold a heading carries;
-   only bold words in the text are heavier (600). */
+/* Headings in two steps, set by the heading's job: 600 for the large ones
+   (every hero's title, a section's heading, the closing card's, the big
+   figures and the covers' word: .rk-hero__title, .rk-title-lg,
+   .fx-cover__label) and 500 for every other heading and title (the cards',
+   the headings in a post or a story, the forms'). Outside any layer, so it
+   wins over a font-bold or font-semibold a heading carries; bold words in
+   the text are 600. */
 h1,
 h2,
 h3,
@@ -368,6 +370,9 @@ h4,
 h5,
 h6 {
   font-weight: 500;
+}
+.rk-title-lg {
+  font-weight: 600;
 }
 
 /* The text of a post and a project (rk-text on its prose): 19px with lines
